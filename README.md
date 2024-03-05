@@ -1,5 +1,4 @@
 # ElectriFind-Back
-
 Integrantes:
 andreu.martin
 alvar.dalda
