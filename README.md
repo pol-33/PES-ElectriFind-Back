@@ -9,7 +9,7 @@ laia.ferrer.moser\
 salvador.moya\
 anna.melkumyan
 
-## Comandes per arrencar el servidor
+## Comandes per iniciar el servidor
 Si teniu Make instal·lat executeu:
 ```
 make start
