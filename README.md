@@ -7,7 +7,7 @@ sergi.navarra\
 pol.plana\
 laia.ferrer.moser\
 salvador.moya\
-anna.melkumyan\
+anna.melkumyan
 
 ## Comandes per arrencar el servidor
 Si teniu Make instal·lat executeu:
