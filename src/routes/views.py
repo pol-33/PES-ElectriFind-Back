@@ -27,3 +27,11 @@ def obtener_ruta(request):
     else:
         return JsonResponse({'error': 'Metodo no permitido'}, status=405)
 
+
+def cancelar_ruta(request):
+    if request.method == 'POST':
+        #acabar de implementar
+        return JsonResponse({'mensaje': 'Ruta cancelada con exito'})
+
+    else:
+        return JsonResponse({'error':'Metodo no permitido'}, status=405)
