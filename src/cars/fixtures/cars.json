@@ -1,0 +1,2511 @@
+[
+    {
+        "model": "cars.Car",
+        "pk": 1,
+        "fields": {
+            "brand": "Dacia",
+            "vehicle": "Spring Electric",
+            "battery_kwh": 26.8,
+            "acc_sec": 15.0,
+            "top_speed_km_h": 125,
+            "range_km": 170,
+            "efficiency_wh_km": 158
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 2,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model 3 Long Range Dual Motor",
+            "battery_kwh": 70,
+            "acc_sec": 4.4,
+            "top_speed_km_h": 233,
+            "range_km": 455,
+            "efficiency_wh_km": 154
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 3,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "EV6 GT",
+            "battery_kwh": 77.4,
+            "acc_sec": 3.5,
+            "top_speed_km_h": 260,
+            "range_km": 395,
+            "efficiency_wh_km": 196
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 4,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model Y Long Range Dual Motor",
+            "battery_kwh": 70,
+            "acc_sec": 5.0,
+            "top_speed_km_h": 217,
+            "range_km": 410,
+            "efficiency_wh_km": 171
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 5,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "Leaf",
+            "battery_kwh": 37,
+            "acc_sec": 7.9,
+            "top_speed_km_h": 144,
+            "range_km": 225,
+            "efficiency_wh_km": 164
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 6,
+        "fields": {
+            "brand": "Skoda",
+            "vehicle": "Enyaq iV 80",
+            "battery_kwh": 77,
+            "acc_sec": 8.6,
+            "top_speed_km_h": 160,
+            "range_km": 420,
+            "efficiency_wh_km": 183
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 7,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "Kona Electric 64 kWh",
+            "battery_kwh": 64,
+            "acc_sec": 7.9,
+            "top_speed_km_h": 167,
+            "range_km": 395,
+            "efficiency_wh_km": 162
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 8,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "IONIQ 5 Long Range AWD",
+            "battery_kwh": 72.6,
+            "acc_sec": 5.2,
+            "top_speed_km_h": 185,
+            "range_km": 375,
+            "efficiency_wh_km": 194
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 9,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "EV6 Long Range 2WD",
+            "battery_kwh": 77.4,
+            "acc_sec": 7.5,
+            "top_speed_km_h": 185,
+            "range_km": 420,
+            "efficiency_wh_km": 184
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 10,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "IONIQ Electric",
+            "battery_kwh": 38.3,
+            "acc_sec": 9.7,
+            "top_speed_km_h": 165,
+            "range_km": 250,
+            "efficiency_wh_km": 153
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 11,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQE 350",
+            "battery_kwh": 90,
+            "acc_sec": 6.0,
+            "top_speed_km_h": 160,
+            "range_km": 535,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 12,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQS 580 4MATIC",
+            "battery_kwh": 107.8,
+            "acc_sec": 4.3,
+            "top_speed_km_h": 210,
+            "range_km": 610,
+            "efficiency_wh_km": 177
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 13,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model 3 Long Range Dual Motor",
+            "battery_kwh": 76,
+            "acc_sec": 4.4,
+            "top_speed_km_h": 233,
+            "range_km": 490,
+            "efficiency_wh_km": 155
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 14,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQA 250",
+            "battery_kwh": 66.5,
+            "acc_sec": 8.9,
+            "top_speed_km_h": 160,
+            "range_km": 355,
+            "efficiency_wh_km": 187
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 15,
+        "fields": {
+            "brand": "BMW",
+            "vehicle": "i4 eDrive40",
+            "battery_kwh": 80.7,
+            "acc_sec": 5.7,
+            "top_speed_km_h": 190,
+            "range_km": 475,
+            "efficiency_wh_km": 170
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 16,
+        "fields": {
+            "brand": "BMW",
+            "vehicle": "iX xDrive50",
+            "battery_kwh": 105.2,
+            "acc_sec": 4.6,
+            "top_speed_km_h": 200,
+            "range_km": 505,
+            "efficiency_wh_km": 208
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 17,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-208",
+            "battery_kwh": 45,
+            "acc_sec": 8.1,
+            "top_speed_km_h": 150,
+            "range_km": 275,
+            "efficiency_wh_km": 164
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 18,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "e-Up!",
+            "battery_kwh": 32.3,
+            "acc_sec": 11.9,
+            "top_speed_km_h": 130,
+            "range_km": 205,
+            "efficiency_wh_km": 158
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 19,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQS 450+",
+            "battery_kwh": 107.8,
+            "acc_sec": 6.2,
+            "top_speed_km_h": 210,
+            "range_km": 640,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 20,
+        "fields": {
+            "brand": "BMW",
+            "vehicle": "i3 120 Ah",
+            "battery_kwh": 37.9,
+            "acc_sec": 7.3,
+            "top_speed_km_h": 150,
+            "range_km": 235,
+            "efficiency_wh_km": 161
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 21,
+        "fields": {
+            "brand": "Honda",
+            "vehicle": "e",
+            "battery_kwh": 28.5,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 145,
+            "range_km": 170,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 22,
+        "fields": {
+            "brand": "Renault",
+            "vehicle": "Zoe ZE50 R110",
+            "battery_kwh": 52,
+            "acc_sec": 11.4,
+            "top_speed_km_h": 135,
+            "range_km": 315,
+            "efficiency_wh_km": 165
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 23,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "ZS EV",
+            "battery_kwh": 42.5,
+            "acc_sec": 8.2,
+            "top_speed_km_h": 140,
+            "range_km": 220,
+            "efficiency_wh_km": 193
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 24,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "EV6 Long Range AWD",
+            "battery_kwh": 77.4,
+            "acc_sec": 5.4,
+            "top_speed_km_h": 185,
+            "range_km": 410,
+            "efficiency_wh_km": 189
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 25,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "Q4 e-tron 40",
+            "battery_kwh": 76.6,
+            "acc_sec": 8.5,
+            "top_speed_km_h": 160,
+            "range_km": 405,
+            "efficiency_wh_km": 189
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 26,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron GT RS",
+            "battery_kwh": 85,
+            "acc_sec": 3.3,
+            "top_speed_km_h": 250,
+            "range_km": 405,
+            "efficiency_wh_km": 210
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 27,
+        "fields": {
+            "brand": "Aiways",
+            "vehicle": "U5",
+            "battery_kwh": 63,
+            "acc_sec": 7.5,
+            "top_speed_km_h": 150,
+            "range_km": 335,
+            "efficiency_wh_km": 188
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 28,
+        "fields": {
+            "brand": "Renault",
+            "vehicle": "Megane E-Tech EV60 220hp",
+            "battery_kwh": 60,
+            "acc_sec": 7.4,
+            "top_speed_km_h": 160,
+            "range_km": 360,
+            "efficiency_wh_km": 167
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 29,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "Marvel R Performance",
+            "battery_kwh": 65,
+            "acc_sec": 4.9,
+            "top_speed_km_h": 200,
+            "range_km": 330,
+            "efficiency_wh_km": 197
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 30,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Corsa-e",
+            "battery_kwh": 45,
+            "acc_sec": 8.1,
+            "top_speed_km_h": 150,
+            "range_km": 275,
+            "efficiency_wh_km": 164
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 31,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model S Plaid",
+            "battery_kwh": 90,
+            "acc_sec": 2.1,
+            "top_speed_km_h": 322,
+            "range_km": 535,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 32,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "Q4 e-tron 35",
+            "battery_kwh": 51.5,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 160,
+            "range_km": 280,
+            "efficiency_wh_km": 184
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 33,
+        "fields": {
+            "brand": "Skoda",
+            "vehicle": "Enyaq iV 60",
+            "battery_kwh": 58,
+            "acc_sec": 8.7,
+            "top_speed_km_h": 160,
+            "range_km": 330,
+            "efficiency_wh_km": 176
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 34,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Cybertruck Tri Motor",
+            "battery_kwh": 200,
+            "acc_sec": 3.0,
+            "top_speed_km_h": 210,
+            "range_km": 750,
+            "efficiency_wh_km": 267
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 35,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-C4",
+            "battery_kwh": 45,
+            "acc_sec": 9.7,
+            "top_speed_km_h": 150,
+            "range_km": 250,
+            "efficiency_wh_km": 180
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 36,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "IONIQ 5 Long Range 2WD",
+            "battery_kwh": 72.6,
+            "acc_sec": 7.4,
+            "top_speed_km_h": 185,
+            "range_km": 385,
+            "efficiency_wh_km": 189
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 37,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "e-Niro 64 kWh",
+            "battery_kwh": 64,
+            "acc_sec": 7.8,
+            "top_speed_km_h": 167,
+            "range_km": 370,
+            "efficiency_wh_km": 173
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 38,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-2008 SUV",
+            "battery_kwh": 45,
+            "acc_sec": 8.5,
+            "top_speed_km_h": 150,
+            "range_km": 250,
+            "efficiency_wh_km": 180
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 39,
+        "fields": {
+            "brand": "Mazda",
+            "vehicle": "MX-30",
+            "battery_kwh": 30,
+            "acc_sec": 9.7,
+            "top_speed_km_h": 140,
+            "range_km": 170,
+            "efficiency_wh_km": 176
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 40,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "Leaf e+",
+            "battery_kwh": 56,
+            "acc_sec": 7.3,
+            "top_speed_km_h": 157,
+            "range_km": 325,
+            "efficiency_wh_km": 172
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 41,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.4 Pro Performance",
+            "battery_kwh": 77,
+            "acc_sec": 8.5,
+            "top_speed_km_h": 160,
+            "range_km": 410,
+            "efficiency_wh_km": 188
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 42,
+        "fields": {
+            "brand": "Lightyear",
+            "vehicle": "One",
+            "battery_kwh": 60,
+            "acc_sec": 10.0,
+            "top_speed_km_h": 150,
+            "range_km": 575,
+            "efficiency_wh_km": 104
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 43,
+        "fields": {
+            "brand": "BMW",
+            "vehicle": "i4 M50",
+            "battery_kwh": 80.7,
+            "acc_sec": 3.9,
+            "top_speed_km_h": 225,
+            "range_km": 450,
+            "efficiency_wh_km": 179
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 44,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "IONIQ 5 Project 45",
+            "battery_kwh": 72.6,
+            "acc_sec": 5.2,
+            "top_speed_km_h": 185,
+            "range_km": 370,
+            "efficiency_wh_km": 196
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 45,
+        "fields": {
+            "brand": "Lucid",
+            "vehicle": "Air Grand Touring",
+            "battery_kwh": 105,
+            "acc_sec": 3.2,
+            "top_speed_km_h": 270,
+            "range_km": 630,
+            "efficiency_wh_km": 167
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 46,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "ZS EV Long Range",
+            "battery_kwh": 68.3,
+            "acc_sec": 8.4,
+            "top_speed_km_h": 175,
+            "range_km": 370,
+            "efficiency_wh_km": 185
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 47,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model 3 Performance",
+            "battery_kwh": 76,
+            "acc_sec": 3.3,
+            "top_speed_km_h": 261,
+            "range_km": 470,
+            "efficiency_wh_km": 162
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 48,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.4 GTX",
+            "battery_kwh": 77,
+            "acc_sec": 6.2,
+            "top_speed_km_h": 180,
+            "range_km": 400,
+            "efficiency_wh_km": 193
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 49,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron 55 quattro",
+            "battery_kwh": 86.5,
+            "acc_sec": 5.7,
+            "top_speed_km_h": 200,
+            "range_km": 365,
+            "efficiency_wh_km": 237
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 50,
+        "fields": {
+            "brand": "Lexus",
+            "vehicle": "UX 300e",
+            "battery_kwh": 50,
+            "acc_sec": 7.5,
+            "top_speed_km_h": 160,
+            "range_km": 260,
+            "efficiency_wh_km": 192
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 51,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model Y Performance",
+            "battery_kwh": 76,
+            "acc_sec": 3.7,
+            "top_speed_km_h": 241,
+            "range_km": 430,
+            "efficiency_wh_km": 177
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 52,
+        "fields": {
+            "brand": "BMW",
+            "vehicle": "iX xDrive40",
+            "battery_kwh": 71,
+            "acc_sec": 6.1,
+            "top_speed_km_h": 200,
+            "range_km": 350,
+            "efficiency_wh_km": 203
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 53,
+        "fields": {
+            "brand": "Renault",
+            "vehicle": "Zoe ZE50 R135",
+            "battery_kwh": 52,
+            "acc_sec": 9.5,
+            "top_speed_km_h": 140,
+            "range_km": 310,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 54,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Mokka-e",
+            "battery_kwh": 45,
+            "acc_sec": 8.5,
+            "top_speed_km_h": 150,
+            "range_km": 255,
+            "efficiency_wh_km": 176
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 55,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron 50 quattro",
+            "battery_kwh": 64.7,
+            "acc_sec": 6.8,
+            "top_speed_km_h": 190,
+            "range_km": 280,
+            "efficiency_wh_km": 231
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 56,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.3 Pro",
+            "battery_kwh": 58,
+            "acc_sec": 9.6,
+            "top_speed_km_h": 160,
+            "range_km": 350,
+            "efficiency_wh_km": 166
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 57,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "Ariya 87kWh",
+            "battery_kwh": 87,
+            "acc_sec": 7.6,
+            "top_speed_km_h": 160,
+            "range_km": 445,
+            "efficiency_wh_km": 196
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 58,
+        "fields": {
+            "brand": "Polestar",
+            "vehicle": "2 Long Range Dual Motor",
+            "battery_kwh": 75,
+            "acc_sec": 4.7,
+            "top_speed_km_h": 205,
+            "range_km": 395,
+            "efficiency_wh_km": 190
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 59,
+        "fields": {
+            "brand": "Volvo",
+            "vehicle": "XC40 Recharge Pure Electric",
+            "battery_kwh": 67,
+            "acc_sec": 7.4,
+            "top_speed_km_h": 160,
+            "range_km": 315,
+            "efficiency_wh_km": 213
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 60,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model S Long Range",
+            "battery_kwh": 90,
+            "acc_sec": 3.2,
+            "top_speed_km_h": 250,
+            "range_km": 555,
+            "efficiency_wh_km": 162
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 61,
+        "fields": {
+            "brand": "Fiat",
+            "vehicle": "500e Hatchback 42 kWh",
+            "battery_kwh": 37.3,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 150,
+            "range_km": 250,
+            "efficiency_wh_km": 149
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 62,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan Turbo S",
+            "battery_kwh": 83.7,
+            "acc_sec": 2.8,
+            "top_speed_km_h": 260,
+            "range_km": 390,
+            "efficiency_wh_km": 215
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 63,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "MG5 Electric",
+            "battery_kwh": 57,
+            "acc_sec": 8.3,
+            "top_speed_km_h": 180,
+            "range_km": 340,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 64,
+        "fields": {
+            "brand": "Lucid",
+            "vehicle": "Air Pure",
+            "battery_kwh": 85,
+            "acc_sec": 4.2,
+            "top_speed_km_h": 200,
+            "range_km": 540,
+            "efficiency_wh_km": 157
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 65,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.3 Pro S - 5 Seats",
+            "battery_kwh": 77,
+            "acc_sec": 7.9,
+            "top_speed_km_h": 160,
+            "range_km": 450,
+            "efficiency_wh_km": 171
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 66,
+        "fields": {
+            "brand": "Polestar",
+            "vehicle": "2 Long Range Single Motor",
+            "battery_kwh": 75,
+            "acc_sec": 7.4,
+            "top_speed_km_h": 160,
+            "range_km": 425,
+            "efficiency_wh_km": 176
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 67,
+        "fields": {
+            "brand": "Ford",
+            "vehicle": "Mustang Mach-E ER RWD",
+            "battery_kwh": 88,
+            "acc_sec": 7.0,
+            "top_speed_km_h": 180,
+            "range_km": 440,
+            "efficiency_wh_km": 200
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 68,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQC 400 4MATIC",
+            "battery_kwh": 80,
+            "acc_sec": 5.1,
+            "top_speed_km_h": 180,
+            "range_km": 370,
+            "efficiency_wh_km": 216
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 69,
+        "fields": {
+            "brand": "Skoda",
+            "vehicle": "Enyaq iV 50",
+            "battery_kwh": 52,
+            "acc_sec": 11.3,
+            "top_speed_km_h": 160,
+            "range_km": 295,
+            "efficiency_wh_km": 176
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 70,
+        "fields": {
+            "brand": "BMW",
+            "vehicle": "iX3",
+            "battery_kwh": 74,
+            "acc_sec": 6.8,
+            "top_speed_km_h": 180,
+            "range_km": 385,
+            "efficiency_wh_km": 192
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 71,
+        "fields": {
+            "brand": "Volvo",
+            "vehicle": "XC40 Recharge Twin Pure Electric",
+            "battery_kwh": 75,
+            "acc_sec": 4.9,
+            "top_speed_km_h": 180,
+            "range_km": 340,
+            "efficiency_wh_km": 221
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 72,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "Kona Electric 39 kWh",
+            "battery_kwh": 39.2,
+            "acc_sec": 9.9,
+            "top_speed_km_h": 155,
+            "range_km": 250,
+            "efficiency_wh_km": 157
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 73,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "Q4 e-tron 50 quattro",
+            "battery_kwh": 76.6,
+            "acc_sec": 6.2,
+            "top_speed_km_h": 180,
+            "range_km": 385,
+            "efficiency_wh_km": 199
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 74,
+        "fields": {
+            "brand": "Jaguar",
+            "vehicle": "I-Pace EV400",
+            "battery_kwh": 84.7,
+            "acc_sec": 4.8,
+            "top_speed_km_h": 200,
+            "range_km": 380,
+            "efficiency_wh_km": 223
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 75,
+        "fields": {
+            "brand": "Skoda",
+            "vehicle": "Enyaq iV Sportline 80x",
+            "battery_kwh": 77,
+            "acc_sec": 6.9,
+            "top_speed_km_h": 160,
+            "range_km": 400,
+            "efficiency_wh_km": 193
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 76,
+        "fields": {
+            "brand": "Volvo",
+            "vehicle": "C40 Recharge",
+            "battery_kwh": 75,
+            "acc_sec": 4.7,
+            "top_speed_km_h": 180,
+            "range_km": 340,
+            "efficiency_wh_km": 221
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 77,
+        "fields": {
+            "brand": "Renault",
+            "vehicle": "Twingo Electric",
+            "battery_kwh": 21.3,
+            "acc_sec": 12.6,
+            "top_speed_km_h": 135,
+            "range_km": 130,
+            "efficiency_wh_km": 164
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 78,
+        "fields": {
+            "brand": "Fiat",
+            "vehicle": "500e Hatchback 24 kWh",
+            "battery_kwh": 23.8,
+            "acc_sec": 9.5,
+            "top_speed_km_h": 135,
+            "range_km": 165,
+            "efficiency_wh_km": 144
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 79,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "Kona Electric 64 kWh",
+            "battery_kwh": 64,
+            "acc_sec": 7.9,
+            "top_speed_km_h": 167,
+            "range_km": 395,
+            "efficiency_wh_km": 162
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 80,
+        "fields": {
+            "brand": "Renault",
+            "vehicle": "Zoe ZE40 R110",
+            "battery_kwh": 41,
+            "acc_sec": 11.4,
+            "top_speed_km_h": 135,
+            "range_km": 255,
+            "efficiency_wh_km": 161
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 81,
+        "fields": {
+            "brand": "CUPRA",
+            "vehicle": "Born 170 kW - 82 kWh",
+            "battery_kwh": 77,
+            "acc_sec": 7.0,
+            "top_speed_km_h": 160,
+            "range_km": 450,
+            "efficiency_wh_km": 171
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 82,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.3 Pure Performance",
+            "battery_kwh": 45,
+            "acc_sec": 8.9,
+            "top_speed_km_h": 160,
+            "range_km": 275,
+            "efficiency_wh_km": 164
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 83,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQA 350 4MATIC",
+            "battery_kwh": 66.5,
+            "acc_sec": 6.0,
+            "top_speed_km_h": 160,
+            "range_km": 350,
+            "efficiency_wh_km": 190
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 84,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "IONIQ 5 Standard Range 2WD",
+            "battery_kwh": 58,
+            "acc_sec": 8.5,
+            "top_speed_km_h": 185,
+            "range_km": 310,
+            "efficiency_wh_km": 187
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 85,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQV 300 Long",
+            "battery_kwh": 90,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 160,
+            "range_km": 320,
+            "efficiency_wh_km": 281
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 86,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "Q4 Sportback e-tron 40",
+            "battery_kwh": 76.6,
+            "acc_sec": 8.5,
+            "top_speed_km_h": 160,
+            "range_km": 425,
+            "efficiency_wh_km": 180
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 87,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Roadster",
+            "battery_kwh": 200,
+            "acc_sec": 2.1,
+            "top_speed_km_h": 410,
+            "range_km": 970,
+            "efficiency_wh_km": 206
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 88,
+        "fields": {
+            "brand": "Ford",
+            "vehicle": "Mustang Mach-E ER AWD",
+            "battery_kwh": 88,
+            "acc_sec": 5.8,
+            "top_speed_km_h": 180,
+            "range_km": 420,
+            "efficiency_wh_km": 210
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 89,
+        "fields": {
+            "brand": "BMW",
+            "vehicle": "i3s 120 Ah",
+            "battery_kwh": 37.9,
+            "acc_sec": 6.9,
+            "top_speed_km_h": 160,
+            "range_km": 230,
+            "efficiency_wh_km": 165
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 90,
+        "fields": {
+            "brand": "Seres",
+            "vehicle": "3",
+            "battery_kwh": 52,
+            "acc_sec": 8.9,
+            "top_speed_km_h": 155,
+            "range_km": 270,
+            "efficiency_wh_km": 193
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 91,
+        "fields": {
+            "brand": "Renault",
+            "vehicle": "Kangoo Maxi ZE 33",
+            "battery_kwh": 31,
+            "acc_sec": 22.4,
+            "top_speed_km_h": 130,
+            "range_km": 160,
+            "efficiency_wh_km": 194
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 92,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQB 350 4MATIC",
+            "battery_kwh": 66.5,
+            "acc_sec": 6.2,
+            "top_speed_km_h": 160,
+            "range_km": 340,
+            "efficiency_wh_km": 196
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 93,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQS AMG 53 4MATIC+",
+            "battery_kwh": 107.8,
+            "acc_sec": 3.4,
+            "top_speed_km_h": 250,
+            "range_km": 565,
+            "efficiency_wh_km": 191
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 94,
+        "fields": {
+            "brand": "Ford",
+            "vehicle": "Mustang Mach-E SR RWD",
+            "battery_kwh": 68,
+            "acc_sec": 6.9,
+            "top_speed_km_h": 180,
+            "range_km": 345,
+            "efficiency_wh_km": 197
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 95,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.4 Pure",
+            "battery_kwh": 52,
+            "acc_sec": 10.9,
+            "top_speed_km_h": 160,
+            "range_km": 285,
+            "efficiency_wh_km": 182
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 96,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "EV6 Standard Range 2WD",
+            "battery_kwh": 58,
+            "acc_sec": 8.5,
+            "top_speed_km_h": 185,
+            "range_km": 320,
+            "efficiency_wh_km": 181
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 97,
+        "fields": {
+            "brand": "CUPRA",
+            "vehicle": "Born 110 kW - 55 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 8.9,
+            "top_speed_km_h": 160,
+            "range_km": 275,
+            "efficiency_wh_km": 164
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 98,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron GT quattro",
+            "battery_kwh": 85,
+            "acc_sec": 4.1,
+            "top_speed_km_h": 245,
+            "range_km": 420,
+            "efficiency_wh_km": 202
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 99,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "MG5 EV",
+            "battery_kwh": 48.8,
+            "acc_sec": 7.7,
+            "top_speed_km_h": 185,
+            "range_km": 295,
+            "efficiency_wh_km": 165
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 100,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.3 Pro Performance",
+            "battery_kwh": 58,
+            "acc_sec": 7.3,
+            "top_speed_km_h": 160,
+            "range_km": 350,
+            "efficiency_wh_km": 166
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 101,
+        "fields": {
+            "brand": "Skoda",
+            "vehicle": "Enyaq iV RS",
+            "battery_kwh": 77,
+            "acc_sec": 6.2,
+            "top_speed_km_h": 180,
+            "range_km": 395,
+            "efficiency_wh_km": 195
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 102,
+        "fields": {
+            "brand": "Mini",
+            "vehicle": "Cooper SE",
+            "battery_kwh": 28.9,
+            "acc_sec": 7.3,
+            "top_speed_km_h": 150,
+            "range_km": 185,
+            "efficiency_wh_km": 156
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 103,
+        "fields": {
+            "brand": "Sono",
+            "vehicle": "Sion",
+            "battery_kwh": 47,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 140,
+            "range_km": 260,
+            "efficiency_wh_km": 181
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 104,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "Q4 Sportback e-tron 50 quattro",
+            "battery_kwh": 76.6,
+            "acc_sec": 6.2,
+            "top_speed_km_h": 180,
+            "range_km": 400,
+            "efficiency_wh_km": 192
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 105,
+        "fields": {
+            "brand": "Polestar",
+            "vehicle": "2 Standard Range Single Motor",
+            "battery_kwh": 61,
+            "acc_sec": 7.4,
+            "top_speed_km_h": 160,
+            "range_km": 350,
+            "efficiency_wh_km": 174
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 106,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.3 Pro S - 4 Seats",
+            "battery_kwh": 77,
+            "acc_sec": 7.9,
+            "top_speed_km_h": 160,
+            "range_km": 450,
+            "efficiency_wh_km": 171
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 107,
+        "fields": {
+            "brand": "SEAT",
+            "vehicle": "Mii Electric",
+            "battery_kwh": 32.3,
+            "acc_sec": 12.3,
+            "top_speed_km_h": 130,
+            "range_km": 205,
+            "efficiency_wh_km": 158
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 108,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "e-NV200 Evalia",
+            "battery_kwh": 37,
+            "acc_sec": 14.0,
+            "top_speed_km_h": 123,
+            "range_km": 170,
+            "efficiency_wh_km": 218
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 109,
+        "fields": {
+            "brand": "Renault",
+            "vehicle": "Megane E-Tech EV40 130hp",
+            "battery_kwh": 40,
+            "acc_sec": 10.0,
+            "top_speed_km_h": 160,
+            "range_km": 245,
+            "efficiency_wh_km": 163
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 110,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan 4S",
+            "battery_kwh": 71,
+            "acc_sec": 4.0,
+            "top_speed_km_h": 250,
+            "range_km": 375,
+            "efficiency_wh_km": 189
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 111,
+        "fields": {
+            "brand": "DS",
+            "vehicle": "3 Crossback E-Tense",
+            "battery_kwh": 45,
+            "acc_sec": 8.7,
+            "top_speed_km_h": 150,
+            "range_km": 250,
+            "efficiency_wh_km": 180
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 112,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "e-Soul 64 kWh",
+            "battery_kwh": 64,
+            "acc_sec": 7.9,
+            "top_speed_km_h": 167,
+            "range_km": 370,
+            "efficiency_wh_km": 173
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 113,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Cybertruck Dual Motor",
+            "battery_kwh": 120,
+            "acc_sec": 5.0,
+            "top_speed_km_h": 190,
+            "range_km": 460,
+            "efficiency_wh_km": 261
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 114,
+        "fields": {
+            "brand": "Fiat",
+            "vehicle": "500e Cabrio",
+            "battery_kwh": 37.3,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 150,
+            "range_km": 245,
+            "efficiency_wh_km": 152
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 115,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQA 300 4MATIC",
+            "battery_kwh": 66.5,
+            "acc_sec": 7.7,
+            "top_speed_km_h": 160,
+            "range_km": 350,
+            "efficiency_wh_km": 190
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 116,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "MG5 EV Long Range",
+            "battery_kwh": 57,
+            "acc_sec": 7.7,
+            "top_speed_km_h": 185,
+            "range_km": 340,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 117,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "Marvel R",
+            "battery_kwh": 65,
+            "acc_sec": 7.9,
+            "top_speed_km_h": 200,
+            "range_km": 340,
+            "efficiency_wh_km": 191
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 118,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "Q4 e-tron 45 quattro",
+            "battery_kwh": 76.6,
+            "acc_sec": 6.9,
+            "top_speed_km_h": 180,
+            "range_km": 385,
+            "efficiency_wh_km": 199
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 119,
+        "fields": {
+            "brand": "CUPRA",
+            "vehicle": "Born 150 kW - 62 kWh",
+            "battery_kwh": 58,
+            "acc_sec": 7.3,
+            "top_speed_km_h": 160,
+            "range_km": 350,
+            "efficiency_wh_km": 166
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 120,
+        "fields": {
+            "brand": "Fiat",
+            "vehicle": "500e 3+1",
+            "battery_kwh": 37.3,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 150,
+            "range_km": 245,
+            "efficiency_wh_km": 152
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 121,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan Plus",
+            "battery_kwh": 83.7,
+            "acc_sec": 5.4,
+            "top_speed_km_h": 230,
+            "range_km": 460,
+            "efficiency_wh_km": 182
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 122,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan 4 Cross Turismo",
+            "battery_kwh": 83.7,
+            "acc_sec": 5.1,
+            "top_speed_km_h": 220,
+            "range_km": 405,
+            "efficiency_wh_km": 207
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 123,
+        "fields": {
+            "brand": "Honda",
+            "vehicle": "e Advance",
+            "battery_kwh": 28.5,
+            "acc_sec": 8.3,
+            "top_speed_km_h": 145,
+            "range_km": 170,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 124,
+        "fields": {
+            "brand": "Ford",
+            "vehicle": "Mustang Mach-E GT",
+            "battery_kwh": 88,
+            "acc_sec": 4.4,
+            "top_speed_km_h": 200,
+            "range_km": 410,
+            "efficiency_wh_km": 215
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 125,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.4 Pure Performance",
+            "battery_kwh": 52,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 160,
+            "range_km": 285,
+            "efficiency_wh_km": 182
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 126,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model X Plaid",
+            "battery_kwh": 90,
+            "acc_sec": 2.6,
+            "top_speed_km_h": 262,
+            "range_km": 455,
+            "efficiency_wh_km": 198
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 127,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Cybertruck Single Motor",
+            "battery_kwh": 100,
+            "acc_sec": 7.0,
+            "top_speed_km_h": 180,
+            "range_km": 390,
+            "efficiency_wh_km": 256
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 128,
+        "fields": {
+            "brand": "Smart",
+            "vehicle": "EQ forfour",
+            "battery_kwh": 16.7,
+            "acc_sec": 12.7,
+            "top_speed_km_h": 130,
+            "range_km": 95,
+            "efficiency_wh_km": 176
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 129,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model X Long Range",
+            "battery_kwh": 90,
+            "acc_sec": 3.9,
+            "top_speed_km_h": 250,
+            "range_km": 475,
+            "efficiency_wh_km": 189
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 130,
+        "fields": {
+            "brand": "MG",
+            "vehicle": "ZS EV Standard Range",
+            "battery_kwh": 48,
+            "acc_sec": 8.6,
+            "top_speed_km_h": 175,
+            "range_km": 260,
+            "efficiency_wh_km": 185
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 131,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "Kona Electric 39 kWh",
+            "battery_kwh": 39.2,
+            "acc_sec": 9.9,
+            "top_speed_km_h": 155,
+            "range_km": 250,
+            "efficiency_wh_km": 157
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 132,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron Sportback 55 quattro",
+            "battery_kwh": 86.5,
+            "acc_sec": 5.7,
+            "top_speed_km_h": 200,
+            "range_km": 375,
+            "efficiency_wh_km": 231
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 133,
+        "fields": {
+            "brand": "Lucid",
+            "vehicle": "Air Touring",
+            "battery_kwh": 85,
+            "acc_sec": 3.4,
+            "top_speed_km_h": 250,
+            "range_km": 530,
+            "efficiency_wh_km": 160
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 134,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron S 55 quattro",
+            "battery_kwh": 86.5,
+            "acc_sec": 4.5,
+            "top_speed_km_h": 210,
+            "range_km": 320,
+            "efficiency_wh_km": 270
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 135,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "Ariya 63kWh",
+            "battery_kwh": 63,
+            "acc_sec": 7.5,
+            "top_speed_km_h": 160,
+            "range_km": 335,
+            "efficiency_wh_km": 188
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 136,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "e-Niro 39 kWh",
+            "battery_kwh": 39.2,
+            "acc_sec": 9.8,
+            "top_speed_km_h": 155,
+            "range_km": 235,
+            "efficiency_wh_km": 167
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 137,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "Ariya e-4ORCE 87kWh",
+            "battery_kwh": 87,
+            "acc_sec": 5.7,
+            "top_speed_km_h": 200,
+            "range_km": 420,
+            "efficiency_wh_km": 207
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 138,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan",
+            "battery_kwh": 71,
+            "acc_sec": 5.4,
+            "top_speed_km_h": 230,
+            "range_km": 395,
+            "efficiency_wh_km": 180
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 139,
+        "fields": {
+            "brand": "Smart",
+            "vehicle": "EQ fortwo coupe",
+            "battery_kwh": 16.7,
+            "acc_sec": 11.6,
+            "top_speed_km_h": 130,
+            "range_km": 100,
+            "efficiency_wh_km": 167
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 140,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan Turbo",
+            "battery_kwh": 83.7,
+            "acc_sec": 3.2,
+            "top_speed_km_h": 260,
+            "range_km": 400,
+            "efficiency_wh_km": 209
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 141,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "Q4 Sportback e-tron 35",
+            "battery_kwh": 51.5,
+            "acc_sec": 9.0,
+            "top_speed_km_h": 160,
+            "range_km": 295,
+            "efficiency_wh_km": 175
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 142,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-Berlingo XL 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 11.7,
+            "top_speed_km_h": 135,
+            "range_km": 195,
+            "efficiency_wh_km": 231
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 143,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron Sportback 50 quattro",
+            "battery_kwh": 64.7,
+            "acc_sec": 6.8,
+            "top_speed_km_h": 190,
+            "range_km": 295,
+            "efficiency_wh_km": 219
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 144,
+        "fields": {
+            "brand": "CUPRA",
+            "vehicle": "Born 170 kW - 62 kWh",
+            "battery_kwh": 58,
+            "acc_sec": 6.6,
+            "top_speed_km_h": 160,
+            "range_km": 345,
+            "efficiency_wh_km": 168
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 145,
+        "fields": {
+            "brand": "Byton",
+            "vehicle": "M-Byte 95 kWh 4WD",
+            "battery_kwh": 95,
+            "acc_sec": 5.5,
+            "top_speed_km_h": 190,
+            "range_km": 390,
+            "efficiency_wh_km": 244
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 146,
+        "fields": {
+            "brand": "Ford",
+            "vehicle": "Mustang Mach-E SR AWD",
+            "battery_kwh": 68,
+            "acc_sec": 6.3,
+            "top_speed_km_h": 180,
+            "range_km": 330,
+            "efficiency_wh_km": 206
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 147,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron 55 quattro",
+            "battery_kwh": 86.5,
+            "acc_sec": 5.7,
+            "top_speed_km_h": 200,
+            "range_km": 365,
+            "efficiency_wh_km": 237
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 148,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan 4S Plus",
+            "battery_kwh": 83.7,
+            "acc_sec": 4.0,
+            "top_speed_km_h": 250,
+            "range_km": 435,
+            "efficiency_wh_km": 192
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 149,
+        "fields": {
+            "brand": "JAC",
+            "vehicle": "iEV7s",
+            "battery_kwh": 39,
+            "acc_sec": 12.0,
+            "top_speed_km_h": 132,
+            "range_km": 225,
+            "efficiency_wh_km": 173
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 150,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Zafira-e Life L 75 kWh",
+            "battery_kwh": 65,
+            "acc_sec": 13.3,
+            "top_speed_km_h": 130,
+            "range_km": 250,
+            "efficiency_wh_km": 260
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 150,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Zafira-e Life L 75 kWh",
+            "battery_kwh": 65,
+            "acc_sec": 13.3,
+            "top_speed_km_h": 130,
+            "range_km": 250,
+            "efficiency_wh_km": 260
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 151,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron S Sportback 55 quattro",
+            "battery_kwh": 86.5,
+            "acc_sec": 4.5,
+            "top_speed_km_h": 210,
+            "range_km": 335,
+            "efficiency_wh_km": 258
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 152,
+        "fields": {
+            "brand": "Toyota",
+            "vehicle": "PROACE Verso L 75 kWh",
+            "battery_kwh": 65,
+            "acc_sec": 13.1,
+            "top_speed_km_h": 130,
+            "range_km": 250,
+            "efficiency_wh_km": 260
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 153,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "Ariya e-4ORCE 87kWh Performance",
+            "battery_kwh": 87,
+            "acc_sec": 5.1,
+            "top_speed_km_h": 200,
+            "range_km": 385,
+            "efficiency_wh_km": 226
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 154,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-Berlingo M 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 11.7,
+            "top_speed_km_h": 135,
+            "range_km": 200,
+            "efficiency_wh_km": 225
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 155,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan Turbo S Cross Turismo",
+            "battery_kwh": 83.7,
+            "acc_sec": 2.9,
+            "top_speed_km_h": 250,
+            "range_km": 380,
+            "efficiency_wh_km": 220
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 156,
+        "fields": {
+            "brand": "Toyota",
+            "vehicle": "PROACE Verso M 75 kWh",
+            "battery_kwh": 65,
+            "acc_sec": 13.1,
+            "top_speed_km_h": 130,
+            "range_km": 250,
+            "efficiency_wh_km": 260
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 157,
+        "fields": {
+            "brand": "Hyundai",
+            "vehicle": "IONIQ 5 Standard Range AWD",
+            "battery_kwh": 58,
+            "acc_sec": 6.1,
+            "top_speed_km_h": 185,
+            "range_km": 305,
+            "efficiency_wh_km": 190
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 158,
+        "fields": {
+            "brand": "Kia",
+            "vehicle": "e-Soul 39 kWh",
+            "battery_kwh": 39.2,
+            "acc_sec": 9.9,
+            "top_speed_km_h": 157,
+            "range_km": 230,
+            "efficiency_wh_km": 170
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 159,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQV 300 Extra-Long",
+            "battery_kwh": 90,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 160,
+            "range_km": 320,
+            "efficiency_wh_km": 281
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 160,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-Rifter Long 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 11.7,
+            "top_speed_km_h": 135,
+            "range_km": 195,
+            "efficiency_wh_km": 231
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 161,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Combo-e Life XL 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 11.7,
+            "top_speed_km_h": 135,
+            "range_km": 195,
+            "efficiency_wh_km": 231
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 162,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Combo-e Life 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 11.7,
+            "top_speed_km_h": 135,
+            "range_km": 200,
+            "efficiency_wh_km": 225
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 163,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan 4S Cross Turismo",
+            "battery_kwh": 83.7,
+            "acc_sec": 4.1,
+            "top_speed_km_h": 240,
+            "range_km": 405,
+            "efficiency_wh_km": 207
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 164,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-Rifter Standard 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 11.7,
+            "top_speed_km_h": 135,
+            "range_km": 200,
+            "efficiency_wh_km": 225
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 165,
+        "fields": {
+            "brand": "Nissan",
+            "vehicle": "Ariya e-4ORCE 63kWh",
+            "battery_kwh": 63,
+            "acc_sec": 5.9,
+            "top_speed_km_h": 200,
+            "range_km": 325,
+            "efficiency_wh_km": 194
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 166,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-Traveller Long 75 kWh",
+            "battery_kwh": 68,
+            "acc_sec": 13.3,
+            "top_speed_km_h": 130,
+            "range_km": 260,
+            "efficiency_wh_km": 262
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 167,
+        "fields": {
+            "brand": "Audi",
+            "vehicle": "e-tron Sportback 55 quattro",
+            "battery_kwh": 86.5,
+            "acc_sec": 5.7,
+            "top_speed_km_h": 200,
+            "range_km": 375,
+            "efficiency_wh_km": 231
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 168,
+        "fields": {
+            "brand": "Byton",
+            "vehicle": "M-Byte 95 kWh 2WD",
+            "battery_kwh": 95,
+            "acc_sec": 7.5,
+            "top_speed_km_h": 190,
+            "range_km": 400,
+            "efficiency_wh_km": 238
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 169,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Zafira-e Life L 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 175,
+            "efficiency_wh_km": 257
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 170,
+        "fields": {
+            "brand": "Toyota",
+            "vehicle": "PROACE Verso L 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 175,
+            "efficiency_wh_km": 257
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 171,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQV 250 Long",
+            "battery_kwh": 60,
+            "acc_sec": 0.0,
+            "top_speed_km_h": 160,
+            "range_km": 215,
+            "efficiency_wh_km": 279
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 172,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-SpaceTourer M 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 173,
+        "fields": {
+            "brand": "Toyota",
+            "vehicle": "PROACE Verso M 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 174,
+        "fields": {
+            "brand": "Smart",
+            "vehicle": "EQ fortwo cabrio",
+            "battery_kwh": 16.7,
+            "acc_sec": 11.9,
+            "top_speed_km_h": 130,
+            "range_km": 95,
+            "efficiency_wh_km": 176
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 175,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-Traveller Standard 75 kWh",
+            "battery_kwh": 68,
+            "acc_sec": 13.3,
+            "top_speed_km_h": 130,
+            "range_km": 265,
+            "efficiency_wh_km": 257
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 176,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-SpaceTourer M 75 kWh",
+            "battery_kwh": 65,
+            "acc_sec": 13.3,
+            "top_speed_km_h": 130,
+            "range_km": 250,
+            "efficiency_wh_km": 260
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 177,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-Traveller Standard 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 13.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 178,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Zafira-e Life M 75 kWh",
+            "battery_kwh": 65,
+            "acc_sec": 13.3,
+            "top_speed_km_h": 130,
+            "range_km": 250,
+            "efficiency_wh_km": 260
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 179,
+        "fields": {
+            "brand": "Porsche",
+            "vehicle": "Taycan Turbo Cross Turismo",
+            "battery_kwh": 83.7,
+            "acc_sec": 3.3,
+            "top_speed_km_h": 250,
+            "range_km": 385,
+            "efficiency_wh_km": 217
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 180,
+        "fields": {
+            "brand": "Byton",
+            "vehicle": "M-Byte 72 kWh 2WD",
+            "battery_kwh": 72,
+            "acc_sec": 7.5,
+            "top_speed_km_h": 190,
+            "range_km": 325,
+            "efficiency_wh_km": 222
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 181,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-SpaceTourer XL 75 kWh",
+            "battery_kwh": 65,
+            "acc_sec": 13.3,
+            "top_speed_km_h": 130,
+            "range_km": 250,
+            "efficiency_wh_km": 260
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 182,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-SpaceTourer XL 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 175,
+            "efficiency_wh_km": 257
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 183,
+        "fields": {
+            "brand": "Citroen",
+            "vehicle": "e-SpaceTourer XS 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 184,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-Traveller Compact 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 185,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Zafira-e Life S 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 186,
+        "fields": {
+            "brand": "Opel",
+            "vehicle": "Zafira-e Life M 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 12.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 187,
+        "fields": {
+            "brand": "Peugeot",
+            "vehicle": "e-Traveller Long 50 kWh",
+            "battery_kwh": 45,
+            "acc_sec": 13.1,
+            "top_speed_km_h": 130,
+            "range_km": 180,
+            "efficiency_wh_km": 250
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 188,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.5 Pro Performance",
+            "battery_kwh": 77,
+            "acc_sec": 8.4,
+            "top_speed_km_h": 160,
+            "range_km": 430,
+            "efficiency_wh_km": 179
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 189,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.5 GTX",
+            "battery_kwh": 77,
+            "acc_sec": 6.3,
+            "top_speed_km_h": 180,
+            "range_km": 410,
+            "efficiency_wh_km": 188
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 190,
+        "fields": {
+            "brand": "Mercedes",
+            "vehicle": "EQV 250 Extra-Long",
+            "battery_kwh": 60,
+            "acc_sec": 0.0,
+            "top_speed_km_h": 160,
+            "range_km": 215,
+            "efficiency_wh_km": 279
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 191,
+        "fields": {
+            "brand": "Tesla",
+            "vehicle": "Model 3",
+            "battery_kwh": 57,
+            "acc_sec": 6.1,
+            "top_speed_km_h": 225,
+            "range_km": 380,
+            "efficiency_wh_km": 150
+        }
+    },
+    {
+        "model": "cars.Car",
+        "pk": 192,
+        "fields": {
+            "brand": "Volkswagen",
+            "vehicle": "ID.5 Pro",
+            "battery_kwh": 77,
+            "acc_sec": 10.4,
+            "top_speed_km_h": 160,
+            "range_km": 430,
+            "efficiency_wh_km": 179
+        }
+    }
+]
