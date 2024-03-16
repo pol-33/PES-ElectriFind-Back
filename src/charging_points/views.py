@@ -4,8 +4,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from src.charging_points.models import ChargingPointData
-from src.charging_points.serializers import ChargingPointSerializer
+#from src.charging_points.models import ChargingPointData
+#from src.charging_points.serializers import ChargingPointSerializer
 
 class ChargingPointInfoAPIView(APIView):
     def get(self, request):
