@@ -6,29 +6,28 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 #from src.charging_points.models import ChargingPointData
 #from src.charging_points.serializers import ChargingPointSerializer
+from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo
 
-class ChargingPointInfoAPIView(APIView):
-    def get(self, request):
-        return Response("This is working!")
-    
-#class RegisterUserAPIView(APIView):
-#    def post(self, request):
-#        serializer = UserSerializer(data=request.data)
-#        serializer.is_valid(raise_exception=True)
-#        serializer.save()
-#        return Response(
-#            serializer.data,
-#            status=status.HTTP_200_OK)
-#
-#
-#class UserInfoAPIView(APIView):
+#class ChargingPointsLocationsAPIView(APIView):
 #    authentication_classes = [JWTAuthentication]
 #    permission_classes = [IsAuthenticated]
 #
 #    def get(self, request):
-#        email = request.user
-#        user = UserData.objects.get(email=email)
-#        serializer = UserSerializer(user)
-#        return Response(
-#            serializer.data,
-#            status=status.HTTP_200_OK)
+#        try:
+#            chargingPointsLocations = getAllChargingPointsLocalitzations()
+#            serializer = ChargingPointSerializer(chargingPointsLocations, many=True)
+#            return Response(serializer.data, status=status.HTTP_200_OK)
+#        except Exception as e:
+#            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class ChargingPointInfoAPIView(APIView):
+    #authentication_classes = [JWTAuthentication]
+    #permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        id = 0#request.id
+        serializer = getChargingPointInfo(id)
+        return Response(
+            serializer,
+            status = status.HTTP_200_OK
+        )
