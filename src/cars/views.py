@@ -4,9 +4,9 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from src.cars.models import Car
+from src.cars.models import Car, SavedCar
 from src.cars.serializers import SavedCarSerializer, CarSerializer
-from src.cars.services import get_user_saved_cars, save_car, get_all_cars
+from src.cars.services import get_user_saved_cars, save_car, get_all_cars, delete_saved_car
 
 
 class UserSavedCarsAPIView(APIView):
@@ -38,6 +38,20 @@ class SaveCarAPIView(APIView):
             serializer = SavedCarSerializer(saved_car)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         except Car.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class DeleteSavedCarAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, saved_car_id):
+        try:
+            delete_saved_car(saved_car_id)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        except SavedCar.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
