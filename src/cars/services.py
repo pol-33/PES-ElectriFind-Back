@@ -1,0 +1,35 @@
+from typing import List
+
+from src.cars.models import SavedCar, Car
+from src.users.models import UserData
+
+
+def get_all_cars():
+    return Car.objects.all()
+
+
+def get_user_saved_cars(email: str) -> List[SavedCar]:
+    user = UserData.objects.get(email=email)
+    return SavedCar.objects.filter(user=user)
+
+
+def save_car(
+        user_email: str,
+        car_id: int,
+        car_name: str,
+        car_description: str
+) -> SavedCar:
+    user = UserData.objects.get(email=user_email)
+    car = Car.objects.get(id=car_id)
+    car_to_save = SavedCar(
+        user=user,
+        car=car,
+        name=car_name,
+        description=car_description)
+    car_to_save.save()
+    return car_to_save
+
+
+def delete_saved_car(saved_car_id: int) -> None:
+    saved_car = SavedCar.objects.get(id=saved_car_id)
+    saved_car.delete()
