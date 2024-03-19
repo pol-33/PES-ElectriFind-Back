@@ -15,12 +15,13 @@ def get_user_saved_cars(email: str) -> List[SavedCar]:
 
 def save_car(
         user_email: str,
-        car_id: int,
+        car_brand: str,
+        car_model: str,
         car_name: str,
         car_description: str
 ) -> SavedCar:
     user = UserData.objects.get(email=user_email)
-    car = Car.objects.get(id=car_id)
+    car = Car.objects.get(brand=car_brand, vehicle=car_model)
     car_to_save = SavedCar(
         user=user,
         car=car,
@@ -33,6 +34,17 @@ def save_car(
 def delete_saved_car(saved_car_id: int) -> None:
     saved_car = SavedCar.objects.get(id=saved_car_id)
     saved_car.delete()
+
+def update_saved_car(
+        saved_car_id: int,
+        new_name: str,
+        new_description: str
+) -> SavedCar:
+    saved_car = SavedCar.objects.get(id=saved_car_id)
+    saved_car.name = new_name
+    saved_car.description = new_description
+    saved_car.save()
+    return saved_car
 
 
 def get_all_brands() -> Set[str]:
