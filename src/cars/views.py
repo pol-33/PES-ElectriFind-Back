@@ -68,7 +68,7 @@ class UpdateSavedCarAPIView(APIView):
             new_description = request.data.get('new_description')
             updated_saved_car = update_saved_car(saved_car_id, new_name, new_description)
             serializer = SavedCarSerializer(updated_saved_car)
-            return Response(serializer, status=status.HTTP_200_OK)
+            return Response(serializer.data, status=status.HTTP_200_OK)
         except SavedCar.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:

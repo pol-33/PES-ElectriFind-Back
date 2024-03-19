@@ -11,7 +11,7 @@ class ModelListAPIView:
 urlpatterns = [
     path('all/', CarListAPIView.as_view()),
     path('saved-cars/', UserSavedCarsAPIView.as_view()),
-    path('saved_cars/save/', SaveCarAPIView.as_view()),
+    path('saved-cars/save/', SaveCarAPIView.as_view()),
     path('saved-cars/<int:saved_car_id>/delete/', DeleteSavedCarAPIView.as_view()),
     path('saved-cars/<int:saved_car_id>/update/', UpdateSavedCarAPIView.as_view()),
     path('brands/', BrandListAPIView.as_view()),
