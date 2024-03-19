@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Set
 
 from src.cars.models import SavedCar, Car
 from src.users.models import UserData
@@ -33,3 +33,20 @@ def save_car(
 def delete_saved_car(saved_car_id: int) -> None:
     saved_car = SavedCar.objects.get(id=saved_car_id)
     saved_car.delete()
+
+
+def get_all_brands() -> Set[str]:
+    cars = Car.objects.all()
+    brands = set()
+    for car in cars:
+        brands.add(car.brand)
+    return brands
+
+
+def get_brand_models(brand: str) -> Set[str]:
+    brand_cars = Car.objects.filter(brand=brand)
+    models = set()
+    for car in brand_cars:
+        models.add(car.vehicle)
+    return models
+

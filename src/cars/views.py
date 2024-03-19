@@ -6,7 +6,8 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.cars.models import Car, SavedCar
 from src.cars.serializers import SavedCarSerializer, CarSerializer
-from src.cars.services import get_user_saved_cars, save_car, get_all_cars, delete_saved_car
+from src.cars.services import get_user_saved_cars, save_car, get_all_cars, delete_saved_car, get_all_brands, \
+    get_brand_models
 
 
 class UserSavedCarsAPIView(APIView):
@@ -57,14 +58,38 @@ class DeleteSavedCarAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 
-class CarsListAPIView(APIView):
+class CarListAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
-            all_cars = get_all_cars()
-            serializer = CarSerializer(all_cars, many=True)
+            cars = get_all_cars()
+            serializer = CarSerializer(cars, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class BrandListAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            brands = get_all_brands()
+            return Response(brands, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class BrandModelListAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, brand):
+        try:
+            brand_models = get_brand_models(brand)
+            return Response(brand_models, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
