@@ -23,5 +23,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('prova/', include('src.prova.urls')),
     path('obtener-ruta/', views.obtener_ruta, name='obtener-ruta'),
-    path('cancelar_ruta/', views.cancelar_ruta, name='cancelar_ruta')
+    path('cancelar_ruta/', views.cancelar_ruta, name='cancelar-ruta')
 ]
