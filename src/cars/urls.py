@@ -4,10 +4,6 @@ from src.cars.views import UserSavedCarsAPIView, SaveCarAPIView, CarListAPIView,
     BrandListAPIView, BrandModelListAPIView, UpdateSavedCarAPIView
 
 
-class ModelListAPIView:
-    pass
-
-
 urlpatterns = [
     path('all/', CarListAPIView.as_view()),
     path('saved-cars/', UserSavedCarsAPIView.as_view()),
