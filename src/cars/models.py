@@ -12,6 +12,9 @@ class Car(models.Model):
     range_km = models.IntegerField()
     efficiency_wh_km = models.IntegerField()
 
+    class Meta:
+        unique_together = ('brand', 'vehicle')
+
     def __str__(self):
         return f"{self.brand} - {self.vehicle}"
 
