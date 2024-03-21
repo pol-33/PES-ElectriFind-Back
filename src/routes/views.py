@@ -9,23 +9,24 @@ def obtener_ruta(request):
     if request.method == 'GET':
         origen = request.GET.get('origen')
         destino = request.GET.get('destino')
-
-        api_key = settings.GOOGLE_MAPS_API_KEY
+        api_key = request.GET.get('key')
 
         # Solicitamos a la API
-        url = f'https://maps.googleapis.com/maps/api/directions/json?origin={origen}&destination={destino}&key={api_key}'
-        response = requests.get(url)
+        if origen and destino and api_key:
+            url = f'https://maps.googleapis.com/maps/api/directions/json?origin={origen}&destination={destino}&key={api_key}'
+            response = requests.get(url)
+            data = response.json()
 
-        data = response.json()
-        if data['status'] == 'OK':
-            ruta = data['routes'][0]
-            return JsonResponse({'ruta':ruta})
-
+            if data['status'] == 'OK':
+                ruta = data['routes'][0]
+                return JsonResponse({'ruta': ruta})
+            else:
+                return JsonResponse({'error': 'Error al obtener la ruta'}, status=400)
         else:
-            return JsonResponse({'error': 'Error al obtener la ruta'}, status=400)
+            return JsonResponse({'error': 'Faltan parametros'}, status=400)
 
     else:
-        return JsonResponse({'error': 'Metodo no permitido'}, status=405)
+        return JsonResponse({'error': 'Método no permitido'}, status=405)
 
 
 def cancelar_ruta(request):
