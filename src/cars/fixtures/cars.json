@@ -155,19 +155,7 @@
             "efficiency_wh_km": 177
         }
     },
-    {
-        "model": "cars.Car",
-        "pk": 13,
-        "fields": {
-            "brand": "Tesla",
-            "vehicle": "Model 3 Long Range Dual Motor",
-            "battery_kwh": 76,
-            "acc_sec": 4.4,
-            "top_speed_km_h": 233,
-            "range_km": 490,
-            "efficiency_wh_km": 155
-        }
-    },
+    
     {
         "model": "cars.Car",
         "pk": 14,
@@ -625,19 +613,6 @@
     },
     {
         "model": "cars.Car",
-        "pk": 49,
-        "fields": {
-            "brand": "Audi",
-            "vehicle": "e-tron 55 quattro",
-            "battery_kwh": 86.5,
-            "acc_sec": 5.7,
-            "top_speed_km_h": 200,
-            "range_km": 365,
-            "efficiency_wh_km": 237
-        }
-    },
-    {
-        "model": "cars.Car",
         "pk": 50,
         "fields": {
             "brand": "Lexus",
@@ -924,19 +899,6 @@
     },
     {
         "model": "cars.Car",
-        "pk": 72,
-        "fields": {
-            "brand": "Hyundai",
-            "vehicle": "Kona Electric 39 kWh",
-            "battery_kwh": 39.2,
-            "acc_sec": 9.9,
-            "top_speed_km_h": 155,
-            "range_km": 250,
-            "efficiency_wh_km": 157
-        }
-    },
-    {
-        "model": "cars.Car",
         "pk": 73,
         "fields": {
             "brand": "Audi",
@@ -1011,19 +973,6 @@
             "top_speed_km_h": 135,
             "range_km": 165,
             "efficiency_wh_km": 144
-        }
-    },
-    {
-        "model": "cars.Car",
-        "pk": 79,
-        "fields": {
-            "brand": "Hyundai",
-            "vehicle": "Kona Electric 64 kWh",
-            "battery_kwh": 64,
-            "acc_sec": 7.9,
-            "top_speed_km_h": 167,
-            "range_km": 395,
-            "efficiency_wh_km": 162
         }
     },
     {
@@ -1704,19 +1653,6 @@
     },
     {
         "model": "cars.Car",
-        "pk": 132,
-        "fields": {
-            "brand": "Audi",
-            "vehicle": "e-tron Sportback 55 quattro",
-            "battery_kwh": 86.5,
-            "acc_sec": 5.7,
-            "top_speed_km_h": 200,
-            "range_km": 375,
-            "efficiency_wh_km": 231
-        }
-    },
-    {
-        "model": "cars.Car",
         "pk": 133,
         "fields": {
             "brand": "Lucid",
@@ -1912,19 +1848,6 @@
     },
     {
         "model": "cars.Car",
-        "pk": 148,
-        "fields": {
-            "brand": "Porsche",
-            "vehicle": "Taycan 4S Plus",
-            "battery_kwh": 83.7,
-            "acc_sec": 4.0,
-            "top_speed_km_h": 250,
-            "range_km": 435,
-            "efficiency_wh_km": 192
-        }
-    },
-    {
-        "model": "cars.Car",
         "pk": 149,
         "fields": {
             "brand": "JAC",
@@ -1934,19 +1857,6 @@
             "top_speed_km_h": 132,
             "range_km": 225,
             "efficiency_wh_km": 173
-        }
-    },
-    {
-        "model": "cars.Car",
-        "pk": 150,
-        "fields": {
-            "brand": "Opel",
-            "vehicle": "Zafira-e Life L 75 kWh",
-            "battery_kwh": 65,
-            "acc_sec": 13.3,
-            "top_speed_km_h": 130,
-            "range_km": 250,
-            "efficiency_wh_km": 260
         }
     },
     {
