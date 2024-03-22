@@ -2,11 +2,10 @@
 from django.db import models
 
 class FavoriteChargingPointData(models.Model):
-    id = models.CharField(max_length=100, unique=True)
-    latitud = models.DecimalField()
-    longitud = models.DecimalField()
+    latitude = models.FloatField()
+    longitude = models.FloatField()
 
-    REQUIRED_FIELDS = ['id', 'latitud', 'longitud']
+    REQUIRED_FIELDS = ['latitude', 'longitude']
     def __str__(self):
         return self.id
 
