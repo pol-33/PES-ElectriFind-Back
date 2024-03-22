@@ -5,7 +5,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/obtener_ruta/', views.obtener_ruta),
+    path('api/routes/', include('src.routes.urls')),
     path('api/users/', include('src.users.urls')),
     path('api/cars/', include('src.cars.urls')),
     path('api/charging_points/', include('src.charging_points.urls')),
