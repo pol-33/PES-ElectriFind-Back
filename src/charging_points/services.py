@@ -1,11 +1,13 @@
 import pandas as pd
 from sodapy import Socrata
+from typing import List, Set
 
 #client = Socrata("analisi.transparenciacatalunya.cat", None)
 #results = client.get("tb2m-m33b", limit=1500)
 #print(results)
 #results_df = pd.DataFrame.from_records(results)
-
+from src.charging_points.models import FavoriteChargingPointData as Fav
+from src.users.models import UserData
 
 def getAllChargingPointsLocalitzations():
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
@@ -34,3 +36,27 @@ def getChargingPointInfo(id):
                       '"}')
             break
     return result
+
+def getUserSavedFavoriteChargingPoints(email: str) -> List[Fav]:
+    user = UserData.objects.get(email=email)
+    return Fav.objects.filter(user=user)
+
+def saveFavoriteChargingPoints(
+        user_email: str,
+        id: str,
+        latitud: float,
+        longitud: float,
+) -> Fav:
+    user = UserData.objects.get(email=user_email)
+    fav_to_save = Fav(
+        user=user,
+        id=id,
+        latitud=latitud,
+        longitud=longitud
+        )
+    fav_to_save.save()
+    return fav_to_save
+
+def deleteSavedFavoriteChargingPoints(fav_id: int) -> None:
+    fav = Fav.objects.get(id=fav_id)
+    fav.delete()
