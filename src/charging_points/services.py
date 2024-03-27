@@ -23,17 +23,17 @@ def getChargingPointInfo(id):
     result = "nothing"
     for ind in df.index:
         if(str(df['id'][ind]) == id):
-            result = ('{"id": "' +  str(df['id'][ind]) + 
-                      '", "adreca": "' + str(df['adreca'][ind]) +
-                      '", "tipus_velocitat": "' + str(df['tipus_velocitat'][ind]) + 
-                      '", "connexio": "' + str(df['connexio'][ind]) + 
-                      '", "latitud": ' + str(df['latitud'][ind]) + 
-                      ', "longitud": ' + str(df['longitud'][ind]) + 
-                      ', "kw": ' + str(df['kw'][ind]) + 
-                      ', "provincia": "' + str(df['provincia'][ind]) + 
-                      '", "municipi": "' + str(df['municipi'][ind]) + 
-                      '", "codimun": "' + str(df['codimun'][ind]) + 
-                      '"}')
+            result = ("{\"id\": \"" +  str(df['id'][ind]) + 
+                      "\", \"adreca\": \"" + str(df['adreca'][ind]) +
+                      "\", \"tipus_velocitat\": \"" + str(df['tipus_velocitat'][ind]) + 
+                      "\", \"connexio\": \"" + str(df['connexio'][ind]) + 
+                      "\", \"latitud\": " + str(df['latitud'][ind]) + 
+                      ", \"longitud\": " + str(df['longitud'][ind]) + 
+                      ", \"kw\": " + str(df['kw'][ind]) + 
+                      ", \"provincia\": \"" + str(df['provincia'][ind]) + 
+                      "\", \"municipi\": \"" + str(df['municipi'][ind]) + 
+                      "\", \"codimun\": \"" + str(df['codimun'][ind]) + 
+                      "\"}")
             break
     return result
 
@@ -43,20 +43,16 @@ def getUserSavedFavoriteChargingPoints(email: str) -> List[Fav]:
 
 def saveFavoriteChargingPoints(
         user_email: str,
-        id: str,
-        latitud: float,
-        longitud: float,
+        id: str
 ) -> Fav:
     user = UserData.objects.get(email=user_email)
     fav_to_save = Fav(
         user=user,
-        id=id,
-        latitud=latitud,
-        longitud=longitud
+        id=id
         )
     fav_to_save.save()
     return fav_to_save
 
-def deleteSavedFavoriteChargingPoints(fav_id: int) -> None:
-    fav = Fav.objects.get(id=fav_id)
+def deleteSavedFavoriteChargingPoints(fav_id: str, fav_user: str) -> None:
+    fav = Fav.objects.get(id=fav_id, user=fav_user)
     fav.delete()
