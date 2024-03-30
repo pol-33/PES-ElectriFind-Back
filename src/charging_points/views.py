@@ -14,9 +14,8 @@ class ChargingPointsLocationsAPIView(APIView):
 
     def get(self, request):
         try:
-            chargingPointsLocations = getAllChargingPointsLocalitzations()
-            #serializer = ChargingPointSerializer(chargingPointsLocations, many=True)
-            return Response(chargingPointsLocations, status=status.HTTP_200_OK)
+            rawdata = getAllChargingPointsLocalitzations()
+            return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
@@ -26,9 +25,9 @@ class ChargingPointInfoAPIView(APIView):
 
     def get(self, request):
         id = request.id
-        serializer = getChargingPointInfo(id)
+        rawdata = getChargingPointInfo(id)
         return Response(
-            serializer,
+            rawdata,
             status = status.HTTP_200_OK
         )
     
@@ -39,18 +38,7 @@ class UserFavoriteChargingPointsAPIView(APIView):
     def get(self, request):
         try:
             user_email = request.user
-            saved_favs = getUserSavedFavoriteChargingPoints(user_email)
-            #saved_favs = [FavoriteChargingPointData(user= "", id="44185803")]
-            firstTime = True
-            rawdata = '['
-            for x in saved_favs:
-                if (firstTime):
-                    firstTime = False
-                else:
-                    rawdata += ", "
-                rawdata += getChargingPointInfo(x.__str__())
-            rawdata += ']'
-            #serializer = ChargingPointSerializer(saved_favs, many=True)
+            rawdata = getUserSavedFavoriteChargingPoints(user_email)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
