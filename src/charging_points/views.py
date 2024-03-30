@@ -32,8 +32,8 @@ class ChargingPointInfoAPIView(APIView):
         )
     
 class UserFavoriteChargingPointsAPIView(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
+    #authentication_classes = [JWTAuthentication]
+    #permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
@@ -44,8 +44,8 @@ class UserFavoriteChargingPointsAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
 class SaveFavoriteChargingPointAPIView(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
+    #authentication_classes = [JWTAuthentication]
+    #permission_classes = [IsAuthenticated]
 
     def post(self, request):
         try:
@@ -61,8 +61,8 @@ class SaveFavoriteChargingPointAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
 class DeleteSavedFavoriteChargingPointAPIView(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
+    #authentication_classes = [JWTAuthentication]
+    #permission_classes = [IsAuthenticated]
 
     def delete(self, request):
         email = request.user
