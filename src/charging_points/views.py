@@ -30,10 +30,11 @@ class ChargingPointInfoAPIView(APIView):
             rawdata,
             status = status.HTTP_200_OK
         )
-    
+
+import traceback
 class UserFavoriteChargingPointsAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
@@ -41,6 +42,7 @@ class UserFavoriteChargingPointsAPIView(APIView):
             rawdata = getUserSavedFavoriteChargingPoints(user_email)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
+            traceback.print_exc()  # This will print the exception traceback
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
 class SaveFavoriteChargingPointAPIView(APIView):

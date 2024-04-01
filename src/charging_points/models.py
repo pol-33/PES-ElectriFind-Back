@@ -1,9 +1,10 @@
+from src.users.models import UserData
 
 from django.db import models
 
 class FavoriteChargingPointData(models.Model):
-    user = models.CharField()
-    id = models.CharField(primary_key=True)
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    id = models.CharField(max_length=250, primary_key=True)
 
     REQUIRED_FIELDS = ['user', 'id']
     def __str__(self):
