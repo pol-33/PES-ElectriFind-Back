@@ -23,8 +23,7 @@ class ChargingPointInfoAPIView(APIView):
     #authentication_classes = [JWTAuthentication]
     #permission_classes = [IsAuthenticated]
 
-    def get(self, request):
-        id = request.id
+    def get(self, request, id):
         rawdata = getChargingPointInfo(id)
         return Response(
             rawdata,
