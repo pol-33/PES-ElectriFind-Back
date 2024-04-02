@@ -4,7 +4,7 @@ from django.urls import path
 from src.charging_points.views import ChargingPointInfoAPIView, ChargingPointsLocationsAPIView, UserFavoriteChargingPointsAPIView, SaveFavoriteChargingPointAPIView, DeleteSavedFavoriteChargingPointAPIView
 
 urlpatterns = [
-    path('info/', ChargingPointInfoAPIView.as_view()),
+    path('info/<str:id>', ChargingPointInfoAPIView.as_view()),
     path('all/', ChargingPointsLocationsAPIView.as_view()),
     path('fav_all/', UserFavoriteChargingPointsAPIView.as_view()),
     path('fav_save/', SaveFavoriteChargingPointAPIView.as_view()),
