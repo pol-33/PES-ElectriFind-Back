@@ -54,7 +54,7 @@ def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
 
 def saveFavoriteChargingPoints(user_email: str, fav_id: str) -> Fav:
     user = UserData.objects.get(email=user_email)
-    fav_to_save = Fav(user=user.__str__(), id=fav_id)
+    fav_to_save = Fav(user=user, id=fav_id)
     fav_to_save.save()
     return fav_to_save
 
