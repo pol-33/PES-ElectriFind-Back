@@ -1,0 +1,63 @@
+import pandas as pd
+from sodapy import Socrata
+from typing import List, Set
+
+#client = Socrata("analisi.transparenciacatalunya.cat", None)
+#results = client.get("tb2m-m33b", limit=1500)
+#print(results)
+#results_df = pd.DataFrame.from_records(results)
+from src.charging_points.models import FavoriteChargingPointData as Fav
+from src.users.models import UserData
+
+def getAllChargingPointsLocalitzations() -> str:
+    df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
+    df = df.filter(items=['id', 'latitud', 'longitud'])
+    result = df.to_json(orient="records")
+    return result
+
+def getChargingPointInfo(id) -> str:
+    df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
+    df = df.drop(columns=['promotor_gestor', 'acces', 'ac_dc', 'adre_a', 'codiprov', 'nplaces_estaci', 'tipus_vehicle', 'geocoded_column', ':@computed_region_bh64_c7uy', ':@computed_region_wvic_k925'])
+    df = df.rename(columns={"designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
+    
+    result = "nothing"
+    for ind in df.index:
+        if(str(df['id'][ind]) == id):
+            result = ("{\"id\": \"" +  str(df['id'][ind]) + 
+                      "\", \"adreca\": \"" + str(df['adreca'][ind]) +
+                      "\", \"tipus_velocitat\": \"" + str(df['tipus_velocitat'][ind]) + 
+                      "\", \"connexio\": \"" + str(df['connexio'][ind]) + 
+                      "\", \"latitud\": " + str(df['latitud'][ind]) + 
+                      ", \"longitud\": " + str(df['longitud'][ind]) + 
+                      ", \"kw\": " + str(df['kw'][ind]) + 
+                      ", \"provincia\": \"" + str(df['provincia'][ind]) + 
+                      "\", \"municipi\": \"" + str(df['municipi'][ind]) + 
+                      "\", \"codimun\": \"" + str(df['codimun'][ind]) + 
+                      "\"}")
+            break
+    return result
+
+def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
+    user = UserData.objects.get(email=user_email)
+    saved_favs = Fav.objects.filter(user=user)
+    firstTime = True
+    rawdata = '['
+    
+    for x in saved_favs:
+        if (firstTime):
+            firstTime = False
+        else:
+            rawdata += ", "
+        rawdata += getChargingPointInfo(x.__str__())
+    rawdata += ']'
+    return rawdata
+
+def saveFavoriteChargingPoints(user_email: str, fav_id: str) -> Fav:
+    user = UserData.objects.get(email=user_email)
+    fav_to_save = Fav(user=user, id=fav_id)
+    fav_to_save.save()
+    return fav_to_save
+
+def deleteSavedFavoriteChargingPoints(fav_id: str, user_email: str) -> None:
+    fav = Fav.objects.get(id=fav_id, user=user_email)
+    fav.delete()
