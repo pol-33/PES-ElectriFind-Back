@@ -49,17 +49,17 @@ def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
             firstTime = False
         else:
             rawdata += ", "
-        rawdata += getChargingPointInfo(x.__str__())
+        rawdata += getChargingPointInfo(x.getChrgId())
     rawdata += ']'
     return rawdata
 
 def saveFavoriteChargingPoints(user_email: str, fav_id: str) -> Fav:
     localUser = UserData.objects.get(email=user_email)
-    fav_to_save = Fav(user=localUser, id=fav_id)
+    fav_to_save = Fav(user=localUser, chargingPoint_id=fav_id)
     fav_to_save.save()
     return fav_to_save
 
 def deleteSavedFavoriteChargingPoints(fav_id: str, user_email: str) -> None:
     localUser = UserData.objects.get(email=user_email)
-    fav = Fav.objects.get(id=fav_id, user=localUser)
+    fav = Fav.objects.get(chargingPoint_id=fav_id, user=localUser)
     fav.delete()
