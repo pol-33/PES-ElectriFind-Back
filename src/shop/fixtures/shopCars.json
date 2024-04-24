@@ -1,6 +1,26 @@
 [
   {
-    "name": "coche 1 pequeño",
-    "price": "10"
+    "model": "shop.shopcar",
+    "pk": 1,
+    "fields": {
+      "name": "coche pequeño",
+      "price": 10
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 2,
+    "fields": {
+      "name": "coche mediano",
+      "price": 20
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 3,
+    "fields": {
+      "name": "coche grande",
+      "price": 30
+    }
   }
 ]
