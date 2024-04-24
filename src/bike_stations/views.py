@@ -6,25 +6,25 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.bike_stations.models import FavoriteBikeStation
 from src.bike_stations.serializers import BikeStationSerializer
-from src.bike_stations.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints
+from src.bike_stations.services import getAllBikeStationsLocalitzations, getBikeStationInfo, getUserSavedFavoriteBikeStations, saveFavoriteBikeStations, deleteSavedFavoriteBikeStations
 
 class BikeStationLocationsAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
-            rawdata = getAllChargingPointsLocalitzations()
+            rawdata = getAllBikeStationsLocalitzations()
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class BikeStationInfoAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, id):
-        rawdata = getChargingPointInfo(id)
+        rawdata = getBikeStationInfo(id)
         return Response(
             rawdata,
             status = status.HTTP_200_OK
@@ -38,7 +38,7 @@ class UserFavoriteBikeStationsAPIView(APIView):
     def get(self, request):
         try:
             user_email = request.user
-            rawdata = getUserSavedFavoriteChargingPoints(user_email)
+            rawdata = getUserSavedFavoriteBikeStations(user_email)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             traceback.print_exc()  # This will print the exception traceback
@@ -53,25 +53,25 @@ class SaveFavoriteBikeStationAPIView(APIView):
             user_email = request.user
             id = request.data.get('id')
             
-            saved_fav = saveFavoriteChargingPoints(user_email, id)
-            serializer = ChargingPointSerializer(saved_fav)
+            saved_fav = saveFavoriteBikeStations(user_email, id)
+            serializer = BikeStationSerializer(saved_fav)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
-        except FavoriteChargingPointData.DoesNotExist as e:
+        except FavoriteBikeStation.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
 class DeleteSavedFavoriteBikeStationAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def delete(self, request):
         email = request.user
         id = request.id
         try:
-            deleteSavedFavoriteChargingPoints(id, email)
+            deleteSavedFavoriteBikeStations(id, email)
             return Response(status=status.HTTP_204_NO_CONTENT)
-        except FavoriteChargingPointData.DoesNotExist as e:
+        except FavoriteBikeStation.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
