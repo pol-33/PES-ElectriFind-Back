@@ -1,7 +1,7 @@
 from django.urls import path
 
-from src.shop import views
+from src.shop.views import GetCarsShopAPIView
 
 urlpatterns = [
-    path('cars_shop/', views.get_cars_shop, name='get_cars_shop'),
+    path('cars_shop/', GetCarsShopAPIView.as_view()),
 ]
