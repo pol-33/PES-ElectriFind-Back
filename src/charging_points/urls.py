@@ -9,5 +9,4 @@ urlpatterns = [
     path('fav_all/', UserFavoriteChargingPointsAPIView.as_view()),
     path('fav_save/', SaveFavoriteChargingPointAPIView.as_view()),
     path('fav_delete/', DeleteSavedFavoriteChargingPointAPIView.as_view()),
-    
 ]

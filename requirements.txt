@@ -8,3 +8,4 @@ sodapy
 requests~=2.31.0
 djangorestframework-simplejwt~=5.3.1
 polyline~=1.4.0
+Pillow==10.3.0

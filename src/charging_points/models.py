@@ -17,6 +17,18 @@ class FavoriteChargingPointData(models.Model):
             )
         ]
 
+
+class ChargingPointEvaluation(models.Model):
+    charging_point_id = models.IntegerField() 
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    rating = models.IntegerField(default=0)
+    comment = models.TextField(blank=True, null=True)
+    picture = models.ImageField(upload_to='charging_point_images/', blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    def __str__(self):
+        return self.id
+
 #class FavoriteChargingPointData(models.Model):
 #    id = models.CharField(max_length=100, unique=True)
 #    speed = models.CharField(max_length=100)
