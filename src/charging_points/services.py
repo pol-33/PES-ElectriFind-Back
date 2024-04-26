@@ -40,7 +40,7 @@ def getChargingPointInfo(id) -> str:
 def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
     user = UserData.objects.get(email=user_email)
     saved_favs = Fav.objects.filter(user=user)
-    firstTime = True
+    firstTime = True 
     rawdata = '['
     
     for x in saved_favs:

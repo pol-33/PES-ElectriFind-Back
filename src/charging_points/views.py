@@ -5,7 +5,7 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.charging_points.models import FavoriteChargingPointData
-from src.charging_points.serializers import ChargingPointSerializer
+from src.charging_points.serializers import ChargingPointSerializer 
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints
 
 class ChargingPointsLocationsAPIView(APIView):
