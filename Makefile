@@ -6,4 +6,4 @@ stop:
 	@docker-compose -f docker-compose.yml down
 
 test:
-	@docker-compose -f docker-compose.test.yml up --build
+	@docker exec server python manage.py test
