@@ -24,7 +24,7 @@ class CarModelTest(TestCase):
         with self.assertRaises(Exception):
             Car.objects.create(
                 brand='Tesla',
-                vehicle='Model S',
+                vehicle='Model A',
                 battery_kwh=120.0,
                 acc_sec=2.4,
                 top_speed_km_h=260,
