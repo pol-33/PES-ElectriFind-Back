@@ -4,7 +4,8 @@ from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from src.shop.models import ShopCar
+from src.shop.models import ShopCar, Purchase
+from datetime import datetime
 
 class GetCarsShopAPIView(APIView):
 
@@ -12,10 +13,23 @@ class GetCarsShopAPIView(APIView):
     permission_classes = [IsAuthenticated]
     def get(self, request):
         try:
-            user = request.user
-            print("User:", user)
-            cars = ShopCar.objects.exclude(purchased_by__in=[user])
-            data = [{'name': car.name, 'price': car.price} for car in cars]
+            cars = ShopCar.objects.all()
+            data = [{'id': car.id, 'name': car.name, 'price': car.price} for car in cars]
             return Response(data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class PurchaseCarAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        try:
+            user = request.user
+            car_id = request.data.get('car_id')  # Obtener el ID del coche desde el frontend
+            car = ShopCar.objects.get(id=car_id)
+            purchase = Purchase.objects.create(user=user, car=car, purchase_date=datetime.now())
+            return Response({'message': 'Compra realizada exitosamente'}, status=status.HTTP_201_CREATED)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
