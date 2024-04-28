@@ -16,7 +16,17 @@ class GetCarsShopAPIView(APIView):
     permission_classes = [IsAuthenticated]
     def get(self, request):
         try:
-            cars = ShopCar.objects.all()
+            email = request.user
+            user = UserData.objects.get(email=email)
+
+            cars_bought_ids = Purchase.objects.filter(user=user).values_list('car_id', flat=True)   # todos los coches comprados por el usuario
+
+            if not cars_bought_ids:             # si el usuario no compra nada, se devuelve todo
+                cars = ShopCar.objects.all()
+
+            else:   # sino, filtramos
+                cars = ShopCar.objects.exclude(id__in=cars_bought_ids)
+
             data = [{'id': car.id, 'name': car.name, 'price': car.price} for car in cars]
             return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
