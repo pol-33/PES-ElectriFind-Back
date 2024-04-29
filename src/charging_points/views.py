@@ -9,8 +9,8 @@ from src.charging_points.serializers import ChargingPointSerializer
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints
 
 class ChargingPointsLocationsAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
@@ -20,8 +20,8 @@ class ChargingPointsLocationsAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class ChargingPointInfoAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request, id):
         rawdata = getChargingPointInfo(id)
@@ -51,7 +51,7 @@ class SaveFavoriteChargingPointAPIView(APIView):
     def post(self, request):
         try:
             user_email = request.user
-            id = request.data.get('id')
+            id = request.data.get('chargingPoint_id')
             
             saved_fav = saveFavoriteChargingPoints(user_email, id)
             serializer = ChargingPointSerializer(saved_fav)
@@ -62,12 +62,12 @@ class SaveFavoriteChargingPointAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
 class DeleteSavedFavoriteChargingPointAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
-    def delete(self, request):
+    def post(self, request):
         email = request.user
-        id = request.id
+        id = request.data.get('chargingPoint_id')
         try:
             deleteSavedFavoriteChargingPoints(id, email)
             return Response(status=status.HTTP_204_NO_CONTENT)

@@ -8,6 +8,7 @@ from typing import List, Set
 #results_df = pd.DataFrame.from_records(results)
 from src.charging_points.models import FavoriteChargingPointData as Fav
 from src.users.models import UserData
+from src.users.models import UserManager
 
 def getAllChargingPointsLocalitzations() -> str:
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
@@ -44,20 +45,23 @@ def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
     rawdata = '['
     
     for x in saved_favs:
-        if (firstTime):
-            firstTime = False
-        else:
-            rawdata += ", "
-        rawdata += getChargingPointInfo(x.__str__())
+        cp_info = getChargingPointInfo(x.getChrgId())
+        if (cp_info != "nothing"):
+            if (firstTime):
+                firstTime = False
+            else:
+                rawdata += ", "
+            rawdata += cp_info
     rawdata += ']'
     return rawdata
 
 def saveFavoriteChargingPoints(user_email: str, fav_id: str) -> Fav:
-    user = UserData.objects.get(email=user_email)
-    fav_to_save = Fav(user=user, id=fav_id)
+    localUser = UserData.objects.get(email=user_email)
+    fav_to_save = Fav(user=localUser, chargingPoint_id=fav_id)
     fav_to_save.save()
     return fav_to_save
 
 def deleteSavedFavoriteChargingPoints(fav_id: str, user_email: str) -> None:
-    fav = Fav.objects.get(id=fav_id, user=user_email)
+    localUser = UserData.objects.get(email=user_email)
+    fav = Fav.objects.get(chargingPoint_id=fav_id, user=localUser)
     fav.delete()

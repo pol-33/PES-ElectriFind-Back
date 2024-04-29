@@ -18,16 +18,16 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v3
-      with:
-        python-version: ${{ matrix.python-version }}
-        
-    - name: Install Dependencies
+    - name: Start environment
+      run: make start
+
+    - name: Wait for the environment to get up
       run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        
-    - name: Run Tests
-      run: |
-        python manage.py test
+        while ! make ping &>/dev/null; do
+          echo "Waiting for database connection..."
+          sleep 2
+        done
+
+    - name: Run tests
+      run: make test
+
