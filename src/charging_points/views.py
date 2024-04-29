@@ -6,7 +6,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.charging_points.models import FavoriteChargingPointData
 from src.charging_points.serializers import ChargingPointSerializer
-from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints
+from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation
 
 class ChargingPointsLocationsAPIView(APIView):
     authentication_classes = [JWTAuthentication]
@@ -15,6 +15,18 @@ class ChargingPointsLocationsAPIView(APIView):
     def get(self, request):
         try:
             rawdata = getAllChargingPointsLocalitzations()
+            return Response(rawdata, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class CharginPointsOfLocationAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, lat, long):
+        print("getChargingPointsOfLocation function called")
+        try:
+            rawdata = getChargingPointsOfLocation(lat, long)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
