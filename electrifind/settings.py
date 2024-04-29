@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'src.users',
     'src.cars',
     'src.charging_points',
+    'src.shop'
 ]
 
 MIDDLEWARE = [

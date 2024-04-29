@@ -7,3 +7,4 @@ from src.users.models import UserData, UserManager
 def testUser():
     u = UserManager.create_user("email@email.com", "password")
     Fav (u, "0")
+
