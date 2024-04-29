@@ -1,5 +1,7 @@
 import requests
 import polyline
+import json
+import src.charging_points.services as getAllChargingPointsLocalitzations
 
 
 def get_total_rute(origin: str, destination: str, api_key: str):
@@ -52,7 +54,24 @@ def get_route(origin: str, destination: str, api_key: str):
     return route
 
 
-def get_nearest_bike_station(location: str):        # como parametro, el punto donde queremos buscar las bicis, quiza tmb cal añadir la lista de puntos de bici
+def get_nearest_bike_station(location: str):
 
+    charging_points_str = getAllChargingPointsLocalitzations()  # cogemos los json (x ahora, coches)
 
-    return 0
+    charging_points = json.loads(charging_points_str)  # los transformamos a json
+
+    barcelona_coords = (41.3851, 2.1734)  # Coordenadas de bcn
+
+    min_distance = float('inf')
+    nearest_station = None
+
+    for point in charging_points:
+        point_coords = (float(point['latitud']), float(point['longitud']))
+
+        distance = ((barcelona_coords[0] - point_coords[0]) ** 2 + (barcelona_coords[1] - point_coords[1]) ** 2) ** 0.5
+
+        if distance < min_distance:
+            min_distance = distance
+            nearest_station = point
+
+    return f"{nearest_station['latitud']},{nearest_station['longitud']}"
