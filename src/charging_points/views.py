@@ -84,11 +84,15 @@ class ChargingPointEvaluationAPIView(APIView):
     def post(self, request, charging_point_id):
         data = request.data.copy()
         data['charging_point_id'] = charging_point_id
+        data['user'] = request.user.pk
+        print("Received data:", data)  # Log incoming data
         serializer = ChargingPointEvaluationSerializer(data=data)
         if serializer.is_valid():
-            serializer.save(user=request.user)
+            serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        else:
+            print("Validation Errors:", serializer.errors)  # Log validation errors
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     def delete(self, request, charging_point_id, evaluation_id):
         try:
