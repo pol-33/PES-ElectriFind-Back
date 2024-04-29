@@ -45,11 +45,13 @@ def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
     rawdata = '['
     
     for x in saved_favs:
-        if (firstTime):
-            firstTime = False
-        else:
-            rawdata += ", "
-        rawdata += getChargingPointInfo(x.getChrgId())
+        cp_info = getChargingPointInfo(x.getChrgId())
+        if (cp_info != "nothing"):
+            if (firstTime):
+                firstTime = False
+            else:
+                rawdata += ", "
+            rawdata += cp_info
     rawdata += ']'
     return rawdata
 

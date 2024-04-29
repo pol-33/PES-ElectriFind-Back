@@ -11,3 +11,4 @@ urlpatterns = [
     path('fav_delete/', DeleteSavedFavoriteChargingPointAPIView.as_view()),
     path('evaluation/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),
 ]
+
