@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     'src.cars',
     'src.charging_points',
     'src.bike_stations',
-    'src.shop'
+    'src.shop',
     'src.routesBikes'
 ]
 
