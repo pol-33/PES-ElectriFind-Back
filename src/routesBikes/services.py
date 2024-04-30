@@ -65,6 +65,7 @@ def get_nearest_bike_station(location: str):
     min_distance = float('inf')
     nearest_station = None
 
+
     for point in charging_points:
         point_coords = (float(point['latitud']), float(point['longitud']))
 
