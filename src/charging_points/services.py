@@ -14,7 +14,7 @@ def getAllChargingPointsLocalitzations():
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json?$limit=2000')
     #df = df.filter(items=['id', 'latitud', 'longitud'])
     df = df.drop(columns=['promotor_gestor', 'acces', 'ac_dc', 'adre_a', 'codiprov', 'nplaces_estaci', 'tipus_vehicle', 'geocoded_column', ':@computed_region_bh64_c7uy', ':@computed_region_wvic_k925'])
-    df = df.rename(columns={"designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
+    df = df.rename(columns={"id": "chargingPoint_id", "designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
     return df.to_dict(orient="records")
 
 def getChargingPointInfo(id) -> str:
