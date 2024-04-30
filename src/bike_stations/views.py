@@ -23,8 +23,8 @@ class BikeStationInfoAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
-    def get(self, request, id):
-        rawdata = getBikeStationInfo(id)
+    def get(self, request, bikeStation_id):
+        rawdata = getBikeStationInfo(bikeStation_id)
         return Response(
             rawdata,
             status = status.HTTP_200_OK
@@ -51,7 +51,7 @@ class SaveFavoriteBikeStationAPIView(APIView):
     def post(self, request):
         try:
             user_email = request.user
-            id = request.data.get('id')
+            id = request.data.get('bikeStation_id')
             
             saved_fav = saveFavoriteBikeStations(user_email, id)
             serializer = BikeStationSerializer(saved_fav)
@@ -65,9 +65,9 @@ class DeleteSavedFavoriteBikeStationAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
-    def delete(self, request):
+    def post(self, request):
         email = request.user
-        id = request.id
+        id = request.data.get('bikeStation_id')
         try:
             deleteSavedFavoriteBikeStations(id, email)
             return Response(status=status.HTTP_204_NO_CONTENT)

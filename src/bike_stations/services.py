@@ -1,4 +1,5 @@
 import pandas as pd
+import requests
 from sodapy import Socrata
 from typing import List, Set
 
@@ -6,59 +7,39 @@ from typing import List, Set
 #results = client.get("tb2m-m33b", limit=1500)
 #print(results)
 #results_df = pd.DataFrame.from_records(results)
-from src.charging_points.models import FavoriteChargingPointData as Fav
+from src.bike_stations.models import FavoriteBikeStation as Fav
 from src.users.models import UserData
 
-def getAllBikeStationsLocalitzations() -> str:
-    df = pd.read_json('')
-    #df = df.filter(items=['id', 'latitud', 'longitud'])
-    result = df.to_json(orient="records")
-    return result
+def getAllBikeStationsLocalitzations():
+    r = requests.get('https://opendata-ajuntament.barcelona.cat/data/ca/dataset/informacio-estacions-bicing/resource/f60e9291-5aaa-417d-9b91-612a9de800aa/download/recurs.json', headers={'Authorization': 'c5276f4a6bcc70fd156d36165cc3c2a4424c55bf0014b0c59a00cb5f92aea991'})
+    df = pd.DataFrame(r.json())
+    df = pd.DataFrame(df['data'][0])
+    df = df.filter(items=['station_id', 'lat', 'lon', 'altitude', 'address', 'post_code', 'capacity'])
+    return df.to_dict(orient="records")
 
-def getBikeStationInfo(id) -> str:
-    df = pd.read_json('')
-    #df = df.drop(columns=['promotor_gestor', 'acces', 'ac_dc', 'adre_a', 'codiprov', 'nplaces_estaci', 'tipus_vehicle', 'geocoded_column', ':@computed_region_bh64_c7uy', ':@computed_region_wvic_k925'])
-    #df = df.rename(columns={"designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
-    
-    result = "nothing"
-    for ind in df.index:
-        if(str(df['id'][ind]) == id):
-            #result = ("{\"id\": \"" +  str(df['id'][ind]) + 
-            #          "\", \"adreca\": \"" + str(df['adreca'][ind]) +
-            #          "\", \"tipus_velocitat\": \"" + str(df['tipus_velocitat'][ind]) + 
-            #          "\", \"connexio\": \"" + str(df['connexio'][ind]) + 
-            #          "\", \"latitud\": " + str(df['latitud'][ind]) + 
-            #          ", \"longitud\": " + str(df['longitud'][ind]) + 
-            #          ", \"kw\": " + str(df['kw'][ind]) + 
-            #          ", \"provincia\": \"" + str(df['provincia'][ind]) + 
-            #          "\", \"municipi\": \"" + str(df['municipi'][ind]) + 
-            #          "\", \"codimun\": \"" + str(df['codimun'][ind]) + 
-            #          "\"}")
-            result = ""
+def getBikeStationInfo(id):
+    df = getAllBikeStationsLocalitzations()
+    result = "not found"
+    for ind in df:
+        if(ind['station_id'] == int(id)):
+            result = ind
             break
     return result
 
-def getUserSavedFavoriteBikeStations(user_email: str) -> str:
+def getUserSavedFavoriteBikeStations(user_email: str):
     user = UserData.objects.get(email=user_email)
     saved_favs = Fav.objects.filter(user=user)
-    firstTime = True
-    rawdata = '['
-    
+    array = []
     for x in saved_favs:
-        if (firstTime):
-            firstTime = False
-        else:
-            rawdata += ", "
-        rawdata += getBikeStationInfo(x.getStationId())
-    rawdata += ']'
-    return rawdata
+        array.append(getBikeStationInfo(x.getStationId()))
+    return array
 
 def saveFavoriteBikeStations(user_email: str, fav_id: str) -> Fav:
     user = UserData.objects.get(email=user_email)
-    fav_to_save = Fav(user=user, id=fav_id)
+    fav_to_save = Fav(user=user, bikeStation_id=fav_id)
     fav_to_save.save()
     return fav_to_save
 
-def deleteSavedFavoriteBikeStations(fav_id: str, user_email: str) -> None:
-    fav = Fav.objects.get(id=fav_id, user=user_email)
+def deleteSavedFavoriteBikeStations(fav_id:str, user_email: str) -> None:
+    fav = Fav.objects.get(bikeStation_id=fav_id, user=user_email)
     fav.delete()
