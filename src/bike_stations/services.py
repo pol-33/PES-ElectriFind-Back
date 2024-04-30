@@ -1,12 +1,6 @@
 import pandas as pd
 import requests
-from sodapy import Socrata
-from typing import List, Set
 
-#client = Socrata("analisi.transparenciacatalunya.cat", None)
-#results = client.get("tb2m-m33b", limit=1500)
-#print(results)
-#results_df = pd.DataFrame.from_records(results)
 from src.bike_stations.models import FavoriteBikeStation as Fav
 from src.users.models import UserData
 
@@ -20,6 +14,8 @@ def getAllBikeStationsLocalitzations():
 def getBikeStationInfo(id):
     df = getAllBikeStationsLocalitzations()
     result = "not found"
+    if id-1 < len(df) and df[id-1]['station_id'] == int(id):
+        return df[id-1]
     for ind in df:
         if(ind['station_id'] == int(id)):
             result = ind

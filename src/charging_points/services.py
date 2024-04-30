@@ -10,50 +10,29 @@ from src.charging_points.models import FavoriteChargingPointData as Fav
 from src.users.models import UserData
 from src.users.models import UserManager
 
-def getAllChargingPointsLocalitzations() -> str:
+def getAllChargingPointsLocalitzations():
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
-    df = df.filter(items=['id', 'latitud', 'longitud'])
-    result = df.to_json(orient="records")
-    return result
-
-def getChargingPointInfo(id) -> str:
-    df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
+    #df = df.filter(items=['id', 'latitud', 'longitud'])
     df = df.drop(columns=['promotor_gestor', 'acces', 'ac_dc', 'adre_a', 'codiprov', 'nplaces_estaci', 'tipus_vehicle', 'geocoded_column', ':@computed_region_bh64_c7uy', ':@computed_region_wvic_k925'])
     df = df.rename(columns={"designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
-    
-    result = "nothing"
-    for ind in df.index:
-        if(str(df['id'][ind]) == id):
-            result = ("{\"id\": \"" +  str(df['id'][ind]) + 
-                      "\", \"adreca\": \"" + str(df['adreca'][ind]) +
-                      "\", \"tipus_velocitat\": \"" + str(df['tipus_velocitat'][ind]) + 
-                      "\", \"connexio\": \"" + str(df['connexio'][ind]) + 
-                      "\", \"latitud\": " + str(df['latitud'][ind]) + 
-                      ", \"longitud\": " + str(df['longitud'][ind]) + 
-                      ", \"kw\": " + str(df['kw'][ind]) + 
-                      ", \"provincia\": \"" + str(df['provincia'][ind]) + 
-                      "\", \"municipi\": \"" + str(df['municipi'][ind]) + 
-                      "\", \"codimun\": \"" + str(df['codimun'][ind]) + 
-                      "\"}")
+    return df.to_dict(orient="records")
+
+def getChargingPointInfo(id) -> str:
+    df = getAllChargingPointsLocalitzations()
+    result = "not found"
+    for ind in df:
+        if(ind['chargingPoint_id'] == int(id)):
+            result = ind
             break
     return result
 
 def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
     user = UserData.objects.get(email=user_email)
     saved_favs = Fav.objects.filter(user=user)
-    firstTime = True
-    rawdata = '['
-    
+    array = []
     for x in saved_favs:
-        cp_info = getChargingPointInfo(x.getChrgId())
-        if (cp_info != "nothing"):
-            if (firstTime):
-                firstTime = False
-            else:
-                rawdata += ", "
-            rawdata += cp_info
-    rawdata += ']'
-    return rawdata
+        array.append(getChargingPointInfo(x.getChrgId()))
+    return array
 
 def saveFavoriteChargingPoints(user_email: str, fav_id: str) -> Fav:
     localUser = UserData.objects.get(email=user_email)
