@@ -1,12 +1,6 @@
 import pandas as pd
 import requests
-from sodapy import Socrata
-from typing import List, Set
 
-#client = Socrata("analisi.transparenciacatalunya.cat", None)
-#results = client.get("tb2m-m33b", limit=1500)
-#print(results)
-#results_df = pd.DataFrame.from_records(results)
 from src.bike_stations.models import FavoriteBikeStation as Fav
 from src.users.models import UserData
 
@@ -15,23 +9,38 @@ def getAllBikeStationsLocalitzations():
     df = pd.DataFrame(r.json())
     df = pd.DataFrame(df['data'][0])
     df = df.filter(items=['station_id', 'lat', 'lon', 'altitude', 'address', 'post_code', 'capacity'])
-    return df.to_dict(orient="records")
+    df = df.rename(columns={'lat': 'latitud', 'lon': 'longitud', 'address':'adreca', 'altitude':'altitud', 'post_code':'codi_postal', 'capacity':'capacitat'})
+    return df.to_dict(orient='records')
 
 def getBikeStationInfo(id):
-    df = getAllBikeStationsLocalitzations()
+    id = int(id)
+    allStations = getAllBikeStationsLocalitzations()
     result = "not found"
-    for ind in df:
-        if(ind['station_id'] == int(id)):
-            result = ind
+    if id-1 < len(allStations) and int(allStations[id-1]['station_id']) == id:
+        return allStations[id-1]
+    for i in allStations:
+        if(int(i['station_id']) == id):
+            result = i
             break
     return result
 
 def getUserSavedFavoriteBikeStations(user_email: str):
     user = UserData.objects.get(email=user_email)
     saved_favs = Fav.objects.filter(user=user)
+
+    favorites = []
+    df = getAllBikeStationsLocalitzations()
     array = []
     for x in saved_favs:
-        array.append(getBikeStationInfo(x.getStationId()))
+        favorites.append(int(x.getStationId()))
+    favorites.sort()
+    for x in df:
+        for f in favorites:
+            if int(x['station_id']) == f:
+                array.append(x)
+                break
+            elif int(x['station_id']) < f:
+                break
     return array
 
 def saveFavoriteBikeStations(user_email: str, fav_id: str) -> Fav:
