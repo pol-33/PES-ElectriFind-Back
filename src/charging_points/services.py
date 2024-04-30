@@ -54,3 +54,22 @@ def deleteSavedFavoriteChargingPoints(fav_id: str, user_email: str) -> None:
     localUser = UserData.objects.get(email=user_email)
     fav = Fav.objects.get(chargingPoint_id=fav_id, user=localUser)
     fav.delete()
+
+def getChargingPointsOfLocation(lat: float, long: float) -> str:
+    df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
+    df = df.filter(items=['id', 'latitud', 'longitud'])
+    
+    # Convert 'latitud' and 'longitud' to numeric type
+    df['latitud'] = pd.to_numeric(df['latitud'], errors='coerce')
+    df['longitud'] = pd.to_numeric(df['longitud'], errors='coerce')
+
+    # Calculate latitude and longitude range
+    min_lat, max_lat = lat - float(0.01), lat + float(0.01)
+    min_long, max_long = long - float(0.01), long + float(0.01)
+
+    # Filter based on latitude and longitude range
+    df = df[(df['latitud'] >= min_lat) & (df['latitud'] <= max_lat) & (df['longitud'] >= min_long) & (df['longitud'] <= max_long)]
+    
+    result = df.to_json(orient="records")
+    return result
+    
