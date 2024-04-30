@@ -17,6 +17,24 @@ def getAllChargingPointsLocalitzations():
     df = df.rename(columns={"id": "chargingPoint_id", "designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
     return df.to_dict(orient="records")
 
+def getChargerTypes():
+    df = getAllChargingPointsLocalitzations()
+    typeSet = { df[0]['connexio'] }
+    for x in df:
+        typeSet.add(x['connexio'])
+    return typeSet
+
+def getFilteredChargingPointsLocations(minkw, maxkw, stars, type):
+    df = getAllChargingPointsLocalitzations()
+
+    for i in range(len(df)):
+        particulatStars = 0 #to do
+        if (type is not None and df[i]['connexio'] != type) or (minkw is not None and maxkw is not None and (df[i]['kw'] < minkw or df[i]['kw'] > maxkw)) or (stars is not None and particulatStars < stars - 0.5):
+            df[i] = None
+    
+    df = list(filter(None, df))
+    return df
+
 def getChargingPointInfo(id) -> str:
     df = getAllChargingPointsLocalitzations()
     result = "not found"

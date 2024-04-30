@@ -6,15 +6,19 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData
 from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer
-from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation
+from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 class ChargingPointsLocationsAPIView(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
+    #authentication_classes = [JWTAuthentication]
+    #permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
-            rawdata = getAllChargingPointsLocalitzations()
+            minkw = request.GET.get('minkw')
+            maxkw = request.GET.get('maxkw')
+            stars = request.GET.get('stars')
+            type = request.GET.get('type')
+            rawdata = getFilteredChargingPointsLocations(minkw, maxkw, stars, type)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -121,3 +125,14 @@ class ChargingPointEvaluationAPIView(APIView):
         evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
         serializer = ChargingPointEvaluationSerializer(evaluations, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+class ChargingTypesAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            rawdata = getChargerTypes()
+            return Response(rawdata, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
