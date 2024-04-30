@@ -1,4 +1,3 @@
-
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -7,7 +6,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData
 from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer
-from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints
+from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation
 
 class ChargingPointsLocationsAPIView(APIView):
     authentication_classes = [JWTAuthentication]
@@ -16,6 +15,18 @@ class ChargingPointsLocationsAPIView(APIView):
     def get(self, request):
         try:
             rawdata = getAllChargingPointsLocalitzations()
+            return Response(rawdata, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class CharginPointsOfLocationAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, lat, long):
+        print("getChargingPointsOfLocation function called")
+        try:
+            rawdata = getChargingPointsOfLocation(lat, long)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -76,8 +87,7 @@ class DeleteSavedFavoriteChargingPointAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
-        
-
+          
 class ChargingPointEvaluationAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
@@ -111,4 +121,3 @@ class ChargingPointEvaluationAPIView(APIView):
         evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
         serializer = ChargingPointEvaluationSerializer(evaluations, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
-
