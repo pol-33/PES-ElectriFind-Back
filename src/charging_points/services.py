@@ -57,7 +57,8 @@ def deleteSavedFavoriteChargingPoints(fav_id: str, user_email: str) -> None:
 
 def getChargingPointsOfLocation(lat: float, long: float) -> str:
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json')
-    df = df.filter(items=['id', 'latitud', 'longitud'])
+    df = df.drop(columns=['promotor_gestor', 'acces', 'ac_dc', 'adre_a', 'codiprov', 'nplaces_estaci', 'tipus_vehicle', 'geocoded_column', ':@computed_region_bh64_c7uy', ':@computed_region_wvic_k925'])
+    df = df.rename(columns={"id": "chargingPoint_id", "designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
     
     # Convert 'latitud' and 'longitud' to numeric type
     df['latitud'] = pd.to_numeric(df['latitud'], errors='coerce')
