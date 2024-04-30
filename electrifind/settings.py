@@ -1,3 +1,4 @@
+
 """
 Django settings for electrifind project.
 
@@ -49,6 +50,7 @@ INSTALLED_APPS = [
     'src.charging_points',
     'src.bike_stations',
     'src.shop'
+    'src.routesBikes'
 ]
 
 MIDDLEWARE = [

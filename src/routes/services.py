@@ -251,3 +251,4 @@ def get_route(origin, destination, car_id, battery_percentage, api_key):
     car_range = car.range_km * 1000
     ini_range = car_range * (battery_percentage / 100)
     return find_route(origin, destination, ini_range, car_range, car_battery, api_key)
+

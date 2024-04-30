@@ -1,4 +1,5 @@
 
+
 from django.db import models
 from src.users.models import UserData
 
@@ -45,4 +46,5 @@ class ChargingPointEvaluation(models.Model):
 #
 #    REQUIRED_FIELDS = ['id', 'latitud', 'longitud']
 #    def __str__(self):
+
 #        return self.id

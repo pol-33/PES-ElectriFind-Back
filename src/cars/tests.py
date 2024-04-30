@@ -56,3 +56,4 @@ class SavedCarModelTest(TestCase):
         saved_car = SavedCar.objects.get(id=1)
         self.assertEqual(saved_car.car.brand, 'Tesla')
         self.assertEqual(saved_car.user.email, 'test@user')
+
