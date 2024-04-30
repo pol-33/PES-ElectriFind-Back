@@ -24,7 +24,6 @@ class CharginPointsOfLocationAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, lat, long):
-        print("getChargingPointsOfLocation function called")
         try:
             rawdata = getChargingPointsOfLocation(lat, long)
             return Response(rawdata, status=status.HTTP_200_OK)
