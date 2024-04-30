@@ -23,8 +23,8 @@ class BikeStationInfoAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
-    def get(self, request, bikeStation_id):
-        rawdata = getBikeStationInfo(bikeStation_id)
+    def get(self, request, id):
+        rawdata = getBikeStationInfo(id)
         return Response(
             rawdata,
             status = status.HTTP_200_OK

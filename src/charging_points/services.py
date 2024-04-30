@@ -21,17 +21,27 @@ def getChargingPointInfo(id) -> str:
     df = getAllChargingPointsLocalitzations()
     result = "not found"
     for ind in df:
-        if(ind['chargingPoint_id'] == int(id)):
+        if int(ind['chargingPoint_id']) == int(id):
             result = ind
             break
     return result
 
-def getUserSavedFavoriteChargingPoints(user_email: str) -> str:
+def getUserSavedFavoriteChargingPoints(user_email: str):
     user = UserData.objects.get(email=user_email)
     saved_favs = Fav.objects.filter(user=user)
+    favorites = []
+    df = getAllChargingPointsLocalitzations()
     array = []
     for x in saved_favs:
-        array.append(getChargingPointInfo(x.getChrgId()))
+        favorites.append(int(x.getChrgId()))
+    favorites.sort()
+    for x in df:
+        for f in favorites:
+            if int(x['chargingPoint_id']) == f:
+                array.append(x)
+                break
+            elif int(x['chargingPoint_id']) < f:
+                break
     return array
 
 def saveFavoriteChargingPoints(user_email: str, fav_id: str) -> Fav:
