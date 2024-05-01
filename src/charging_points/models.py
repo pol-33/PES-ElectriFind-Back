@@ -30,6 +30,9 @@ class ChargingPointEvaluation(models.Model):
     
     def __str__(self):
         return self.id
+    
+    def getRating(self):
+        return self.rating
 
 #class FavoriteChargingPointData(models.Model):
 #    id = models.CharField(max_length=100, unique=True)

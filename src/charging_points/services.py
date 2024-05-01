@@ -6,7 +6,7 @@ from typing import List, Set
 #results = client.get("tb2m-m33b", limit=1500)
 #print(results)
 #results_df = pd.DataFrame.from_records(results)
-from src.charging_points.models import FavoriteChargingPointData as Fav
+from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData as Fav
 from src.users.models import UserData
 from src.users.models import UserManager
 
@@ -28,8 +28,13 @@ def getFilteredChargingPointsLocations(minkw, maxkw, stars, type):
     df = getAllChargingPointsLocalitzations()
 
     for i in range(len(df)):
-        particulatStars = 0 #to do
-        if (type is not None and df[i]['connexio'] != type) or (minkw is not None and maxkw is not None and (df[i]['kw'] < minkw or df[i]['kw'] > maxkw)) or (stars is not None and particulatStars < stars - 0.5):
+        particularStars = 0
+        info = ChargingPointEvaluation.objects.get(charging_point_id=df[i]['id'])
+        for j in info:
+            particularStars += j.getRating()
+        particularStars = float(particularStars) / float(len(info))
+        
+        if (type is not None and df[i]['connexio'] != type) or (minkw is not None and maxkw is not None and (df[i]['kw'] < minkw or df[i]['kw'] > maxkw)) or (stars is not None and particularStars < float(stars - 0.5)):
             df[i] = None
     
     df = list(filter(None, df))
