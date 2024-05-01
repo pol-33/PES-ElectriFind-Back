@@ -6,6 +6,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.users.models import UserData
 from src.users.serializers import UserSerializer
+from src.users.services import changePassword, editProfile
 
 
 class RegisterUserAPIView(APIView):
@@ -29,3 +30,48 @@ class UserInfoAPIView(APIView):
         return Response(
             serializer.data,
             status=status.HTTP_200_OK)
+    
+
+class ChangePasswordAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        email = request.user
+        try:
+            a = changePassword(email, request.data.get('password'), request.data.get('newPassword'))
+            if (a == True):
+                return Response(status=status.HTTP_204_NO_CONTENT)
+            else:
+                return Response({'Contrassenya incorrecta': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+                            
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+
+class EditProfileAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        email = request.user
+        print
+        try:
+            
+            nom = request.data.get('name')
+            print("hola")
+            print(nom)
+            if nom:  # Verifica si nom no está vacío
+                if editProfile(email, nom):
+                    #return True
+                    return Response(status=status.HTTP_204_NO_CONTENT)
+                else:
+                
+                    return Response({'Camp de nom buit': 'Error en la edición del perfil'}, status=status.HTTP_400_BAD_REQUEST)
+            else:
+                
+                return Response({'error': 'El campo de nombre está vacío'}, status=status.HTTP_400_BAD_REQUEST)
+                                      
+        except Exception as e:
+            
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)

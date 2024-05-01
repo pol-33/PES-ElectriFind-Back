@@ -1,5 +1,5 @@
-import pandas as pd
-from sodapy import Socrata
+import pandas as pd # type: ignore
+from sodapy import Socrata # type: ignore
 from typing import List, Set
 
 #client = Socrata("analisi.transparenciacatalunya.cat", None)
