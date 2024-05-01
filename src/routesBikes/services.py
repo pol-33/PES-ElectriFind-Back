@@ -43,7 +43,7 @@ def get_nearest_bike_station(location: str, api_key: str):
     nearest_station = None
 
     for station in bike_stations:
-        station_coords = ((station['lat']), (station['lon']))
+        station_coords = ((station['latitud']), (station['longitud']))
 
         distance = math.dist(coords_location, station_coords)
 
@@ -75,6 +75,7 @@ def get_route(origin: str, destination: str, api_key: str, mode:str):
     route = {
         'distance': distance,
         'duration': duration,
+        'mode': mode,
         'start_address': start_address,
         'start_location': start_location,
         'end_address': end_address,
