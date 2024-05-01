@@ -1,32 +1,63 @@
+import math
 import requests
 import polyline
-import json
-import src.charging_points.services as getAllChargingPointsLocalitzations
+from src.bike_stations.services import getAllBikeStationsLocalitzations
 
 
 def get_total_rute(origin: str, destination: str, api_key: str):
 
-    origin_station = get_nearest_bike_station(origin)               # estacion más cercana al origen
+    origin_station = get_nearest_bike_station(origin, api_key)               # estacion más cercana al origen
 
-    #destination_station = get_nearest_bike_station(destination)     # estacion más cercana al destino
+    destination_station = get_nearest_bike_station(destination, api_key)     # estacion más cercana al destino
 
-    route_to_origin_station = get_route(origin, origin_station, api_key)    # ruta origen - estacion bicis
+    route_to_origin_station = get_route(origin, origin_station, api_key, mode='walking')    # ruta origen - estacion bicis
 
-    #route_between_stations = get_route(origin_station, destination_station, api_key)    # ruta entre estaciones de bici
+    route_between_stations = get_route(origin_station, destination_station, api_key, mode='bicycling')    # ruta entre estaciones de bici
 
-    #route_from_destination_station = get_route(destination_station, destination, api_key)   # ruta estacion bici - destino
+    route_from_destination_station = get_route(destination_station, destination, api_key, mode='walking')   # ruta estacion bici - destino
 
     return {
         'origin_station': origin_station,
-        # 'destination_station': destination_station
+        'destination_station': destination_station,
         'route_to_origin_station': route_to_origin_station,
-       # 'route_from_destination_station': route_from_destination_station,
-       # 'route_between_stations': route_between_stations,
+        'route_between_stations': route_between_stations,
+        'route_from_destination_station': route_from_destination_station,
     }
 
-def get_route(origin: str, destination: str, api_key: str):
 
-    url = f'https://maps.googleapis.com/maps/api/directions/json?origin={origin}&destination={destination}&key={api_key}'
+def get_nearest_bike_station(location: str, api_key: str):
+
+    bike_stations = getAllBikeStationsLocalitzations()
+
+    # transformamos la location a coordenadas
+    url = f'https://maps.googleapis.com/maps/api/geocode/json?address={location}&key={api_key}'
+    response = requests.get(url).json()
+
+    lat = response['results'][0]['geometry']['location']['lat']
+    lng = response['results'][0]['geometry']['location']['lng']
+
+    coords_location = (lat, lng)
+
+    # buscamos el punto más cercano
+    min_distance = float('inf')
+    nearest_station = None
+
+    for station in bike_stations:
+        station_coords = ((station['lat']), (station['lon']))
+
+        distance = math.dist(coords_location, station_coords)
+
+        if distance < min_distance:
+            min_distance = distance
+            nearest_station = station
+
+    return nearest_station
+
+
+
+def get_route(origin: str, destination: str, api_key: str, mode:str):
+
+    url = f'https://maps.googleapis.com/maps/api/directions/json?origin={origin}&destination={destination}&mode={mode}&key={api_key}'
     route_data = requests.get(url).json()
 
     distance = route_data['routes'][0]['legs'][0]['distance']['text']
@@ -54,25 +85,4 @@ def get_route(origin: str, destination: str, api_key: str):
     return route
 
 
-def get_nearest_bike_station(location: str):
 
-    charging_points_str = getAllChargingPointsLocalitzations()  # cogemos los json (x ahora, coches)
-
-    charging_points = json.loads(charging_points_str)  # los transformamos a json
-
-    barcelona_coords = (41.3851, 2.1734)  # Coordenadas de bcn
-
-    min_distance = float('inf')
-    nearest_station = None
-
-
-    for point in charging_points:
-        point_coords = (float(point['latitud']), float(point['longitud']))
-
-        distance = ((barcelona_coords[0] - point_coords[0]) ** 2 + (barcelona_coords[1] - point_coords[1]) ** 2) ** 0.5
-
-        if distance < min_distance:
-            min_distance = distance
-            nearest_station = point
-
-    return f"{nearest_station['latitud']},{nearest_station['longitud']}"
