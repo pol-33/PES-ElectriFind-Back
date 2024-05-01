@@ -1,0 +1,74 @@
+[
+  {
+    "model": "shop.shopcar",
+    "pk": 1,
+    "fields": {
+      "name": "coche rojo",
+      "price": 30
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 2,
+    "fields": {
+      "name": "coche verde",
+      "price": 30
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 3,
+    "fields": {
+      "name": "coche azul",
+      "price": 30
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 4,
+    "fields": {
+      "name": "coche amarillo",
+      "price": 30
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 5,
+    "fields": {
+      "name": "coche naranja",
+      "price": 60
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 6,
+    "fields": {
+      "name": "coche lila",
+      "price": 60
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 7,
+    "fields": {
+      "name": "coche rosa",
+      "price": 60
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 8,
+    "fields": {
+      "name": "coche plateado",
+      "price": 100
+    }
+  },
+  {
+    "model": "shop.shopcar",
+    "pk": 9,
+    "fields": {
+      "name": "coche dorado",
+      "price": 120
+    }
+  }
+]

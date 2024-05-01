@@ -1,12 +1,33 @@
+
+
 from django.db import models
 from src.users.models import UserData
 
 class FavoriteChargingPointData(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE)
-    id = models.CharField(max_length=250, primary_key=True)
+    chargingPoint_id = models.CharField(max_length=250)
 
-    REQUIRED_FIELDS = ['user', 'id']
+    REQUIRED_FIELDS = ['user', 'chargingPoint_id']
 
+    def getChrgId(self):
+        return self.chargingPoint_id
+    
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'chargingPoint_id'], name='unique_user_chargingpoint'
+            )
+        ]
+
+
+class ChargingPointEvaluation(models.Model):
+    charging_point_id = models.IntegerField() 
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    rating = models.IntegerField(default=0)
+    comment = models.TextField(blank=True, null=True)
+    picture = models.ImageField(upload_to='charging_point_images/', blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    
     def __str__(self):
         return self.id
 
@@ -25,4 +46,5 @@ class FavoriteChargingPointData(models.Model):
 #
 #    REQUIRED_FIELDS = ['id', 'latitud', 'longitud']
 #    def __str__(self):
+
 #        return self.id
