@@ -27,11 +27,12 @@ class UserManager(BaseUserManager):
 
         return self.create_user(email, password, **extra_fields)
 
-
+ 
 class UserData(AbstractUser):
     username = None
     name = models.CharField(max_length=100, unique=True)
     email = models.CharField(max_length=100, unique=True)
+    punts = models.IntegerField(default=50)
     date_joined = models.DateTimeField(auto_now_add=True)
     is_admin = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
