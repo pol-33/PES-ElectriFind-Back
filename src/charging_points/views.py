@@ -7,7 +7,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData
 from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer
-from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation
+from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 class ChargingPointsLocationsAPIView(APIView):
     authentication_classes = [JWTAuthentication]
@@ -15,7 +15,11 @@ class ChargingPointsLocationsAPIView(APIView):
 
     def get(self, request):
         try:
-            rawdata = getAllChargingPointsLocalitzations()
+            minkw = request.GET.get('minkw')
+            maxkw = request.GET.get('maxkw')
+            stars = request.GET.get('stars')
+            typeChrg = request.GET.get('typeChrg')
+            rawdata = getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -63,7 +67,7 @@ class SaveFavoriteChargingPointAPIView(APIView):
     def post(self, request):
         try:
             user_email = request.user
-            id = request.data.get('chargingPoint_id')
+            id = request.data.get('charging_point_id')
             
             saved_fav = saveFavoriteChargingPoints(user_email, id)
             serializer = ChargingPointSerializer(saved_fav)
@@ -79,7 +83,7 @@ class DeleteSavedFavoriteChargingPointAPIView(APIView):
 
     def post(self, request):
         email = request.user
-        id = request.data.get('chargingPoint_id')
+        id = request.data.get('charging_point_id')
         try:
             deleteSavedFavoriteChargingPoints(id, email)
             return Response(status=status.HTTP_204_NO_CONTENT)
@@ -121,9 +125,19 @@ class ChargingPointEvaluationAPIView(APIView):
         evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
         serializer = ChargingPointEvaluationSerializer(evaluations, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
-
+      
     def get_average_rating(self, request, charging_point_id):
         evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
         average_rating = evaluations.aggregate(avg_rating=avg('rating'))['avg_rating']
         return Response({'average_rating': average_rating}, status=status.HTTP_200_OK)
 
+class ChargingTypesAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            rawdata = getChargerTypes()
+            return Response(rawdata, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
