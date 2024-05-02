@@ -17,7 +17,7 @@ class ChargingPointsLocationsAPIView(APIView):
             minkw = request.GET.get('minkw')
             maxkw = request.GET.get('maxkw')
             stars = request.GET.get('stars')
-            typeChrg = request.GET.get('type')
+            typeChrg = request.GET.get('typeChrg')
             rawdata = getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:

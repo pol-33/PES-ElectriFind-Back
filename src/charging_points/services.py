@@ -24,18 +24,19 @@ def getChargerTypes():
         typeSet.add(x['connexio'])
     return typeSet
 
-def getFilteredChargingPointsLocations(minkw, maxkw, stars, type):
+def getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg):
     df = getAllChargingPointsLocalitzations()
 
     for i in range(len(df)):
         charging_rating = 0
         
-        #info = ChargingPointEvaluation.objects.get(charging_point_id=df[i]['id'])
-        #for j in info:
-        #    charging_rating += j.getRating()
-        #charging_rating = float(charging_rating) / float(len(info))
+        info = ChargingPointEvaluation.objects.filter(charging_point_id=df[i]['charging_point_id'])
+        for j in info:
+            charging_rating += j.getRating()
+        if len(info) != 0:
+            charging_rating = float(charging_rating) / float(len(info))
         
-        if (type is not None and df[i]['connexio'] != type) or (minkw is not None and maxkw is not None and (df[i]['kw'] < int(minkw) or df[i]['kw'] > int(maxkw))) or (stars is not None and charging_rating < float(stars - 0.5)):
+        if (typeChrg is not None and df[i]['connexio'] != typeChrg) or (minkw is not None and maxkw is not None and (df[i]['kw'] < int(minkw) or df[i]['kw'] > int(maxkw))) or (stars is not None and charging_rating < float(stars) - 0.5):
             df[i] = None
     
     df = list(filter(None, df))
