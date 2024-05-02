@@ -65,3 +65,5 @@ def deleteSavedFavoriteChargingPoints(fav_id: str, user_email: str) -> None:
     localUser = UserData.objects.get(email=user_email)
     fav = Fav.objects.get(chargingPoint_id=fav_id, user=localUser)
     fav.delete()
+    
+    

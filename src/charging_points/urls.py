@@ -10,5 +10,8 @@ urlpatterns = [
     path('fav_save/', SaveFavoriteChargingPointAPIView.as_view()),
     path('fav_delete/', DeleteSavedFavoriteChargingPointAPIView.as_view()),
     path('evaluation/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),
+    path('average_rating/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),  # Add this line
+    path('evaluations/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),  # Add this line
+    
 ]
 

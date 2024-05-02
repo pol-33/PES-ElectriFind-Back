@@ -9,5 +9,5 @@ urlpatterns = [
     path('login/refresh/', TokenRefreshView.as_view()),
     path('register/', RegisterUserAPIView.as_view()),
     path('info/', UserInfoAPIView.as_view()),
-    path('api/charging_points/<int:charging_point_id>/evaluation/', ChargingPointEvaluationAPIView.as_view(), name='charging_point_evaluation'),
+    path('charging_points/<int:charging_point_id>/evaluation/', ChargingPointEvaluationAPIView.as_view(), name='charging_point_evaluation'),
 ]
