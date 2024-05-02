@@ -74,3 +74,4 @@ def getChargingPointsOfLocation(lat: float, long: float) -> str:
     result = df.to_json(orient="records")
     return result
     
+
