@@ -17,8 +17,8 @@ class ChargingPointsLocationsAPIView(APIView):
             minkw = request.GET.get('minkw')
             maxkw = request.GET.get('maxkw')
             stars = request.GET.get('stars')
-            type = request.GET.get('type')
-            rawdata = getFilteredChargingPointsLocations(minkw, maxkw, stars, type)
+            typeChrg = request.GET.get('type')
+            rawdata = getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -67,7 +67,7 @@ class SaveFavoriteChargingPointAPIView(APIView):
     def post(self, request):
         try:
             user_email = request.user
-            id = request.data.get('chargingPoint_id')
+            id = request.data.get('charging_point_id')
             
             saved_fav = saveFavoriteChargingPoints(user_email, id)
             serializer = ChargingPointSerializer(saved_fav)
@@ -83,7 +83,7 @@ class DeleteSavedFavoriteChargingPointAPIView(APIView):
 
     def post(self, request):
         email = request.user
-        id = request.data.get('chargingPoint_id')
+        id = request.data.get('charging_point_id')
         try:
             deleteSavedFavoriteChargingPoints(id, email)
             return Response(status=status.HTTP_204_NO_CONTENT)

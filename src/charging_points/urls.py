@@ -9,7 +9,7 @@ from src.charging_points.views import ChargingPointEvaluationAPIView, ChargingPo
 urlpatterns = [
     path('info/<str:id>', ChargingPointInfoAPIView.as_view()),
     path('all/', ChargingPointsLocationsAPIView.as_view()),
-    path('all/<float:lat>/<float:long>/', CharginPointsOfLocationAPIView.as_view()),
+    path('location/<float:lat>/<float:long>/', CharginPointsOfLocationAPIView.as_view()),
     path('fav_all/', UserFavoriteChargingPointsAPIView.as_view()),
     path('fav_save/', SaveFavoriteChargingPointAPIView.as_view()),
     path('fav_delete/', DeleteSavedFavoriteChargingPointAPIView.as_view()),
