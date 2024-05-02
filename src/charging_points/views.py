@@ -9,8 +9,8 @@ from src.charging_points.serializers import ChargingPointEvaluationSerializer, C
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 class ChargingPointsLocationsAPIView(APIView):
-    #authentication_classes = [JWTAuthentication]
-    #permission_classes = [IsAuthenticated]
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:

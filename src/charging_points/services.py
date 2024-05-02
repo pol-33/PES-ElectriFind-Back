@@ -18,27 +18,25 @@ def getAllChargingPointsLocalitzations():
     return df.to_dict(orient="records")
 
 def getChargerTypes():
-    df = getAllChargingPointsLocalitzations()
-    typeSet = { df[0]['connexio'] }
-    for x in df:
-        typeSet.add(x['connexio'])
-    return typeSet
+    #df = getAllChargingPointsLocalitzations()
+    conections = ["MENNEKES", "Schuko", "TESLA", "MENNEKES.M", "MENNEKES.F", "CCS Combo2", "ChadeMO"]
+    #typeSet = { df[0]['connexio'] }
+    #for x in df:
+    #    typeSet.add(x['connexio'])
+    #df = list(filter(None, df))
+    return conections
 
 def getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg):
     df = getAllChargingPointsLocalitzations()
-
     for i in range(len(df)):
         charging_rating = 0
-        
         info = ChargingPointEvaluation.objects.filter(charging_point_id=df[i]['charging_point_id'])
         for j in info:
             charging_rating += j.getRating()
         if len(info) != 0:
             charging_rating = float(charging_rating) / float(len(info))
-        
-        if (typeChrg is not None and df[i]['connexio'] != typeChrg) or (minkw is not None and maxkw is not None and (df[i]['kw'] < int(minkw) or df[i]['kw'] > int(maxkw))) or (stars is not None and charging_rating < float(stars) - 0.5):
+        if (typeChrg is not None and typeChrg not in df[i]['connexio']) or (minkw is not None and maxkw is not None and (df[i]['kw'] < int(minkw) or df[i]['kw'] > int(maxkw))) or (stars is not None and charging_rating < float(stars) - 0.5):
             df[i] = None
-    
     df = list(filter(None, df))
     return df
 
