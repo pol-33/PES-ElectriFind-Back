@@ -1,3 +1,4 @@
+from audioop import avg
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -28,7 +29,6 @@ class CharginPointsOfLocationAPIView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request, lat, long):
-        print("getChargingPointsOfLocation function called")
         try:
             rawdata = getChargingPointsOfLocation(lat, long)
             return Response(rawdata, status=status.HTTP_200_OK)
@@ -125,6 +125,11 @@ class ChargingPointEvaluationAPIView(APIView):
         evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
         serializer = ChargingPointEvaluationSerializer(evaluations, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
+      
+    def get_average_rating(self, request, charging_point_id):
+        evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
+        average_rating = evaluations.aggregate(avg_rating=avg('rating'))['avg_rating']
+        return Response({'average_rating': average_rating}, status=status.HTTP_200_OK)
 
 class ChargingTypesAPIView(APIView):
     authentication_classes = [JWTAuthentication]
