@@ -8,10 +8,8 @@ class ChargingPointSerializer(serializers.ModelSerializer):
         model = FavoriteChargingPointData
         fields = '__all__'
         
-
 class ChargingPointEvaluationSerializer(serializers.ModelSerializer):
-    user = UserSerializer(read_only=True)  # Include user information in the response
-
     class Meta:
         model = ChargingPointEvaluation
-        fields = ['id', 'charging_point_id', 'user', 'rating', 'comment']  # Include any fields you want to include in the response
+        fields = '__all__'
+        
