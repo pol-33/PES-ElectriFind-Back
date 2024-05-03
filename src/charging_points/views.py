@@ -1,9 +1,12 @@
 from audioop import avg
+from django.http import JsonResponse
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
+    
+from django.contrib.auth.models import User
 
 from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData
 from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer
@@ -109,6 +112,7 @@ class ChargingPointEvaluationAPIView(APIView):
             print("Validation Errors:", serializer.errors)  # Log validation errors
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
+    
     def delete(self, request, charging_point_id, evaluation_id):
         try:
             evaluation = ChargingPointEvaluation.objects.get(pk=evaluation_id, charging_point_id=charging_point_id)
@@ -120,12 +124,13 @@ class ChargingPointEvaluationAPIView(APIView):
 
         evaluation.delete()
         return Response({"message": "Valoració eliminada amb èxit"}, status=status.HTTP_204_NO_CONTENT)
+
     
     def get(self, request, charging_point_id):
         evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
         serializer = ChargingPointEvaluationSerializer(evaluations, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
-      
+
     def get_average_rating(self, request, charging_point_id):
         evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
         average_rating = evaluations.aggregate(avg_rating=avg('rating'))['avg_rating']
