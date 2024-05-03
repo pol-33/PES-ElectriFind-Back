@@ -5,17 +5,17 @@ from src.users.models import UserData
 
 class FavoriteChargingPointData(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE)
-    chargingPoint_id = models.CharField(max_length=250)
+    charging_point_id = models.CharField(max_length=250)
 
-    REQUIRED_FIELDS = ['user', 'chargingPoint_id']
+    REQUIRED_FIELDS = ['user', 'charging_point_id']
 
     def getChrgId(self):
-        return self.chargingPoint_id
+        return self.charging_point_id
     
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'chargingPoint_id'], name='unique_user_chargingpoint'
+                fields=['user', 'charging_point_id'], name='unique_user_chargingpoint'
             )
         ]
 
@@ -31,6 +31,9 @@ class ChargingPointEvaluation(models.Model):
     
     def __str__(self):
         return self.id
+    
+    def getRating(self):
+        return self.rating
 
 #class FavoriteChargingPointData(models.Model):
 #    id = models.CharField(max_length=100, unique=True)
