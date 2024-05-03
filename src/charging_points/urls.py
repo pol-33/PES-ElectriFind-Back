@@ -4,7 +4,7 @@ from .converters import FloatConverter
 register_converter(FloatConverter, 'float')
 #from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-from src.charging_points.views import ChargingPointEvaluationAPIView, ChargingPointInfoAPIView, ChargingPointsLocationsAPIView, UserFavoriteChargingPointsAPIView, SaveFavoriteChargingPointAPIView, DeleteSavedFavoriteChargingPointAPIView, CharginPointsOfLocationAPIView
+from src.charging_points.views import ChargingPointEvaluationAPIView, ChargingPointInfoAPIView, ChargingPointsLocationsAPIView, UserFavoriteChargingPointsAPIView, SaveFavoriteChargingPointAPIView, DeleteSavedFavoriteChargingPointAPIView, CharginPointsOfLocationAPIView, ChargingTypesAPIView
 
 urlpatterns = [
     path('info/<str:id>', ChargingPointInfoAPIView.as_view()),
@@ -14,5 +14,7 @@ urlpatterns = [
     path('fav_save/', SaveFavoriteChargingPointAPIView.as_view()),
     path('fav_delete/', DeleteSavedFavoriteChargingPointAPIView.as_view()),
     path('evaluation/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),
-    
+    path('types/', ChargingTypesAPIView.as_view()),
+    path('average_rating/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),  # Add this line
+    path('evaluations/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),  # Add this line   
 ]
