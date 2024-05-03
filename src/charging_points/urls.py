@@ -16,7 +16,7 @@ urlpatterns = [
     path('evaluation/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),
     path('average_rating/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),
     path('evaluations/<int:charging_point_id>/', ChargingPointEvaluationAPIView.as_view()),
-    path('evaluation/delete/<int:charging_point_id>/<int:evaluation_id>', ChargingPointEvaluationAPIView.as_view())
+    path('evaluation/delete/<int:charging_point_id>/<int:evaluation_id>', ChargingPointEvaluationAPIView.as_view()),
     path('types/', ChargingTypesAPIView.as_view()),
 
 ]
