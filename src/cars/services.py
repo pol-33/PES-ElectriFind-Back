@@ -1,4 +1,5 @@
 from typing import List, Set
+from django.core.exceptions import ObjectDoesNotExist
 
 from src.cars.models import SavedCar, Car
 from src.users.models import UserData
@@ -62,3 +63,9 @@ def get_brand_models(brand: str) -> Set[str]:
         models.add(car.vehicle)
     return models
 
+def delete_user_cars(email: str) -> None:
+    try:
+        user = UserData.objects.get(email=email)
+        SavedCar.objects.filter(user=user).delete()
+    except ObjectDoesNotExist:
+        pass

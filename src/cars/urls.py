@@ -1,7 +1,7 @@
 from django.urls import path
 
 from src.cars.views import UserSavedCarsAPIView, SaveCarAPIView, CarListAPIView, DeleteSavedCarAPIView, \
-    BrandListAPIView, BrandModelListAPIView, UpdateSavedCarAPIView
+    BrandListAPIView, BrandModelListAPIView, UpdateSavedCarAPIView, DeleteUserCarsAPIView
 
 
 urlpatterns = [
@@ -12,4 +12,5 @@ urlpatterns = [
     path('saved-cars/<int:saved_car_id>/update/', UpdateSavedCarAPIView.as_view()),
     path('brands/', BrandListAPIView.as_view()),
     path('brands/<str:brand>/models/', BrandModelListAPIView.as_view()),
+    path('users/delete-cars/', DeleteUserCarsAPIView.as_view()),
 ]

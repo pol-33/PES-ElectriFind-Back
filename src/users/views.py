@@ -6,7 +6,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.users.models import UserData
 from src.users.serializers import UserSerializer
-from src.users.services import changePassword, editProfile
+from src.users.services import changePassword, editProfile, delete_user
 
 
 class RegisterUserAPIView(APIView):
@@ -30,6 +30,25 @@ class UserInfoAPIView(APIView):
         return Response(
             serializer.data,
             status=status.HTTP_200_OK)
+
+class DeleteUserAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request):
+        email = request.user
+        try:
+            delete_user(email)
+            return Response(
+                {"message": "User deleted successfully"},
+                status=status.HTTP_200_OK
+            )
+        except ValueError as e:
+            return Response(
+                {"error": str(e)},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
     
 
 class ChangePasswordAPIView(APIView):
@@ -75,3 +94,4 @@ class EditProfileAPIView(APIView):
         except Exception as e:
             
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
