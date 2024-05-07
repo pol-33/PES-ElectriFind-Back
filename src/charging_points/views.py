@@ -1,12 +1,16 @@
+from audioop import avg
+from django.http import JsonResponse
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
+    
+from django.contrib.auth.models import User
 
-from src.charging_points.models import FavoriteChargingPointData
-from src.charging_points.serializers import ChargingPointSerializer
-from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints
+from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData
+from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer
+from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 class ChargingPointsLocationsAPIView(APIView):
     authentication_classes = [JWTAuthentication]
@@ -14,7 +18,22 @@ class ChargingPointsLocationsAPIView(APIView):
 
     def get(self, request):
         try:
-            rawdata = getAllChargingPointsLocalitzations()
+            minkw = request.GET.get('minkw')
+            maxkw = request.GET.get('maxkw')
+            stars = request.GET.get('stars')
+            typeChrg = request.GET.get('typeChrg')
+            rawdata = getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg)
+            return Response(rawdata, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class CharginPointsOfLocationAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, lat, long):
+        try:
+            rawdata = getChargingPointsOfLocation(lat, long)
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -51,7 +70,7 @@ class SaveFavoriteChargingPointAPIView(APIView):
     def post(self, request):
         try:
             user_email = request.user
-            id = request.data.get('chargingPoint_id')
+            id = request.data.get('charging_point_id')
             
             saved_fav = saveFavoriteChargingPoints(user_email, id)
             serializer = ChargingPointSerializer(saved_fav)
@@ -67,11 +86,63 @@ class DeleteSavedFavoriteChargingPointAPIView(APIView):
 
     def post(self, request):
         email = request.user
-        id = request.data.get('chargingPoint_id')
+        id = request.data.get('charging_point_id')
         try:
             deleteSavedFavoriteChargingPoints(id, email)
             return Response(status=status.HTTP_204_NO_CONTENT)
         except FavoriteChargingPointData.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+          
+class ChargingPointEvaluationAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    
+    def post(self, request, charging_point_id):
+        data = request.data.copy()
+        data['charging_point_id'] = charging_point_id
+        data['user'] = request.user.pk
+        print("Received data:", data)  # Log incoming data
+        serializer = ChargingPointEvaluationSerializer(data=data)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        else:
+            print("Validation Errors:", serializer.errors)  # Log validation errors
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    
+    def delete(self, request, charging_point_id, evaluation_id):
+        try:
+            evaluation = ChargingPointEvaluation.objects.get(pk=evaluation_id, charging_point_id=charging_point_id)
+        except ChargingPointEvaluation.DoesNotExist as e:
+            return Response({"message": str(e)}, status=status.HTTP_404_NOT_FOUND)
+
+        if evaluation.user != request.user:
+            return Response({"message": "No tens permís per eliminar aquesta valoració"}, status=status.HTTP_403_FORBIDDEN)
+
+        evaluation.delete()
+        return Response({"message": "Valoració eliminada amb èxit"}, status=status.HTTP_204_NO_CONTENT)
+
+    
+    def get(self, request, charging_point_id):
+        evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
+        serializer = ChargingPointEvaluationSerializer(evaluations, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def get_average_rating(self, request, charging_point_id):
+        evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
+        average_rating = evaluations.aggregate(avg_rating=avg('rating'))['avg_rating']
+        return Response({'average_rating': average_rating}, status=status.HTTP_200_OK)
+
+class ChargingTypesAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            rawdata = getChargerTypes()
+            return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
