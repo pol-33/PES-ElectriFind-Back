@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from src.shop.models import ShopCar, Purchase
+
+admin.site.register(ShopCar)
+admin.site.register(Purchase)
