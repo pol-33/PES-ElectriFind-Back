@@ -13,8 +13,6 @@ from src.charging_points.serializers import ChargingPointEvaluationSerializer, C
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 class ChargingPointsLocationsAPIView(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         try:
@@ -28,8 +26,6 @@ class ChargingPointsLocationsAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class CharginPointsOfLocationAPIView(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
 
     def get(self, request, lat, long):
         try:
