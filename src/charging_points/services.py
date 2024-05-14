@@ -10,11 +10,23 @@ from src.charging_points.models import ChargingPointEvaluation, FavoriteCharging
 from src.users.models import UserData
 from src.users.models import UserManager
 
+def calculate_price(kw):
+    if kw < 12:
+        return 0.29
+    elif kw < 70:
+        return 0.36
+    else:
+        return 0.39
+
 def getAllChargingPointsLocalitzations():
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json?$limit=2000')
     #df = df.filter(items=['id', 'latitud', 'longitud'])
     df = df.drop(columns=['promotor_gestor', 'acces', 'ac_dc', 'adre_a', 'codiprov', 'nplaces_estaci', 'tipus_vehicle', 'geocoded_column', ':@computed_region_bh64_c7uy', ':@computed_region_wvic_k925'])
     df = df.rename(columns={"id": "charging_point_id", "designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
+
+    # Add a column for the price based on the power of the charging point, rounding to 4 decimals
+    df['preu'] = df['kw'].apply(calculate_price)
+    
     return df.to_dict(orient="records")
 
 def getChargerTypes():
@@ -83,6 +95,9 @@ def getChargingPointsOfLocation(lat: float, long: float) -> str:
     #df = df.filter(items=['id', 'latitud', 'longitud'])
     df = df.drop(columns=['promotor_gestor', 'acces', 'ac_dc', 'adre_a', 'codiprov', 'nplaces_estaci', 'tipus_vehicle', 'geocoded_column', ':@computed_region_bh64_c7uy', ':@computed_region_wvic_k925'])
     df = df.rename(columns={"id": "charging_point_id", "designaci_descriptiva": "adreca", "tipus_connexi": "connexio"})
+
+    # Add a column for the price based on the power of the charging point, rounding to 4 decimals
+    df['preu'] = df['kw'].apply(calculate_price)
 
     # Calculate latitude and longitude range
     min_lat, max_lat = lat - float(0.01), lat + float(0.01)
