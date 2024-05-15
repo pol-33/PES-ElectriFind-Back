@@ -40,7 +40,7 @@ jobs:
 
     - name: Update .env Database Host
       run: |
-        sed -i 's/DB_HOST=db/DB_HOST=127.0.0.1/g' path/to/your/.env
+        sed -i 's/DB_HOST=db/DB_HOST=127.0.0.1/g' .env
 
     - name: Make Migrations
       run: |
