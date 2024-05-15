@@ -38,6 +38,10 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
 
+    - name: Update .env Database Host
+      run: |
+        sed -i 's/DB_HOST=db/DB_HOST=127.0.0.1/g' path/to/your/.env
+
     - name: Make Migrations
       run: |
         python manage.py makemigrations
