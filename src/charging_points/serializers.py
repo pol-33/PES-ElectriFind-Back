@@ -12,4 +12,5 @@ class ChargingPointEvaluationSerializer(serializers.ModelSerializer):
     class Meta:
         model = ChargingPointEvaluation
         fields = '__all__'
+
         
