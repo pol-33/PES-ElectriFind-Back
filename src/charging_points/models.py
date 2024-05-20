@@ -31,6 +31,12 @@ class ChargingPointEvaluation(models.Model):
     
     def getRating(self):
         return self.rating
+    
+class ChargingPointReport(models.Model):
+    charging_point_id = models.IntegerField()
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    comment = models.TextField()
+    reported_at = models.DateTimeField(auto_now_add=True)
 
 #class FavoriteChargingPointData(models.Model):
 #    id = models.CharField(max_length=100, unique=True)
