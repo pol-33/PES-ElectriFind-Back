@@ -14,5 +14,6 @@ urlpatterns = [
     path('api/bike_stations/', include('src.bike_stations.urls')),
     path('api/shop/', include('src.shop.urls')),
     path('api/routesBikes/', include('src.routesBikes.urls')),
+    path('api/payments/', include('src.payments.urls')),
 ]
 
