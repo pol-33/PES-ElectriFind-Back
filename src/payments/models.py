@@ -7,7 +7,7 @@ from src.users.models import UserData
 class UserPaymentDetails(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE, null=False)
     card_name = models.CharField(max_length=50, blank=False, null=False)
-    card_number = models.CharField(max_length=16, blank=False, null=False)
+    card_number = models.CharField(blank=False, null=False)
     expiration_month = models.IntegerField(null=False)
     expiration_year = models.IntegerField(null=False)
 
@@ -15,7 +15,7 @@ class UserPaymentDetails(models.Model):
         constraints = [
             models.CheckConstraint(check=Q(expiration_month__gte=1) & Q(expiration_month__lte=12), name='Valid month'),
             models.CheckConstraint(check=Q(expiration_year__gte=24) & Q(expiration_year__lte=99), name='Valid year'),
-            models.CheckConstraint(check=Q(card_number__length=100), name='Valid card number'),
+            models.CheckConstraint(check=Q(card_number__length=16), name='Valid card number'),
         ]
 
 
