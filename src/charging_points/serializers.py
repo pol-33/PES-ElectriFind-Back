@@ -9,7 +9,10 @@ class ChargingPointSerializer(serializers.ModelSerializer):
         fields = '__all__'
         
 class ChargingPointEvaluationSerializer(serializers.ModelSerializer):
+    picture = serializers.ImageField(required=False)
+    
     class Meta:
         model = ChargingPointEvaluation
-        fields = '__all__'
+        fields = ['id', 'charging_point_id', 'rating', 'comment', 'picture', 'created_at', 'username', 'user']
+
         

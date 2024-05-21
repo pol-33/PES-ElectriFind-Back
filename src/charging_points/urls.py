@@ -1,5 +1,8 @@
+from django.conf import settings
 from django.urls import path, register_converter
 from .converters import FloatConverter
+from django.conf.urls.static import static
+
 
 register_converter(FloatConverter, 'float')
 #from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
@@ -20,3 +23,5 @@ urlpatterns = [
     path('types/', ChargingTypesAPIView.as_view()),
 
 ]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
