@@ -25,7 +25,7 @@ class ChargingPointEvaluation(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE)
     rating = models.IntegerField(default=0)
     comment = models.TextField(blank=True, null=True)
-    picture = models.TextField(blank=True, null=True)
+    picture = models.ImageField(upload_to='charging_point_images/', blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     username = models.CharField(max_length=200)
     
