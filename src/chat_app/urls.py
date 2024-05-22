@@ -1,8 +1,8 @@
+# urls.py
 from django.urls import path
-from .views import ChatListView, ChatDetailView, MessageCreateView
+from .views import ChatCreateView, MessageCreateView
 
 urlpatterns = [
-    path('chats/', ChatListView.as_view()),
-    path('chats/<uuid:pk>/', ChatDetailView.as_view()),
-    path('chats/<uuid:pk>/messages/', MessageCreateView.as_view()),
+    path('create_chat/', ChatCreateView.as_view()),
+    path('create_message/', MessageCreateView.as_view()),
 ]

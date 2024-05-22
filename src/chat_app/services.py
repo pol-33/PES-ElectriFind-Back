@@ -1,13 +1,14 @@
+# services.py
 from .models import Chat, Message
-from django.contrib.auth.models import User
+from src.users.models import UserData
 
-def create_chat():
-    chat = Chat.objects.create()
+def create_chat(user_id):
+    user = UserData.objects.get(id=user_id)
+    chat = Chat.objects.create(user=user)
     return chat
 
-def get_chat(chat_id):
-    return Chat.objects.get(id=chat_id)
-
-def send_message(chat, author, text):
-    message = Message.objects.create(chat=chat, author=author, text=text)
+def create_message(chat_id, user_id, author_type, text):
+    chat = Chat.objects.get(id=chat_id)
+    user = UserData.objects.get(id=user_id)
+    message = Message.objects.create(chat=chat, user=user, author_type=author_type, text=text)
     return message
