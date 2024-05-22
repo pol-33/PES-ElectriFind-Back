@@ -159,3 +159,12 @@ class ChargingPointReportAPIView(CreateAPIView):
         self.perform_create(serializer)
         print('Report successfully created')
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+    
+class CheckReportStatusAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, charging_point_id):
+        is_reported = ChargingPointReport.objects.filter(charging_point_id=charging_point_id).exists()
+        return Response({'reported': is_reported})

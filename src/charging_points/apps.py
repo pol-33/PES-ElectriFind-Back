@@ -7,3 +7,6 @@ class ChargingPointConfig(AppConfig):
     def ready(self):
         from src.charging_points import signals
         _ = signals.SIGNALS_IMPORTED
+        
+        
+        

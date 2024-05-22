@@ -1,19 +1,24 @@
 # charging_points/signals.py
 from django.db.models.signals import post_save
 from django.dispatch import receiver
-from django.core.mail import send_mail
+from django.contrib.admin.models import LogEntry, ADDITION
+from django.contrib.contenttypes.models import ContentType
 from .models import ChargingPointReport
 
 @receiver(post_save, sender=ChargingPointReport)
-def notify_admin(sender, instance, created, **kwargs):
+def log_new_report(sender, instance, created, **kwargs):
     if created:
-        admin_email = 'admin@example.com'
-        send_mail(
-            'New Charger Report',
-            f'A new report has been submitted:\n\n{instance.comment}',
-            'no-reply@example.com',
-            [admin_email],
-            fail_silently=False,
+        # Get the content type of the instance (ChargingPointReport)
+        content_type = ContentType.objects.get_for_model(instance)
+        
+        # Log the creation action using LogEntry
+        LogEntry.objects.log_action(
+            user_id=instance.user_id,  # Accessing the user's ID through ForeignKey
+            content_type_id=content_type.pk,
+            object_id=instance.pk,
+            object_repr=str(instance),
+            action_flag=ADDITION,  # ADDITION signifies a new report entry
+            change_message=f'Report created: {instance.comment}',
         )
 
 SIGNALS_IMPORTED = True

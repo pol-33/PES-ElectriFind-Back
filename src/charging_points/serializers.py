@@ -14,6 +14,11 @@ class ChargingPointEvaluationSerializer(serializers.ModelSerializer):
         fields = '__all__'
         
 class ReportSerializer(serializers.ModelSerializer):
+    reported = serializers.SerializerMethodField()
+    
     class Meta:
         model = ChargingPointReport
         fields = '__all__'
+        
+    def get_reported(self, obj):
+        return True
