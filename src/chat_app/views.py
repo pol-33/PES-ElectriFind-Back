@@ -1,27 +1,31 @@
 # views.py
 from django.http import JsonResponse
-from django.views import View
+from rest_framework.views import APIView
 from .services import create_chat, create_message
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
 import json
 
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.permissions import IsAuthenticated
+
 @method_decorator(csrf_exempt, name='dispatch')
-class ChatCreateView(View):
-    def post(self, request, *args, **kwargs):
+class ChatCreateView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
         try:
-            data = json.loads(request.body)
-            user_id = data.get('user_id')
-            if not user_id:
-                return JsonResponse({'error': 'User ID is required'}, status=400)
-            chat = create_chat(user_id)
-            return JsonResponse({'id': chat.id, 'user_id': chat.user.id, 'created_at': chat.created_at}, status=201)
+            user_email = request.user
+
+            chat = create_chat(user_email)
+            return JsonResponse({'id': chat.id, 'user_email': chat.user.email, 'created_at': chat.created_at}, status=201)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
 
 @method_decorator(csrf_exempt, name='dispatch')
-class MessageCreateView(View):
-    def post(self, request, *args, **kwargs):
+class MessageCreateView(APIView):
+    def post(self, request):
         try:
             data = json.loads(request.body)
             chat_id = data.get('chat_id')
