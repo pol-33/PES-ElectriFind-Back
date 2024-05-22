@@ -5,12 +5,13 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.generics import CreateAPIView
 from rest_framework.parsers import MultiPartParser, FormParser
 
 from django.contrib.auth.models import User
 
-from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData
-from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer
+from src.charging_points.models import ChargingPointEvaluation, ChargingPointReport, FavoriteChargingPointData
+from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer, ReportSerializer
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 class ChargingPointsLocationsAPIView(APIView):
@@ -146,3 +147,28 @@ class ChargingTypesAPIView(APIView):
             return Response(rawdata, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class ChargingPointReportAPIView(CreateAPIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = ReportSerializer
+    queryset = ChargingPointReport.objects.all()
+
+    def create(self, request, charging_point_id, *args, **kwargs):
+        data = request.data.copy()
+        data['charging_point_id'] = charging_point_id
+        data['user'] = request.user.pk
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        print('Report successfully created')
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+    
+class CheckReportStatusAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, charging_point_id):
+        is_reported = ChargingPointReport.objects.filter(charging_point_id=charging_point_id).exists()
+        return Response({'reported': is_reported})
