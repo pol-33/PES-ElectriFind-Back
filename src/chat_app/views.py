@@ -29,7 +29,6 @@ def serialize_chat(chat):
         'messages': [serialize_message(message) for message in chat.messages.all()]
     }
 
-@method_decorator(csrf_exempt, name='dispatch')
 class ChatCreateView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
@@ -43,7 +42,23 @@ class ChatCreateView(APIView):
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
 
-@method_decorator(csrf_exempt, name='dispatch')
+class ChatDeleteView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, chat_id):
+        try:
+            user = request.user
+            chat = Chat.objects.get(id=chat_id)
+            if chat.user != user:
+                raise PermissionDenied("You are not allowed to delete this chat")
+            chat.delete()
+            return JsonResponse({'message': 'Chat deleted successfully'}, status=204)
+        except PermissionDenied as e:
+            return JsonResponse({'error': str(e)}, status=403)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
+        
 class MessageCreateView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]

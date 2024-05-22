@@ -7,6 +7,11 @@ def create_chat(user_email):
     chat = Chat.objects.create(user=user)
     return chat
 
+def delete_chat(chat_id):
+    chat = Chat.objects.get(id=chat_id)
+    chat.delete()
+    return
+
 def create_message(chat_id, user_email, author_type, text):
     chat = Chat.objects.get(id=chat_id)
     user = UserData.objects.get(email=user_email)
