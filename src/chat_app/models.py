@@ -3,9 +3,10 @@ from src.users.models import UserData
 
 class Chat(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    name = models.CharField(max_length=255, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
-    REQUIRED_FIELDS = ['user']
+    REQUIRED_FIELDS = ['user', 'name']
 
     def __str__(self):
         return str(self.id)

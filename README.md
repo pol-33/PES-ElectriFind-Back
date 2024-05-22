@@ -31,6 +31,9 @@ docker-compose down
 ```
 
 ## Perquè funcioni chats i missatges s'han de fer migrations seguint els passos següents:
+0. Arrencar el servidor
+docker-compose up --build
+
 1. Mirar el container id del servidor: 
 docker ps
 
@@ -39,4 +42,4 @@ docker exec -it <container_id> python manage.py makemigrations chat_app
 docker exec -it <container_id> python manage.py migrate chat_app
 
 3. Comprovar
-docker exec -it abc123 python manage.py showmigrations
+docker exec -it <container_id> python manage.py showmigrations

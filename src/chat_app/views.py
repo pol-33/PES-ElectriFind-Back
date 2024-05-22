@@ -24,6 +24,7 @@ def serialize_message(message):
 def serialize_chat(chat):
     return {
         'id': chat.id,
+        'name': chat.name,
         'user_email': chat.user.email,
         'created_at': chat.created_at.isoformat(),
         'messages': [serialize_message(message) for message in chat.messages.all()]
@@ -36,8 +37,9 @@ class ChatCreateView(APIView):
     def post(self, request):
         try:
             user_email = request.user.email
+            name = request.data.get('name')
 
-            chat = create_chat(user_email)
+            chat = create_chat(user_email, name)
             return JsonResponse(serialize_chat(chat), status=201)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)

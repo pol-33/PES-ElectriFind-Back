@@ -2,9 +2,9 @@
 from .models import Chat, Message
 from src.users.models import UserData
 
-def create_chat(user_email):
+def create_chat(user_email, name):
     user = UserData.objects.get(email=user_email)
-    chat = Chat.objects.create(user=user)
+    chat = Chat.objects.create(user=user, name=name)
     return chat
 
 def delete_chat(chat_id):
