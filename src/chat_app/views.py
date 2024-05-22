@@ -99,3 +99,18 @@ class AllChatsView(APIView):
             return JsonResponse({'chats': [serialize_chat(chat) for chat in chats]}, status=200)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
+        
+class GetLLMResponseView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        try:
+            data = json.loads(request.body)
+            text = data.get('text')
+            if not text or text == '':
+                return JsonResponse({'error': 'Text field is required'}, status=400)
+            
+            return JsonResponse({'response': 'holaaa soc la ia'}, status=200)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
