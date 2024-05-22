@@ -4,6 +4,7 @@ from rest_framework.views import APIView
 from .services import create_chat, create_message
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.decorators import method_decorator
+from django.core.exceptions import PermissionDenied
 import json
 
 from rest_framework_simplejwt.authentication import JWTAuthentication
@@ -56,7 +57,17 @@ class MessageCreateView(APIView):
             text = data.get('text')
             if not (chat_id and author_type and text):
                 return JsonResponse({'error': 'All fields are required'}, status=400)
+            
+            # Fetch the chat instance
+            chat = Chat.objects.get(id=chat_id)
+
+            # Check if the message sender is the chat user
+            if chat.user.email != user_email:
+                raise PermissionDenied("You are not allowed to send messages in this chat")
+
             message = create_message(chat_id, user_email, author_type, text)
             return JsonResponse(serialize_message(message), status=201)
+        except PermissionDenied as e:
+            return JsonResponse({'error': str(e)}, status=403)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
