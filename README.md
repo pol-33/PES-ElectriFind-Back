@@ -30,3 +30,13 @@ Sinó executeu:
 docker-compose down
 ```
 
+## Perquè funcioni chats i missatges s'han de fer migrations seguint els passos següents:
+1. Mirar el container id del servidor: 
+docker ps
+
+2. Executar
+docker exec -it <container_id> python manage.py makemigrations chat_app
+docker exec -it <container_id> python manage.py migrate chat_app
+
+3. Comprovar
+docker exec -it abc123 python manage.py showmigrations
