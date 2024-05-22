@@ -70,3 +70,15 @@ class MessageCreateView(APIView):
             return JsonResponse({'error': str(e)}, status=403)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
+
+class AllChatsView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            user = request.user
+            chats = Chat.objects.filter(user=user)
+            return JsonResponse({'chats': [serialize_chat(chat) for chat in chats]}, status=200)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
