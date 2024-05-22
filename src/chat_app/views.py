@@ -8,6 +8,25 @@ import json
 
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
+from .models import Chat, Message
+
+def serialize_message(message):
+    return {
+        'id': message.id,
+        'chat_id': message.chat.id,
+        'user_id': message.user.id,
+        'author_type': message.author_type,
+        'text': message.text,
+        'created_at': message.created_at.isoformat(),
+    }
+
+def serialize_chat(chat):
+    return {
+        'id': chat.id,
+        'user_email': chat.user.email,
+        'created_at': chat.created_at.isoformat(),
+        'messages': [serialize_message(message) for message in chat.messages.all()]
+    }
 
 @method_decorator(csrf_exempt, name='dispatch')
 class ChatCreateView(APIView):
@@ -16,10 +35,10 @@ class ChatCreateView(APIView):
 
     def post(self, request):
         try:
-            user_email = request.user
+            user_email = request.user.email
 
             chat = create_chat(user_email)
-            return JsonResponse({'id': chat.id, 'user_email': chat.user.email, 'created_at': chat.created_at}, status=201)
+            return JsonResponse(serialize_chat(chat), status=201)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
 
@@ -35,13 +54,6 @@ class MessageCreateView(APIView):
             if not (chat_id and user_id and author_type and text):
                 return JsonResponse({'error': 'All fields are required'}, status=400)
             message = create_message(chat_id, user_id, author_type, text)
-            return JsonResponse({
-                'id': message.id,
-                'chat_id': message.chat.id,
-                'user_id': message.user.id,
-                'author_type': message.author_type,
-                'text': message.text,
-                'created_at': message.created_at
-            }, status=201)
+            return JsonResponse(serialize_message(message), status=201)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
