@@ -44,16 +44,19 @@ class ChatCreateView(APIView):
 
 @method_decorator(csrf_exempt, name='dispatch')
 class MessageCreateView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
     def post(self, request):
         try:
+            user_email = request.user
             data = json.loads(request.body)
             chat_id = data.get('chat_id')
-            user_id = data.get('user_id')
             author_type = data.get('author_type')
             text = data.get('text')
-            if not (chat_id and user_id and author_type and text):
+            if not (chat_id and author_type and text):
                 return JsonResponse({'error': 'All fields are required'}, status=400)
-            message = create_message(chat_id, user_id, author_type, text)
+            message = create_message(chat_id, user_email, author_type, text)
             return JsonResponse(serialize_message(message), status=201)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
