@@ -1,9 +1,10 @@
 from django.urls import path
 
 from src.payments.views import UploadUserPaymentDetailsAPIView, GetAllUserPaymentDetailsAPIView, \
-    GetUserPaymentDetailsAPIView, StartChargingSessionAPIView, EndChargingSessionAPIView
+    GetUserPaymentDetailsAPIView, StartChargingSessionAPIView, EndChargingSessionAPIView, UserPaymentsAPIView
 
 urlpatterns = [
+    path('all/', UserPaymentsAPIView.as_view()),
     path('payment-details/', GetAllUserPaymentDetailsAPIView.as_view()),
     path('payment-details/<int:payment_details_id>/', GetUserPaymentDetailsAPIView.as_view()),
     path('payment-details/upload/', UploadUserPaymentDetailsAPIView.as_view()),

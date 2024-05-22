@@ -1,6 +1,7 @@
 import pandas as pd
 
 from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData as Fav
+from src.payments.models import ChargingSession
 from src.users.models import UserData
 
 
@@ -13,6 +14,10 @@ def calculate_price(kw):
         return 0.66
 
 
+def check_if_occupied(id):
+    return ChargingSession.objects.filter(charger_id=id, end_time=None).count() > 0
+
+
 def getAllChargingPointsLocalitzations():
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json?$limit=2000')
     #df = df.filter(items=['id', 'latitud', 'longitud'])
@@ -21,7 +26,8 @@ def getAllChargingPointsLocalitzations():
 
     # Add a column for the price based on the power of the charging point, rounding to 4 decimals
     df['preu'] = df['kw'].apply(calculate_price)
-    
+    df['occupied'] = df['charging_point_id'].apply(check_if_occupied)
+    df['occupied_by_you'] = False
     return df.to_dict(orient="records")
 
 
@@ -50,12 +56,16 @@ def getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg):
     return df
 
 
-def getChargingPointInfo(id) -> str:
+def getChargingPointInfo(id, user_email=None) -> str:
     df = getAllChargingPointsLocalitzations()
     result = "not found"
     for ind in df:
         if int(ind['charging_point_id']) == int(id):
             result = ind
+            charger_session = ChargingSession.objects.filter(charger_id=id, end_time=None).first()
+            if charger_session and user_email:
+                user = UserData.objects.get(email=user_email)
+                result['occupied_by_you'] = charger_session.user == user
             break
     return result
 

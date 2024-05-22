@@ -96,4 +96,6 @@ def end_charging_session(user_email: str, charging_point_id: str, payment_detail
 
 
 def get_user_payments(user_email: str):
-    pass
+    user = UserData.objects.get(email=user_email)
+    payments = Payment.objects.filter(user=user)
+    return payments
