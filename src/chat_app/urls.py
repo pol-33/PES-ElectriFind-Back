@@ -4,5 +4,5 @@ from .views import ChatCreateView, MessageCreateView
 
 urlpatterns = [
     path('create_chat/', ChatCreateView.as_view(), name='create_chat'),
-    path('message/', MessageCreateView.as_view(), name='create_message'),
+    path('<str:chat_id>/create_message/', MessageCreateView.as_view(), name='create_message'),
 ]

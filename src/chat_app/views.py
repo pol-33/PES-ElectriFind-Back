@@ -48,11 +48,10 @@ class MessageCreateView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
-    def post(self, request):
+    def post(self, request, chat_id):
         try:
-            user_email = request.user
+            user = request.user
             data = json.loads(request.body)
-            chat_id = data.get('chat_id')
             author_type = data.get('author_type')
             text = data.get('text')
             if not (chat_id and author_type and text):
@@ -62,10 +61,10 @@ class MessageCreateView(APIView):
             chat = Chat.objects.get(id=chat_id)
 
             # Check if the message sender is the chat user
-            if chat.user.email != user_email:
+            if chat.user != user:
                 raise PermissionDenied("You are not allowed to send messages in this chat")
-
-            message = create_message(chat_id, user_email, author_type, text)
+            print(chat_id)
+            message = create_message(chat_id, user.email, author_type, text)
             return JsonResponse(serialize_message(message), status=201)
         except PermissionDenied as e:
             return JsonResponse({'error': str(e)}, status=403)
