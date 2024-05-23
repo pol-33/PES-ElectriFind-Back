@@ -51,7 +51,8 @@ INSTALLED_APPS = [
     'src.charging_points',
     'src.bike_stations',
     'src.shop',
-    'src.routesBikes'
+    'src.routesBikes',
+    'src.chat_app',
 ]
 
 #REST_FRAMEWORK = {
