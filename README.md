@@ -17,8 +17,13 @@ make start
 Sinó executeu:
 ```
 docker-compose up --build
+
 NO CAL: docker exec -it ollama ollama run llama3
-docker exec -it ollama ollama run phi3
+NO CAL: docker exec -it ollama ollama run phi3
+
+docker cp ./src/chat_app/new.modelfile ollama:/new.modelfile
+docker exec -it ollama ollama create electrifind-trini-phi3 --file new.modelfile
+docker exec -it ollama ollama run electrifind-trini-phi3
 
 ```
 
