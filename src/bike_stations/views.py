@@ -2,10 +2,11 @@ from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.generics import CreateAPIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from src.bike_stations.models import FavoriteBikeStation
-from src.bike_stations.serializers import BikeStationSerializer
+from src.bike_stations.models import FavoriteBikeStation, StationReport
+from src.bike_stations.serializers import BikeStationSerializer, ReportSerializer
 from src.bike_stations.services import getAllBikeStationsLocalitzations, getBikeStationInfo, getUserSavedFavoriteBikeStations, saveFavoriteBikeStations, deleteSavedFavoriteBikeStations
 
 class BikeStationLocationsAPIView(APIView):
@@ -75,3 +76,19 @@ class DeleteSavedFavoriteBikeStationAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+class ReportStationAPIView(CreateAPIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = ReportSerializer
+    queryset = StationReport.objects.all()
+
+    def create(self, request, bike_station_id, *args, **kwargs):
+        data = request.data.copy()
+        data['bike_station_id'] = bike_station_id
+        data['user'] = request.user.pk
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        print('Report successfully created')
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

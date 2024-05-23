@@ -1,0 +1,1 @@
+default_app_config = 'bike_stations.apps.BikeStationsConfig'
