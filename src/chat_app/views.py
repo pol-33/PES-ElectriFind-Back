@@ -128,6 +128,10 @@ class GetLLMResponseView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
+    @method_decorator(csrf_exempt)
+    def dispatch(self, *args, **kwargs):
+        return super().dispatch(*args, **kwargs)
+
     def post(self, request):
         try:
             data = json.loads(request.body)
@@ -135,19 +139,29 @@ class GetLLMResponseView(APIView):
             if not text or text == '':
                 return JsonResponse({'error': 'Text field is required'}, status=400)
 
+            # Retrieve the previous context from the session
+            previous_context = request.session.get('chat_context', [])
+
             url = 'http://ollama:11434/api/generate/'  # Adjust the URL
             headers = {'Content-Type': 'application/json'}
             data = {
                 'model': 'phi3',
                 'prompt': text,
+                'context': previous_context,
                 'stream': False,
             }
 
             response = requests.post(url, headers=headers, data=json.dumps(data))
 
             if response.status_code == 200:
-                ollama_response = response.json().get('response')
-                return JsonResponse({'response': ollama_response}, status=200)
+                ollama_response = response.json()
+                generated_response = ollama_response.get('response')
+                new_context = ollama_response.get('context')
+
+                # Update the session with the new context
+                request.session['chat_context'] = new_context
+
+                return JsonResponse({'response': generated_response}, status=200)
             else:
                 return JsonResponse({'error': 'Error communicating with Ollama Docker container'}, status=response.status_code)
 
