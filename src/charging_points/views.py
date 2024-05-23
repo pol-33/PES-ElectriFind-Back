@@ -110,8 +110,6 @@ class ChargingPointEvaluationAPIView(APIView):
         else:
             print("Validation Errors:", serializer.errors)  # Log validation errors
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
- 
-    
     
     def delete(self, request, charging_point_id, evaluation_id):
         try:
