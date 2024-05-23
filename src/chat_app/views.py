@@ -44,6 +44,29 @@ class ChatCreateView(APIView):
             return JsonResponse(serialize_chat(chat), status=201)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
+        
+class ChatUpdateNameView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request, chat_id):
+        try:
+            user = request.user
+            data = json.loads(request.body)
+            name = data.get('name')
+            if not name or name == '':
+                return JsonResponse({'error': 'Name field is required'}, status=400)
+            
+            chat = Chat.objects.get(id=chat_id)
+            if chat.user != user:
+                raise PermissionDenied("You are not allowed to update this chat")
+            chat.name = name
+            chat.save()
+            return JsonResponse(serialize_chat(chat), status=200)
+        except PermissionDenied as e:
+            return JsonResponse({'error': str(e)}, status=403)
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=500)
 
 class ChatDeleteView(APIView):
     authentication_classes = [JWTAuthentication]
