@@ -32,7 +32,7 @@ Sinó executeu:
 docker-compose down
 ```
 
-## Perquè funcioni chats i missatges s'han de fer migrations seguint els passos següents:
+## FIXED (Should not be necessary anymore): Perquè funcioni chats i missatges s'han de fer migrations seguint els passos següents:
 0. Arrencar el servidor
 docker-compose up --build
 
