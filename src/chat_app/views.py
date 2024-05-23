@@ -1,5 +1,6 @@
 # views.py
 from django.http import JsonResponse
+import requests
 from rest_framework.views import APIView
 from .services import create_chat, create_message
 from django.views.decorators.csrf import csrf_exempt
@@ -110,7 +111,24 @@ class GetLLMResponseView(APIView):
             text = data.get('text')
             if not text or text == '':
                 return JsonResponse({'error': 'Text field is required'}, status=400)
-            
-            return JsonResponse({'response': 'holaaa soc la ia'}, status=200)
+
+            url = 'http://ollama:11434/api/generate/'  # Adjust the URL
+            headers = {'Content-Type': 'application/json'}
+            data = {
+                'model': 'llama3',
+                'prompt': text,
+                'stream': False,
+            }
+
+            response = requests.post(url, headers=headers, data=json.dumps(data))
+
+            if response.status_code == 200:
+                ollama_response = response.json().get('response')
+                return JsonResponse({'response': ollama_response}, status=200)
+            else:
+                return JsonResponse({'error': 'Error communicating with Ollama Docker container'}, status=response.status_code)
+
+        except requests.RequestException as e:
+            return JsonResponse({'error': str(e)}, status=500)
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=500)
