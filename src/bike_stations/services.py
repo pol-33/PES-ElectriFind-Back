@@ -5,11 +5,21 @@ from src.bike_stations.models import FavoriteBikeStation as Fav
 from src.users.models import UserData
 
 def getAllBikeStationsLocalitzations():
-    r = requests.get('https://opendata-ajuntament.barcelona.cat/data/ca/dataset/informacio-estacions-bicing/resource/f60e9291-5aaa-417d-9b91-612a9de800aa/download/recurs.json', headers={'Authorization': 'c5276f4a6bcc70fd156d36165cc3c2a4424c55bf0014b0c59a00cb5f92aea991'})
+    authorization = 'c5276f4a6bcc70fd156d36165cc3c2a4424c55bf0014b0c59a00cb5f92aea991'
+    r = requests.get('https://opendata-ajuntament.barcelona.cat/data/ca/dataset/informacio-estacions-bicing/resource/f60e9291-5aaa-417d-9b91-612a9de800aa/download/recurs.json', headers={'Authorization': authorization})
+    
+    estat = requests.get('https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing/resource/1b215493-9e63-4a12-8980-2d7e0fa19f85/download/recurs.json', headers={'Authorization': authorization})
+    estat = pd.DataFrame(estat.json())
+    estat = pd.DataFrame(estat['data'][0])
+    estat = estat.filter(items=['station_id', 'num_bikes_available', 'num_bikes_available_types', 'num_docks_available'])
+
     df = pd.DataFrame(r.json())
     df = pd.DataFrame(df['data'][0])
     df = df.filter(items=['station_id', 'lat', 'lon', 'altitude', 'address', 'post_code', 'capacity'])
     df = df.rename(columns={'lat': 'latitud', 'lon': 'longitud', 'address':'adreca', 'altitude':'altitud', 'post_code':'codi_postal', 'capacity':'capacitat'})
+    
+    df = df.join(estat.set_index('station_id'), on='station_id')
+    #df.merge(estat, left_on='station_id', right_on='station_id')
     return df.to_dict(orient='records')
 
 def getBikeStationInfo(id):
