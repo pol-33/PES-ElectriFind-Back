@@ -136,11 +136,21 @@ class GetLLMResponseView(APIView):
         try:
             data = json.loads(request.body)
             text = data.get('text')
+            chat_id = data.get('chat_id')
+
             if not text or text == '':
                 return JsonResponse({'error': 'Text field is required'}, status=400)
+            
+            if not chat_id or chat_id == '':
+                return JsonResponse({'error': 'Chat ID field is required'}, status=400)
 
-            # Retrieve the previous context from the session
-            previous_context = request.session.get('chat_context', [])
+            if chat_id != '-1':
+                # Retrieve the chat instance by chat_id
+                chat = Chat.objects.get(id=chat_id)
+                previous_context = chat.context
+            else:
+                # Retrieve the previous context from the session
+                previous_context = request.session.get('chat_context', [])
 
             url = 'http://ollama:11434/api/generate/'  # Adjust the URL
             headers = {'Content-Type': 'application/json'}
@@ -158,8 +168,13 @@ class GetLLMResponseView(APIView):
                 generated_response = ollama_response.get('response')
                 new_context = ollama_response.get('context')
 
-                # Update the session with the new context
-                request.session['chat_context'] = new_context
+                if chat_id != '-1':
+                    # Update the chat instance with the new context
+                    chat.context = new_context
+                    chat.save()
+                else:
+                    # Update the session with the new context
+                    request.session['chat_context'] = new_context
 
                 return JsonResponse({'response': generated_response}, status=200)
             else:

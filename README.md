@@ -45,3 +45,7 @@ docker exec -it <container_id> python manage.py migrate chat_app
 
 3. Comprovar
 docker exec -it <container_id> python manage.py showmigrations
+
+4. Parar el servidor i tornar-lo a arrencar
+CONTROL-C
+docker-compose up --build
