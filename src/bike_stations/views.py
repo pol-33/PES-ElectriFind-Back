@@ -92,3 +92,12 @@ class ReportStationAPIView(CreateAPIView):
         self.perform_create(serializer)
         print('Report successfully created')
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+    
+    
+class CheckReportStatusAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, bike_station_id):
+        is_reported = StationReport.objects.filter(bike_station_id=bike_station_id).exists()
+        return Response({'reported': is_reported})
