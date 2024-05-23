@@ -138,7 +138,7 @@ class GetLLMResponseView(APIView):
             url = 'http://ollama:11434/api/generate/'  # Adjust the URL
             headers = {'Content-Type': 'application/json'}
             data = {
-                'model': 'llama3',
+                'model': 'phi3',
                 'prompt': text,
                 'stream': False,
             }

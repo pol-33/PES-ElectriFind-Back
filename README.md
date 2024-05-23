@@ -17,7 +17,9 @@ make start
 Sinó executeu:
 ```
 docker-compose up --build
-docker exec -it ollama ollama run llama3
+NO CAL: docker exec -it ollama ollama run llama3
+docker exec -it ollama ollama run phi3
+
 ```
 
 ## Comandes per aturar el servidor
