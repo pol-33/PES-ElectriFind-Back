@@ -1,10 +1,15 @@
 
+import re
 from django.utils import timezone
 from rest_framework.exceptions import PermissionDenied
 
 from src.charging_points.services import getChargingPointInfo
 from src.payments.models import UserPaymentDetails, ChargingSession, Payment
 from src.users.models import UserData
+
+
+def add_spaces_every_four_chars(s):
+    return re.sub(r'(.{4})', r'\1 ', s)
 
 
 def save_user_payment_details(
@@ -19,13 +24,21 @@ def save_user_payment_details(
     payment_details = UserPaymentDetails(
         user=user,
         card_name=card_name,
-        card_number=card_number,
+        card_number=add_spaces_every_four_chars(card_number),
         expiration_month=expiration_month,
         expiration_year=expiration_year,
         cvc=cvc
     )
     payment_details.save()
     return payment_details
+
+
+def delete_payment_details(email: str, payment_details_id: int) -> None:
+    user = UserData.objects.get(email=email)
+    payment_details = UserPaymentDetails.objects.get(id=payment_details_id)
+    if payment_details.user != user:
+        raise PermissionDenied('You do not have permission to delete this payment details')
+    payment_details.delete()
 
 
 def get_payment_details(user_email: str, payment_details_id: str) -> UserPaymentDetails:

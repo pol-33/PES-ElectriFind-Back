@@ -8,7 +8,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from src.payments.models import UserPaymentDetails, ChargingSession
 from src.payments.serializers import UserPaymentDetailsSerializer, ChargingSessionSerializer, PaymentSerializer
 from src.payments.services import save_user_payment_details, get_user_payment_details, get_payment_details, \
-    start_charging_session, end_charging_session, get_user_payments
+    start_charging_session, end_charging_session, get_user_payments, delete_payment_details
 
 
 class GetAllUserPaymentDetailsAPIView(APIView):
@@ -40,6 +40,22 @@ class GetUserPaymentDetailsAPIView(APIView):
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
+
+class DeleteUserPaymentDetailsAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, payment_details_id):
+        try:
+            user_email = request.user
+            delete_payment_details(user_email, payment_details_id)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        except PermissionDenied as e:
+            return Response({'message': str(e)}, status=status.HTTP_403_FORBIDDEN)
+        except UserPaymentDetails.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 
 class UploadUserPaymentDetailsAPIView(APIView):
