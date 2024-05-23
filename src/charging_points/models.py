@@ -29,6 +29,11 @@ class ChargingPointEvaluation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     username = models.CharField(max_length=200)
     
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['charging_point_id', 'user'], name='unique_user_charging_point')
+        ]
+    
     def getRating(self):
         return self.rating
     

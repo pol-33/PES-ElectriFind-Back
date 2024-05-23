@@ -1,4 +1,5 @@
 from audioop import avg
+from django.db import IntegrityError
 from django.http import JsonResponse
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
@@ -105,13 +106,14 @@ class ChargingPointEvaluationAPIView(APIView):
         print("Received data:", data)  # Log incoming data
         serializer = ChargingPointEvaluationSerializer(data=data)
         if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            try:
+                serializer.save()
+                return Response(serializer.data, status=status.HTTP_201_CREATED)
+            except IntegrityError:
+                return Response({'detail': 'You have already rated this charging point.'}, status=status.HTTP_400_BAD_REQUEST)
         else:
-            print("Validation Errors:", serializer.errors)  # Log validation errors
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
- 
-    
+        
     
     def delete(self, request, charging_point_id, evaluation_id):
         try:
