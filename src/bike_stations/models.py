@@ -16,3 +16,9 @@ class FavoriteBikeStation(models.Model):
                 fields=['user', 'bikeStation_id'], name='unique_user_bikeStation'
             )
         ]
+
+class StationReport(models.Model):
+    bike_station_id = models.IntegerField()
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    comment = models.TextField()
+    reported_at = models.DateTimeField(auto_now_add=True)
