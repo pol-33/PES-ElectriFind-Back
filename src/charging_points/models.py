@@ -1,5 +1,3 @@
-
-
 from django.db import models
 from src.users.models import UserData
 
