@@ -11,8 +11,10 @@ def getAllBikeStationsLocalitzations():
     estat = requests.get('https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing/resource/1b215493-9e63-4a12-8980-2d7e0fa19f85/download/recurs.json', headers={'Authorization': authorization})
     estat = pd.DataFrame(estat.json())
     estat = pd.DataFrame(estat['data'][0])
-    estat = estat.filter(items=['station_id', 'num_bikes_available', 'num_bikes_available_types', 'num_docks_available'])
-
+    estat['num_bikes_available_mechanical'] = pd.DataFrame(estat['num_bikes_available_types'].to_list())['mechanical']
+    estat['num_bikes_available_electrical'] = pd.DataFrame(estat['num_bikes_available_types'].to_list())['ebike']
+    estat = estat.filter(items=['station_id', 'num_bikes_available', 'num_docks_available', 'num_bikes_available_mechanical', 'num_bikes_available_electrical'])
+    
     df = pd.DataFrame(r.json())
     df = pd.DataFrame(df['data'][0])
     df = df.filter(items=['station_id', 'lat', 'lon', 'altitude', 'address', 'post_code', 'capacity'])
