@@ -19,9 +19,6 @@ def getAllBikeStationsLocalitzations():
     df = pd.DataFrame(df['data'][0])
     df = df.filter(items=['station_id', 'lat', 'lon', 'altitude', 'address', 'post_code', 'capacity'])
     df = df.rename(columns={'lat': 'latitud', 'lon': 'longitud', 'address':'adreca', 'altitude':'altitud', 'post_code':'codi_postal', 'capacity':'capacitat'})
-    
-    df = df.join(estat.set_index('station_id'), on='station_id')
-    #df.merge(estat, left_on='station_id', right_on='station_id')
     return df.to_dict(orient='records')
 
 def getBikeStationInfo(id):
