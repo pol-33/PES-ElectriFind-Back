@@ -172,3 +172,4 @@ class CheckReportStatusAPIView(APIView):
     def get(self, request, charging_point_id):
         is_reported = ChargingPointReport.objects.filter(charging_point_id=charging_point_id).exists()
         return Response({'reported': is_reported})
+

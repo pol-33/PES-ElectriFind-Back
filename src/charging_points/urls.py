@@ -23,7 +23,7 @@ urlpatterns = [
     path('types/', ChargingTypesAPIView.as_view()),
     path('report/<int:charging_point_id>', ChargingPointReportAPIView.as_view()),
     path('check_reported/<int:charging_point_id>/', CheckReportStatusAPIView.as_view()),
-
+    #path('report_rating/<int:charging_point_evaluation_id>', EvaluationReportAPIView.as_view())
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

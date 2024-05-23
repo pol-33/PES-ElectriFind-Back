@@ -37,6 +37,11 @@ class ChargingPointReport(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE)
     comment = models.TextField()
     reported_at = models.DateTimeField(auto_now_add=True)
+    
+class EvaluationReport(models.Model):
+    charging_point_evaluation_id = models.IntegerField()
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    reported_at = models.DateTimeField(auto_now_add=True)
 
 #class FavoriteChargingPointData(models.Model):
 #    id = models.CharField(max_length=100, unique=True)
