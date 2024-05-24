@@ -112,3 +112,20 @@ def get_user_payments(user_email: str):
     user = UserData.objects.get(email=user_email)
     payments = Payment.objects.filter(user=user)
     return payments
+
+
+def get_charger_current_session(charger_id: str):
+    current_session = ChargingSession.objects.get(charger_id=charger_id, end_time=None)
+
+    charging_point = getChargingPointInfo(charger_id)
+    if charging_point == "not found":
+        raise Exception('Charger not found')
+
+    session_duration = current_session.get_duration(timezone.now().date(), timezone.now().time()).total_seconds()
+    amount = (session_duration/60) * charging_point['preu']
+    response = {
+        'id': current_session.id,
+        'duration': session_duration//60,
+        'amount': amount,
+    }
+    return response

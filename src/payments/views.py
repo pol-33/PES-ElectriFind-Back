@@ -8,7 +8,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from src.payments.models import UserPaymentDetails, ChargingSession
 from src.payments.serializers import UserPaymentDetailsSerializer, ChargingSessionSerializer, PaymentSerializer
 from src.payments.services import save_user_payment_details, get_user_payment_details, get_payment_details, \
-    start_charging_session, end_charging_session, get_user_payments, delete_payment_details
+    start_charging_session, end_charging_session, get_user_payments, delete_payment_details, get_charger_current_session
 
 
 class GetAllUserPaymentDetailsAPIView(APIView):
@@ -127,5 +127,18 @@ class UserPaymentsAPIView(APIView):
             payments = get_user_payments(user_email)
             serializer = PaymentSerializer(payments, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+
+class GetChargerCurrentSessionAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, charging_point_id):
+        try:
+            response = get_charger_current_session(charging_point_id)
+            return Response(response, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
