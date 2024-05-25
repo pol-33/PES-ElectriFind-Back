@@ -89,9 +89,13 @@ class PurchaseCarAPIView(APIView):
             user = UserData.objects.get(email=email)
             car_id = request.data.get('car_id')  # Obtener el ID del coche desde el frontend
             car = ShopCar.objects.get(id=car_id)
+
+            user.punts -= car.price
+            user.save()
+
             purchase = Purchase.objects.create(user=user, car=car, purchase_date=datetime.now())
             purchase.save()
-            return Response({'message': 'Compra realizada exitosamente'}, status=status.HTTP_201_CREATED)
+            return Response({'message': 'Compra realizada exitosamente', 'remaining_points': user.punts}, status=status.HTTP_201_CREATED)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 

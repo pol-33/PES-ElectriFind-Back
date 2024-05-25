@@ -3,6 +3,8 @@
 from django.contrib import admin
 from src.routes import views
 from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
 
 urlpatterns = [
@@ -15,5 +17,9 @@ urlpatterns = [
     path('api/bike_stations/', include('src.bike_stations.urls')),
     path('api/shop/', include('src.shop.urls')),
     path('api/routesBikes/', include('src.routesBikes.urls')),
+    path('api/payments/', include('src.payments.urls')),
+    path('api/chats/', include('src.chat_app.urls')),
 ]
 
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
