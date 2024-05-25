@@ -15,7 +15,7 @@ def calculate_price(kw):
 
 
 def check_if_occupied(id):
-    return ChargingSession.objects.filter(charger_id=id, end_time=None).count() > 0
+    return ChargingSession.objects.filter(charger_id=id, end_time=None).exists()
 
 
 def getAllChargingPointsLocalitzations():

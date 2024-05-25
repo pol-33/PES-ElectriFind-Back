@@ -72,7 +72,7 @@ def start_charging_session(user_email: str, charging_point_id: str) -> ChargingS
     return charging_session
 
 
-def end_charging_session(user_email: str, charging_point_id: str, payment_details_id: str) -> Payment:
+def end_charging_session(user_email: str, charging_point_id: str, payment_details_id: int) -> Payment:
     user = UserData.objects.get(email=user_email)
 
     current_charger_session = ChargingSession.objects.get(charger_id=charging_point_id, end_time=None)

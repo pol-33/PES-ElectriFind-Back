@@ -11,5 +11,5 @@ urlpatterns = [
     path('payment-details/<int:payment_details_id>/delete/', DeleteUserPaymentDetailsAPIView.as_view()),
     path('charging-sessions/<str:charging_point_id>/start/', StartChargingSessionAPIView.as_view()),
     path('charging-sessions/<str:charging_point_id>/end/', EndChargingSessionAPIView.as_view()),
-    path('charging-sessions/<str:charging_point_id>pay/', GetChargerCurrentSessionAPIView.as_view()),
+    path('charging-sessions/<str:charging_point_id>/', GetChargerCurrentSessionAPIView.as_view()),
 ]

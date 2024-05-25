@@ -34,6 +34,11 @@ class ChargingSession(models.Model):
         datetime_end = datetime.combine(end_date, end_time)
         return datetime_end - datetime_ini
 
+    class Meta:
+        indexes = [
+            models.Index(fields=['charger_id', 'end_time'])
+        ]
+
 
 class Payment(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE, null=False)
@@ -41,8 +46,8 @@ class Payment(models.Model):
     charger_id = models.CharField(null=False)
     charger_name = models.CharField(null=False)
     session = models.ForeignKey(ChargingSession, on_delete=models.CASCADE, null=False)
-    duration = models.DecimalField(null=False, decimal_places=2, max_digits=7)
-    amount = models.DecimalField(null=False, decimal_places=2, max_digits=7)
+    duration = models.DecimalField(null=False, decimal_places=2, max_digits=10)
+    amount = models.DecimalField(null=False, decimal_places=2, max_digits=10)
     date = models.DateField(auto_now_add=True)
 
     class Meta:
