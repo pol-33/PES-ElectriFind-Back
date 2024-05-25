@@ -10,6 +10,8 @@ class GetNewSudokuView(APIView):
     def get(self, request):
         try:
             puzzle, solution = generate_sudoku()
+            puzzle = [[0 if cell is None else cell for cell in row] for row in puzzle]
+
             data = {'puzzle': puzzle, 'solution': solution}
             return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
