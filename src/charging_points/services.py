@@ -1,22 +1,22 @@
-import pandas as pd # type: ignore
-from sodapy import Socrata # type: ignore
-from typing import List, Set
+import pandas as pd
 
-#client = Socrata("analisi.transparenciacatalunya.cat", None)
-#results = client.get("tb2m-m33b", limit=1500)
-#print(results)
-#results_df = pd.DataFrame.from_records(results)
 from src.charging_points.models import ChargingPointEvaluation, FavoriteChargingPointData as Fav
+from src.payments.models import ChargingSession
 from src.users.models import UserData
-from src.users.models import UserManager
+
 
 def calculate_price(kw):
     if kw < 12:
-        return 0.29
+        return 0.15
     elif kw < 70:
         return 0.36
     else:
-        return 0.39
+        return 0.66
+
+
+def check_if_occupied(id):
+    return ChargingSession.objects.filter(charger_id=id, end_time=None).exists()
+
 
 def getAllChargingPointsLocalitzations():
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json?$limit=2000')
@@ -26,8 +26,10 @@ def getAllChargingPointsLocalitzations():
 
     # Add a column for the price based on the power of the charging point, rounding to 4 decimals
     df['preu'] = df['kw'].apply(calculate_price)
-    
+    df['occupied'] = df['charging_point_id'].apply(check_if_occupied)
+    df['occupied_by_you'] = False
     return df.to_dict(orient="records")
+
 
 def getChargerTypes():
     #df = getAllChargingPointsLocalitzations()
@@ -37,6 +39,7 @@ def getChargerTypes():
     #    typeSet.add(x['connexio'])
     #df = list(filter(None, df))
     return conections
+
 
 def getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg):
     df = getAllChargingPointsLocalitzations()
@@ -52,14 +55,20 @@ def getFilteredChargingPointsLocations(minkw, maxkw, stars, typeChrg):
     df = list(filter(None, df))
     return df
 
-def getChargingPointInfo(id) -> str:
+
+def getChargingPointInfo(id, user_email=None) -> str:
     df = getAllChargingPointsLocalitzations()
     result = "not found"
     for ind in df:
         if int(ind['charging_point_id']) == int(id):
             result = ind
+            charger_session = ChargingSession.objects.filter(charger_id=id, end_time=None).first()
+            if charger_session and user_email:
+                user = UserData.objects.get(email=user_email)
+                result['occupied_by_you'] = charger_session.user == user
             break
     return result
+
 
 def getUserSavedFavoriteChargingPoints(user_email: str):
     user = UserData.objects.get(email=user_email)
@@ -79,16 +88,19 @@ def getUserSavedFavoriteChargingPoints(user_email: str):
                 break
     return array
 
+
 def saveFavoriteChargingPoints(user_email: str, fav_id: str) -> Fav:
     localUser = UserData.objects.get(email=user_email)
     fav_to_save = Fav(user=localUser, charging_point_id=fav_id)
     fav_to_save.save()
     return fav_to_save
 
+
 def deleteSavedFavoriteChargingPoints(fav_id: str, user_email: str) -> None:
     localUser = UserData.objects.get(email=user_email)
     fav = Fav.objects.get(charging_point_id=fav_id, user=localUser)
     fav.delete()
+
 
 def getChargingPointsOfLocation(lat: float, long: float) -> str:
     df = pd.read_json('https://analisi.transparenciacatalunya.cat/resource/tb2m-m33b.json?$limit=2000')

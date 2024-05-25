@@ -52,6 +52,7 @@ INSTALLED_APPS = [
     'src.bike_stations',
     'src.shop',
     'src.routesBikes',
+    'src.payments',
     'src.chat_app',
 ]
 
