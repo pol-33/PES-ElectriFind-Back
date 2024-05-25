@@ -31,3 +31,15 @@ services:
       - "8080:8080"
     depends_on:
       - db
+  
+  ollama:
+    image: ollama/ollama  # Use the ollama/ol image
+    container_name: ollama
+    restart: always
+    volumes:
+      - ollama:/root/.ollama  # Mount the ollama volume
+    ports:
+      - "11434:11434"
+
+volumes:
+  ollama:  # Define the ollama volume

@@ -1,6 +1,7 @@
 
 start:
-	@docker-compose -f docker-compose.yml up -d
+	@docker-compose -f docker-compose.yml up --build -d
+	@docker exec ollama ollama run llama3
 
 stop:
 	@docker-compose -f docker-compose.yml down
