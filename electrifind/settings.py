@@ -53,6 +53,7 @@ INSTALLED_APPS = [
     'src.shop',
     'src.routesBikes',
     'src.chat_app',
+    'src.sudoku',
 ]
 
 #REST_FRAMEWORK = {

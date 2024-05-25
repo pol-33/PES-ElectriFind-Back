@@ -17,6 +17,7 @@ urlpatterns = [
     path('api/shop/', include('src.shop.urls')),
     path('api/routesBikes/', include('src.routesBikes.urls')),
     path('api/chats/', include('src.chat_app.urls')),
+    path('api/sudoku/', include('src.sudoku.urls')),
 ]
 
 if settings.DEBUG:
