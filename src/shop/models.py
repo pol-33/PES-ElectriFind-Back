@@ -18,3 +18,21 @@ class Purchase(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.car.name} - {self.purchase_date}"
+
+
+class Fotos(models.Model):
+    
+    price = models.IntegerField()
+
+    def __str__(self):
+        return f"Foto {self.pk} - {self.price}"  # Returning a string representation
+
+
+class FotoPurchase(models.Model):
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    foto = models.ForeignKey(Fotos, on_delete=models.CASCADE)
+    purchase_date = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.user.username} - Foto {self.foto.pk} - {self.purchase_date}"
+

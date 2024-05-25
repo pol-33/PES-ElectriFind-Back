@@ -28,7 +28,7 @@ load_dotenv()
 SECRET_KEY = 'django-insecure-8ytjiyiu9hoffcdwvg8#_brx^^*&#=a^!p!ze!734_spvx*5x5'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 
@@ -50,7 +50,8 @@ INSTALLED_APPS = [
     'src.charging_points',
     'src.bike_stations',
     'src.shop',
-    'src.routesBikes'
+    'src.routesBikes',
+    'src.charger_reservation'
 ]
 
 MIDDLEWARE = [
