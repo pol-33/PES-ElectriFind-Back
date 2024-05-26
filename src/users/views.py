@@ -6,7 +6,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.users.models import UserData
 from src.users.serializers import UserSerializer
-from src.users.services import changePassword, editProfile, delete_user
+from src.users.services import change_password, edit_profile, delete_user
 
 
 class RegisterUserAPIView(APIView):
@@ -58,11 +58,11 @@ class ChangePasswordAPIView(APIView):
     def post(self, request):
         email = request.user
         try:
-            a = changePassword(email, request.data.get('password'), request.data.get('newPassword'))
-            if (a == True):
+            a = change_password(email, request.data.get('password'), request.data.get('newPassword'))
+            if a:
                 return Response(status=status.HTTP_204_NO_CONTENT)
             else:
-                return Response({'Contrassenya incorrecta': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({'Contrassenya incorrecta'}, status=status.HTTP_400_BAD_REQUEST)
                             
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
@@ -81,7 +81,7 @@ class EditProfileAPIView(APIView):
             print("hola")
             print(nom)
             if nom:  # Verifica si nom no está vacío
-                if editProfile(email, nom):
+                if edit_profile(email, nom):
                     #return True
                     return Response(status=status.HTTP_204_NO_CONTENT)
                 else:

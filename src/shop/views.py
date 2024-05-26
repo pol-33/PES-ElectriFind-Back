@@ -4,10 +4,33 @@ from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
-from src.shop.models import ShopCar, Purchase
+from src.shop.models import FotoPurchase, Fotos, ShopCar, Purchase
 from datetime import datetime
 
 from src.users.models import UserData
+from src.cars.models import Car
+
+class GetMyCarsAPIView(APIView):
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    def get(self, request):
+        try:
+            email = request.user
+            user = UserData.objects.get(email=email)  # obtener el usuario
+            cars_bought_ids = Purchase.objects.filter(user=user).values_list('car_id', flat=True)  # obtener los IDs de los coches comprados
+
+            # obtener los objetos de coche correspondientes a los IDs
+            cars = ShopCar.objects.filter(id__in=cars_bought_ids)
+
+            # crear la lista de datos
+            data = [{'id': car.id, 'name': car.name, 'price': car.price} for car in cars]
+            
+            print(data)
+            return Response(data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
 
 
 class GetCarsShopAPIView(APIView):
@@ -31,6 +54,29 @@ class GetCarsShopAPIView(APIView):
             return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+
+class GetFotosShopAPIView(APIView):
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    def get(self, request):
+        try:
+            email = request.user
+            user = UserData.objects.get(email=email)
+
+            fotos_bought_ids = FotoPurchase.objects.filter(user=user).values_list('id', flat=True)   # todos los coches comprados por el usuario
+
+            if not fotos_bought_ids:             # si el usuario no compra nada, se devuelve todo
+                fotos = Fotos.objects.all()
+
+            else:   # sino, filtramos
+                fotos = Fotos.objects.exclude(id__in=fotos_bought_ids)
+
+            data = [{'id': foto.id, 'price': foto.price} for foto in fotos]
+            return Response(data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 
 class PurchaseCarAPIView(APIView):
@@ -50,5 +96,43 @@ class PurchaseCarAPIView(APIView):
             purchase = Purchase.objects.create(user=user, car=car, purchase_date=datetime.now())
             purchase.save()
             return Response({'message': 'Compra realizada exitosamente', 'remaining_points': user.punts}, status=status.HTTP_201_CREATED)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+
+class PurchaseFotoAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        try:
+            email = request.user
+            user = UserData.objects.get(email=email)
+            foto_id = request.data.get('id')  # Obtener el ID del coche desde el frontend
+            foto = Fotos.objects.get(id=foto_id)
+            purchase = FotoPurchase.objects.create(user=user, foto=foto, purchase_date=datetime.now())
+            purchase.save()
+            return Response({'message': 'Compra realizada exitosamente'}, status=status.HTTP_201_CREATED)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+class GetMyFotosAPIView(APIView):
+
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    def get(self, request):
+        try:
+            email = request.user
+            user = UserData.objects.get(email=email)  # obtener el usuario
+            fotos_bought_ids = FotoPurchase.objects.filter(user=user).values_list('id', flat=True)
+            
+            # obtener los objetos de coche correspondientes a los IDs
+            fotos = Fotos.objects.filter(id__in=fotos_bought_ids)
+
+            # crear la lista de datos
+            data = [{'id': foto.id, 'price': foto.price} for foto in fotos]
+            
+            print(data)
+            return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
