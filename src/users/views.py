@@ -8,6 +8,8 @@ from src.users.models import UserData
 from src.users.serializers import UserSerializer
 from src.users.services import change_password, edit_profile, delete_user
 
+from src.config.points_config import POINTS_CONFIG
+
 
 class RegisterUserAPIView(APIView):
     def post(self, request):
@@ -102,13 +104,18 @@ class UpdatePointsUserAPIView(APIView):
     def put(self, request):
 
         email = request.data.get('email')
-        points = int(request.data.get('points'))
+        action = request.data.get('action')
+
+        if action not in POINTS_CONFIG:
+            return Response({'message': 'Acción no válida'}, status=status.HTTP_400_BAD_REQUEST)
+
+        points_winned = POINTS_CONFIG[action]
 
         try:
             user = UserData.objects.get(email=email)
-            user.update_points(points)
-
+            user.update_points(user.punts + points_winned)
             return Response({'message': 'User points updated'}, status=status.HTTP_200_OK)
+
         except UserData.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
