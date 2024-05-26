@@ -46,3 +46,7 @@ class UserData(AbstractUser):
 
     def __str__(self):
         return self.email
+
+    def update_points(self, points):
+        self.punts = points
+        self.save()

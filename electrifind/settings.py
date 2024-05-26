@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'src.charger_reservation',
     'src.payments',
     'src.chat_app',
+    'src.sudoku',
 ]
 
 #REST_FRAMEWORK = {
