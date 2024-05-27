@@ -49,9 +49,9 @@ class UserData(AbstractUser):
         self.punts = points
         self.save()
 
-class RecuperationCode():
-    user = models.ForeignKey(UserData, on_delete=models.CASCADE, null=False, primary_key=True)
-    code = models.IntegerField(default=50)
+class RecuperationCode(models.Model):
+    user = models.OneToOneField(UserData, on_delete=models.CASCADE)
+    code = models.CharField(max_length=5)
 
     REQUIRED_FIELDS = ['user', 'code']
 

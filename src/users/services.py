@@ -2,7 +2,7 @@ import random
 import pandas as pd
 from sodapy import Socrata
 from typing import List, Set
-from src.users.models import UserData, UserManager, RecuperationCode
+from src.users.models import UserData, UserManager , RecuperationCode
 
 def delete_user(email: str) -> None:
     try:
@@ -34,7 +34,7 @@ def edit_profile(user_email: str, nom: str) -> bool:
 def generate_recuperate_code(user_email: str):
     user = UserData.objects.get(email=user_email)
     rc = RecuperationCode.objects.get(user=user)
-    generated_code = random(5)
+    generated_code = str(random(5))
     if rc is not None:
         rc.update_code(generated_code)
     else:
