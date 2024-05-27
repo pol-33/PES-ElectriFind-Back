@@ -50,3 +50,13 @@ class UserData(AbstractUser):
     def update_points(self, points):
         self.punts = points
         self.save()
+
+class RecuperationCode():
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE, null=False, primary_key=True)
+    code = models.IntegerField(default=50)
+
+    REQUIRED_FIELDS = ['user', 'code']
+
+    def update_code(self, new_code):
+        self.code = new_code
+        self.save()
