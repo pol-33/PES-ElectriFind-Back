@@ -118,9 +118,9 @@ class GenerateRecuperationCode(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
-    def put(self, request):
+    def post(self, request):
         try:
-            email = request.user
+            email = request.data.get('email')
             user = UserData.objects.get(email=email)
             generate_recuperate_code(user)
         except UserData.DoesNotExist as e:
@@ -134,8 +134,7 @@ class ChangeForgottenPassword(APIView):
 
     def post(self, request):
         try:
-            email = request.user
-            a = forgot_password(email, request.data.get('code'), request.data.get('new'))
+            a = forgot_password(request.data.get('email'), request.data.get('code'), request.data.get('new'))
             if a:
                 return Response(status=status.HTTP_204_NO_CONTENT)
             else:
