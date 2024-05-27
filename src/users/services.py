@@ -1,4 +1,4 @@
-import random
+from random import randint
 import pandas as pd
 from sodapy import Socrata
 from typing import List, Set
@@ -33,11 +33,13 @@ def edit_profile(user_email: str, nom: str) -> bool:
 
 def generate_recuperate_code(user_email: str):
     user = UserData.objects.get(email=user_email)
-    rc = RecuperationCode.objects.get(user=user)
-    generated_code = str(random(5))
-    if rc is not None:
+
+    generated_code = str(randint(10**(5-1), (10**5)-1))
+    print(generated_code)
+    try:
+        rc = RecuperationCode.objects.get(user=user)
         rc.update_code(generated_code)
-    else:
+    except RecuperationCode.DoesNotExist:
         rc = RecuperationCode(user=user, code=generated_code)
         rc.save()
     #send mail to the user's 'email' with the generated code 'generated_code'
