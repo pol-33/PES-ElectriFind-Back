@@ -120,6 +120,7 @@ class GenerateRecuperationCode(APIView):
             email = request.data.get('email')
             user = UserData.objects.get(email=email)
             generate_recuperate_code(user)
+            return Response(status=status.HTTP_204_NO_CONTENT)
         except UserData.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
@@ -132,7 +133,7 @@ class ChangeForgottenPassword(APIView):
             if a:
                 return Response(status=status.HTTP_204_NO_CONTENT)
             else:
-                return Response({'Contrassenya incorrecta'}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({'Incorrect Code'}, status=status.HTTP_400_BAD_REQUEST)
                             
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
