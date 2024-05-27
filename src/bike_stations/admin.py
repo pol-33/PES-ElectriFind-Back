@@ -1,8 +1,9 @@
 from django.contrib import admin
 
-from src.bike_stations.models import FavoriteBikeStation, StationReport
+from src.bike_stations.models import BikeStationEvaluation, FavoriteBikeStation, StationReport
 
 admin.site.register(FavoriteBikeStation)
+admin.site.register(BikeStationEvaluation)
 
 class ReportAdmin(admin.ModelAdmin):
     list_display = ('bike_station_id', 'comment', 'reported_at')

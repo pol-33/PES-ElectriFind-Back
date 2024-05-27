@@ -1,12 +1,15 @@
+from audioop import avg
+from django.db import IntegrityError
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.generics import CreateAPIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.parsers import MultiPartParser, FormParser
 
-from src.bike_stations.models import FavoriteBikeStation, StationReport
-from src.bike_stations.serializers import BikeStationSerializer, ReportSerializer
+from src.bike_stations.models import BikeStationEvaluation, FavoriteBikeStation, StationReport
+from src.bike_stations.serializers import BikeStationEvaluationSerializer, BikeStationSerializer, ReportSerializer
 from src.bike_stations.services import getAllBikeStationsLocalitzations, getBikeStationInfo, getUserSavedFavoriteBikeStations, saveFavoriteBikeStations, deleteSavedFavoriteBikeStations
 
 class BikeStationLocationsAPIView(APIView):
@@ -76,7 +79,61 @@ class DeleteSavedFavoriteBikeStationAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class BikeStationEvaluationAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    parser_classes = (MultiPartParser, FormParser)
+    
+    def post(self, request, bike_station_id):
+        data = request.data.copy()
+        data['bike_station_id'] = bike_station_id
+        data['user'] = request.user.pk
+
+        try:
+            evaluation = BikeStationEvaluation.objects.get(bike_station_id=bike_station_id, user_id=request.user.pk)
+            # If it exists, update the evaluation
+            serializer = BikeStationEvaluationSerializer(evaluation, data=data, partial=True)
+            if serializer.is_valid():
+                serializer.save()
+                return Response(serializer.data, status=status.HTTP_200_OK)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        except BikeStationEvaluation.DoesNotExist:
+            # If it does not exist, create a new evaluation
+            serializer = BikeStationEvaluationSerializer(data=data)
+            if serializer.is_valid():
+                try:
+                    serializer.save()
+                    return Response(serializer.data, status=status.HTTP_201_CREATED)
+                except IntegrityError:
+                    return Response({'detail': 'You have already rated this bike station.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         
+    
+    def delete(self, request, bike_station_id, evaluation_id):
+        try:
+            evaluation = BikeStationEvaluation.objects.get(pk=evaluation_id, bike_station_id=bike_station_id)
+        except BikeStationEvaluation.DoesNotExist as e:
+            return Response({"message": str(e)}, status=status.HTTP_404_NOT_FOUND)
+
+        if evaluation.user != request.user:
+            return Response({"message": "No tens permís per eliminar aquesta valoració"}, status=status.HTTP_403_FORBIDDEN)
+
+        evaluation.delete()
+        return Response({"message": "Valoració eliminada amb èxit"}, status=status.HTTP_204_NO_CONTENT)
+
+    
+    def get(self, request, bike_station_id):
+        evaluations = BikeStationEvaluation.objects.filter(bike_station_id=bike_station_id)
+        serializer = BikeStationEvaluationSerializer(evaluations, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+    def get_average_rating(self, request, bike_station_id):
+        evaluations = BikeStationEvaluation.objects.filter(bike_station_id=bike_station_id)
+        average_rating = evaluations.aggregate(avg_rating=avg('rating'))['avg_rating']
+        return Response({'average_rating': average_rating}, status=status.HTTP_200_OK)
+     
+     
 class ReportStationAPIView(CreateAPIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
