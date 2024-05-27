@@ -115,9 +115,6 @@ class UpdatePointsUserAPIView(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
 class GenerateRecuperationCode(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
-
     def post(self, request):
         try:
             email = request.data.get('email')
@@ -129,9 +126,6 @@ class GenerateRecuperationCode(APIView):
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class ChangeForgottenPassword(APIView):
-    authentication_classes = [JWTAuthentication]
-    permission_classes = [IsAuthenticated]
-
     def post(self, request):
         try:
             a = forgot_password(request.data.get('email'), request.data.get('code'), request.data.get('new'))
