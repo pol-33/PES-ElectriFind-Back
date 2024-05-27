@@ -13,10 +13,8 @@ def delete_user(email: str) -> None:
     except Exception as e:
         raise e
 
-
 def change_password(user_email: str, old: str, new: str) -> bool:
     user = UserData.objects.get(email=user_email)
-
     if user.check_password(old):
         user.set_password(new)
         user.save()
@@ -26,7 +24,6 @@ def change_password(user_email: str, old: str, new: str) -> bool:
         
 def edit_profile(user_email: str, nom: str) -> bool:
     user = UserData.objects.get(email=user_email)
-
     if nom is not None:
         user.name = nom
         user.save()
@@ -38,7 +35,6 @@ def generate_recuperate_code(user_email: str):
     user = UserData.objects.get(email=user_email)
     rc = RecuperationCode.objects.get(user=user)
     generated_code = random(5)
-
     if rc is not None:
         rc.update_code(generated_code)
     else:
@@ -49,7 +45,6 @@ def generate_recuperate_code(user_email: str):
 def forgot_password(user_email: str, code: str, new: str) -> bool:
     user = UserData.objects.get(email=user_email)
     rc = RecuperationCode.objects.get(user=user)
-
     if rc.code == code:
         user.set_password(new)
         user.save()

@@ -3,13 +3,10 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
-
 from src.users.models import UserData
 from src.users.serializers import UserSerializer
 from src.users.services import change_password, edit_profile, delete_user, generate_recuperate_code, forgot_password
-
 from src.config.points_config import POINTS_CONFIG
-
 
 class RegisterUserAPIView(APIView):
     def post(self, request):
@@ -19,7 +16,6 @@ class RegisterUserAPIView(APIView):
         return Response(
             serializer.data,
             status=status.HTTP_200_OK)
-
 
 class UserInfoAPIView(APIView):
     authentication_classes = [JWTAuthentication]
@@ -51,8 +47,6 @@ class DeleteUserAPIView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-    
-
 class ChangePasswordAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
@@ -68,7 +62,6 @@ class ChangePasswordAPIView(APIView):
                             
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
-        
 
 class EditProfileAPIView(APIView):
     authentication_classes = [JWTAuthentication]
