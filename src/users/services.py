@@ -1,8 +1,8 @@
+import random
 import pandas as pd
 from sodapy import Socrata
 from typing import List, Set
-from src.users.models import UserData
-from src.users.models import UserManager 
+from src.users.models import UserData, UserManager, RecuperationCode
 
 def delete_user(email: str) -> None:
     try:
@@ -30,6 +30,30 @@ def edit_profile(user_email: str, nom: str) -> bool:
     if nom is not None:
         user.name = nom
         user.save()
+        return True
+    else:
+        return False
+
+def generate_recuperate_code(user_email: str):
+    user = UserData.objects.get(email=user_email)
+    rc = RecuperationCode.objects.get(user=user)
+    generated_code = random(5)
+
+    if rc is not None:
+        rc.update_code(generated_code)
+    else:
+        rc = RecuperationCode(user=user, code=generated_code)
+        rc.save()
+    #send mail to the user's 'email' with the generated code 'generated_code'
+
+def forgot_password(user_email: str, code: str, new: str) -> bool:
+    user = UserData.objects.get(email=user_email)
+    rc = RecuperationCode.objects.get(user=user)
+
+    if rc.code == code:
+        user.set_password(new)
+        user.save()
+        rc.delete()
         return True
     else:
         return False

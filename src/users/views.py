@@ -6,7 +6,7 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 
 from src.users.models import UserData
 from src.users.serializers import UserSerializer
-from src.users.services import change_password, edit_profile, delete_user
+from src.users.services import change_password, edit_profile, delete_user, generate_recuperate_code, forgot_password
 
 from src.config.points_config import POINTS_CONFIG
 
@@ -118,5 +118,35 @@ class UpdatePointsUserAPIView(APIView):
 
         except UserData.DoesNotExist as e:
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+class GenerateRecuperationCode(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request):
+        try:
+            email = request.user
+            user = UserData.objects.get(email=email)
+            generate_recuperate_code(user)
+        except UserData.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class ChangeForgottenPassword(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        try:
+            email = request.user
+            a = forgot_password(email, request.data.get('code'), request.data.get('new'))
+            if a:
+                return Response(status=status.HTTP_204_NO_CONTENT)
+            else:
+                return Response({'Contrassenya incorrecta'}, status=status.HTTP_400_BAD_REQUEST)
+                            
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
