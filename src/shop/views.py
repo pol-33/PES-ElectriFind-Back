@@ -73,7 +73,7 @@ class GetFotosShopAPIView(APIView):
             else:   # sino, filtramos
                 fotos = Fotos.objects.exclude(id__in=fotos_bought_ids)
 
-            data = [{'id': foto.id, 'price': foto.price} for foto in fotos]
+            data = [{'id': foto.id, 'name': foto.name, 'price': foto.price} for foto in fotos]
             return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)

@@ -125,3 +125,25 @@ class DeleteReservation(APIView):
             {"message": "Reservation deleted successfully"},
             status=status.HTTP_200_OK
         )
+    
+class ReservaMeva(APIView): 
+    
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, charging_point_id, day, horaIni, horaFi):
+        try:
+            user = request.user
+            reservations = ChargingPointReservation.objects.filter(
+                charging_point_id=charging_point_id,
+                day=day,
+                horaIni=horaIni,
+                horaFi=horaFi,
+                user=user
+            )
+            if reservations.exists():
+                return JsonResponse({'is_mine': True})
+            else:
+                return JsonResponse({'is_mine': False})
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)

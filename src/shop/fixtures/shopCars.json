@@ -70,5 +70,14 @@
       "name": "coche dorado",
       "price": 120
     }
-  }
+  },
+  {
+    "model": "shop.fotos",
+    "pk": 10,
+    "fields": {
+        "name": "nemoAvatar",
+        "price": 120
+    }
+}
+  
 ]
