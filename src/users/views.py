@@ -146,6 +146,30 @@ class GenerateRecuperationCode(APIView):
             return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+class UpdatePointsUserAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request):
+
+        email = request.data.get('email')
+        action = request.data.get('action')
+
+        if action not in POINTS_CONFIG:
+            return Response({'message': 'Acción no válida'}, status=status.HTTP_400_BAD_REQUEST)
+
+        points_winned = POINTS_CONFIG[action]
+
+        try:
+            user = UserData.objects.get(email=email)
+            user.update_points(user.punts + points_winned)
+            return Response({'message': 'User points updated'}, status=status.HTTP_200_OK)
+
+        except UserData.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class ChangeForgottenPassword(APIView):
     def post(self, request):
