@@ -40,3 +40,9 @@ class ChargingPointReport(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE)
     comment = models.TextField()
     reported_at = models.DateTimeField(auto_now_add=True)
+    
+class EvaluationReport(models.Model):
+    evaluation = models.ForeignKey(ChargingPointEvaluation, on_delete=models.CASCADE)
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    comment = models.TextField()
+    reported_at = models.DateTimeField(auto_now_add=True)

@@ -39,3 +39,10 @@ class StationReport(models.Model):
     user = models.ForeignKey(UserData, on_delete=models.CASCADE)
     comment = models.TextField()
     reported_at = models.DateTimeField(auto_now_add=True)
+    
+    
+class EvaluationStationReport(models.Model):
+    evaluation = models.ForeignKey(BikeStationEvaluation, on_delete=models.CASCADE)
+    user = models.ForeignKey(UserData, on_delete=models.CASCADE)
+    comment = models.TextField()
+    reported_at = models.DateTimeField(auto_now_add=True)

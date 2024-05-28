@@ -1,7 +1,7 @@
 from django.urls import path
 #from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-from src.bike_stations.views import BikeStationEvaluationAPIView, BikeStationLocationsAPIView, BikeStationInfoAPIView, CheckReportStatusAPIView, ReportStationAPIView, UserFavoriteBikeStationsAPIView, SaveFavoriteBikeStationAPIView, DeleteSavedFavoriteBikeStationAPIView
+from src.bike_stations.views import BikeStationEvaluationAPIView, BikeStationLocationsAPIView, BikeStationInfoAPIView, BikeStationReportRatingAPIView, CheckReportStatusAPIView, ReportStationAPIView, UserFavoriteBikeStationsAPIView, SaveFavoriteBikeStationAPIView, DeleteSavedFavoriteBikeStationAPIView
 
 urlpatterns = [
     path('info/<str:id>', BikeStationInfoAPIView.as_view()),
@@ -15,5 +15,5 @@ urlpatterns = [
     path('average_rating/<int:bike_station_id>/', BikeStationEvaluationAPIView.as_view()),
     path('evaluations/<int:bike_station_id>/', BikeStationEvaluationAPIView.as_view()),
     path('evaluation/delete/<int:bike_station_id>/<int:evaluation_id>', BikeStationEvaluationAPIView.as_view()),
-    
+    path('report_rating/<int:bike_station_id>/<int:evaluation_id>', BikeStationReportRatingAPIView.as_view()),
 ]
