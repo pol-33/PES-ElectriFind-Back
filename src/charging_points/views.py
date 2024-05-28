@@ -108,7 +108,7 @@ class ChargingPointEvaluationAPIView(APIView):
             evaluation = ChargingPointEvaluation.objects.get(charging_point_id=charging_point_id, user_id=request.user.pk)
             
             if 'picture' not in data:
-                data['picture'] = None
+                data['picture'] = Null
                 
             # If it exists, update the evaluation
             serializer = ChargingPointEvaluationSerializer(evaluation, data=data, partial=True)
