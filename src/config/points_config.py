@@ -6,4 +6,5 @@ POINTS_CONFIG = {
     'rute_bike_short': 1,
     'rute_bike_medium': 3,
     'rute_bike_long': 5,
+    'valoracio_done': 3,
 }
