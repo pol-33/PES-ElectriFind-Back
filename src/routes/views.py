@@ -8,7 +8,7 @@ from src.routes.models import Route
 from src.routes.serializers import SavedRouteSerializer
 from src.routes.services import get_route, get_location_information, get_user_routes, save_route, delete_user_routes, delete_saved_route
 
-class UserSavedRoutesAPIView(APIView):
+class UserSavedRoutesCarAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
@@ -16,11 +16,25 @@ class UserSavedRoutesAPIView(APIView):
         try:
             user_email = request.user
             saved_routes = get_user_routes(user_email)
+            saved_routes = saved_routes.filter(battery__gt=9)
             serializer = SavedRouteSerializer(saved_routes, many=True)
             return Response(serializer.data, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
+class UserSavedRoutesBikeAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        try:
+            user_email = request.user
+            saved_routes = get_user_routes(user_email)
+            saved_routes = saved_routes.filter(battery=0)
+            serializer = SavedRouteSerializer(saved_routes, many=True)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 class SaveRouteAPIView(APIView):
     authentication_classes = [JWTAuthentication]
