@@ -103,10 +103,13 @@ class ChargingPointEvaluationAPIView(APIView):
         data = request.data.copy()
         data['charging_point_id'] = charging_point_id
         data['user'] = request.user.pk
-        print("Received data:", data)  # Log incoming data
 
         try:
             evaluation = ChargingPointEvaluation.objects.get(charging_point_id=charging_point_id, user_id=request.user.pk)
+            
+            if 'picture' not in data:
+                data['picture'] = None
+                
             # If it exists, update the evaluation
             serializer = ChargingPointEvaluationSerializer(evaluation, data=data, partial=True)
             if serializer.is_valid():
