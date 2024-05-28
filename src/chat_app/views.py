@@ -104,7 +104,6 @@ class MessageCreateView(APIView):
             # Check if the message sender is the chat user
             if chat.user != user:
                 raise PermissionDenied("You are not allowed to send messages in this chat")
-            print(chat_id)
             message = create_message(chat_id, user.email, author_type, text)
             return JsonResponse(serialize_message(message), status=201)
         except PermissionDenied as e:
@@ -162,7 +161,6 @@ class GetLLMResponseView(APIView):
             }
 
             response = requests.post(url, headers=headers, data=json.dumps(data))
-            print(response.json())
             if response.status_code == 200:
                 ollama_response = response.json()
                 generated_response = ollama_response.get('response')

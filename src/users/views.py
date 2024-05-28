@@ -89,12 +89,9 @@ class EditProfileAPIView(APIView):
 
     def post(self, request):
         email = request.user
-        print
         try:
             
             nom = request.data.get('name')
-            print("hola")
-            print(nom)
             if nom:  # Verifica si nom no está vacío
                 if edit_profile(email, nom):
                     #return True
