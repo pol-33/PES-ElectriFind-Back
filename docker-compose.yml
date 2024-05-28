@@ -1,3 +1,4 @@
+version: '3.8'
 
 services:
   db:
@@ -37,9 +38,9 @@ services:
     container_name: ollama
     restart: always
     volumes:
-      - ollama:/root/.ollama  # Mount the ollama volume
+      - ollama_data:/root/.ollama  # Mount the ollama volume
     ports:
       - "11434:11434"
 
 volumes:
-  ollama:  # Define the ollama volume
+  ollama_data:  # Define the ollama volume
