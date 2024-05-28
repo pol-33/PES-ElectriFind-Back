@@ -65,7 +65,7 @@ class GetFotosShopAPIView(APIView):
             email = request.user
             user = UserData.objects.get(email=email)
 
-            fotos_bought_ids = FotoPurchase.objects.filter(user=user).values_list('id', flat=True)   # todos los coches comprados por el usuario
+            fotos_bought_ids = FotoPurchase.objects.filter(user=user).values_list('foto_id', flat=True)   # todos los coches comprados por el usuario
 
             if not fotos_bought_ids:             # si el usuario no compra nada, se devuelve todo
                 fotos = Fotos.objects.all()
@@ -108,31 +108,37 @@ class PurchaseFotoAPIView(APIView):
         try:
             email = request.user
             user = UserData.objects.get(email=email)
-            foto_id = request.data.get('id')  # Obtener el ID del coche desde el frontend
+            foto_id = int(request.data.get('foto_id'))  # Obtener el ID del coche desde el frontend
             foto = Fotos.objects.get(id=foto_id)
+
+            user.punts -= foto.price
+            user.save()
+
             purchase = FotoPurchase.objects.create(user=user, foto=foto, purchase_date=datetime.now())
             purchase.save()
-            return Response({'message': 'Compra realizada exitosamente'}, status=status.HTTP_201_CREATED)
+            return Response({'message': 'Compra realizada exitosamente', 'remaining_points': user.punts}, status=status.HTTP_201_CREATED)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
         
 class GetMyFotosAPIView(APIView):
-
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
+
     def get(self, request):
         try:
-            email = request.user
-            user = UserData.objects.get(email=email)  # obtener el usuario
-            fotos_bought_ids = FotoPurchase.objects.filter(user=user).values_list('id', flat=True)
+            email = request.user.email  # Asumiendo que el email se encuentra en el objeto user
+            user = UserData.objects.get(email=email)
+            fotos_bought_ids = FotoPurchase.objects.filter(user=user).values_list('foto_id', flat=True)
             
-            # obtener los objetos de coche correspondientes a los IDs
             fotos = Fotos.objects.filter(id__in=fotos_bought_ids)
 
-            # crear la lista de datos
-            data = [{'id': foto.id, 'price': foto.price} for foto in fotos]
-            
-            print(data)
+            data = [{'foto_id': foto.id, 'price': foto.price,  'name': foto.name} for foto in fotos]
+
+            print("Usuario:", user)
+            print("IDs de fotos compradas:", list(fotos_bought_ids))
+            print("Datos de las fotos:", data)
+
             return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
+            print("Error:", str(e))
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
