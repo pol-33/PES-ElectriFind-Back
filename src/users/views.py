@@ -73,12 +73,9 @@ class EditProfileAPIView(APIView):
 
     def post(self, request):
         email = request.user
-        print
         try:
             
             nom = request.data.get('name')
-            print("hola")
-            print(nom)
             if nom:  # Verifica si nom no está vacío
                 if edit_profile(email, nom):
                     #return True
@@ -94,3 +91,50 @@ class EditProfileAPIView(APIView):
             
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
+class UpdatePointsUserAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request):
+
+        email = request.data.get('email')
+        action = request.data.get('action')
+
+        if action not in POINTS_CONFIG:
+            return Response({'message': 'Acción no válida'}, status=status.HTTP_400_BAD_REQUEST)
+
+        points_winned = POINTS_CONFIG[action]
+
+        try:
+            user = UserData.objects.get(email=email)
+            user.update_points(user.punts + points_winned)
+            return Response({'message': 'User points updated'}, status=status.HTTP_200_OK)
+
+        except UserData.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class GenerateRecuperationCode(APIView):
+    def post(self, request):
+        try:
+            email = request.data.get('email')
+            user = UserData.objects.get(email=email)
+            generate_recuperate_code(user)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        except UserData.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class ChangeForgottenPassword(APIView):
+    def post(self, request):
+        try:
+            a = forgot_password(request.data.get('email'), request.data.get('code'), request.data.get('new'))
+            if a:
+                return Response(status=status.HTTP_204_NO_CONTENT)
+            else:
+                return Response({'Incorrect Code'}, status=status.HTTP_400_BAD_REQUEST)
+
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)

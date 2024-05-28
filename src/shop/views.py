@@ -25,8 +25,7 @@ class GetMyCarsAPIView(APIView):
 
             # crear la lista de datos
             data = [{'id': car.id, 'name': car.name, 'price': car.price} for car in cars]
-            
-            print(data)
+
             return Response(data, status=status.HTTP_200_OK)
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
