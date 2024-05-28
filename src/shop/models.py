@@ -21,11 +21,11 @@ class Purchase(models.Model):
 
 
 class Fotos(models.Model):
-    
+    name = models.CharField(max_length=100)
     price = models.IntegerField()
 
     def __str__(self):
-        return f"Foto {self.pk} - {self.price}"  # Returning a string representation
+        return f"Foto {self.pk} - {self.name} - {self.price}"
 
 
 class FotoPurchase(models.Model):
@@ -34,5 +34,5 @@ class FotoPurchase(models.Model):
     purchase_date = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return f"{self.user.username} - Foto {self.foto.pk} - {self.purchase_date}"
+        return f"{self.user.username} - Foto {self.foto.pk} - {self.purchase_date} - {self.name}"
 

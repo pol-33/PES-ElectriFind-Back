@@ -70,5 +70,213 @@
       "name": "coche dorado",
       "price": 120
     }
+  },
+  {
+    "model": "shop.fotos",
+    "pk": 10,
+    "fields": {
+        "name": "bear",
+        "price": 50
+    }
+},
+{
+  "model": "shop.fotos",
+  "pk": 11,
+  "fields": {
+      "name": "bird",
+      "price": 50
   }
+},
+{
+  "model": "shop.fotos",
+  "pk": 12,
+  "fields": {
+      "name": "cats",
+      "price": 70
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 13,
+  "fields": {
+      "name": "dog",
+      "price": 70
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 14,
+  "fields": {
+      "name": "dogs",
+      "price": 80
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 15,
+  "fields": {
+      "name": "fox",
+      "price": 80
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 16,
+  "fields": {
+      "name": "frog",
+      "price": 80
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 17,
+  "fields": {
+      "name": "giraffe",
+      "price": 90
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 18,
+  "fields": {
+      "name": "lion",
+      "price": 90
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 19,
+  "fields": {
+      "name": "noi1",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 20,
+  "fields": {
+      "name": "noi2",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 21,
+  "fields": {
+      "name": "noi3",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 22,
+  "fields": {
+      "name": "noi3",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 23,
+  "fields": {
+      "name": "noi4",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 24,
+  "fields": {
+      "name": "noi5",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 25,
+  "fields": {
+      "name": "noi6",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 26,
+  "fields": {
+      "name": "noi7",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 27,
+  "fields": {
+      "name": "noi8",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 28,
+  "fields": {
+      "name": "noia1",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 29,
+  "fields": {
+      "name": "noia2",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 30,
+  "fields": {
+      "name": "noia3",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 31,
+  "fields": {
+      "name": "noia4",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 32,
+  "fields": {
+      "name": "noia5",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 33,
+  "fields": {
+      "name": "noia6",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 34,
+  "fields": {
+      "name": "noia7",
+      "price": 100
+  }
+},
+{
+  "model": "shop.fotos",
+  "pk": 35,
+  "fields": {
+      "name": "noia8",
+      "price": 100
+  }
+}
 ]

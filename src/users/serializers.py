@@ -6,7 +6,7 @@ from src.users.models import UserData
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = UserData
-        fields = ['id', 'email', 'name', 'password', 'punts']
+        fields = ['id', 'email', 'name', 'password', 'punts', 'foto']
 
     def create(self, validated_data):
         user = UserData.objects.create(email=validated_data['email'], name=validated_data['name'])
