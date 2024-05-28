@@ -155,7 +155,7 @@ class GetLLMResponseView(APIView):
             url = 'http://ollama:11434/api/generate/'  # Adjust the URL
             headers = {'Content-Type': 'application/json'}
             data = {
-                'model': 'electrifind-trini-phi3',
+                'model': 'tinyllama',
                 'prompt': text,
                 'context': previous_context,
                 'stream': False,
