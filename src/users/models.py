@@ -2,7 +2,6 @@ from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-
 class UserManager(BaseUserManager):
 
     use_in_migrations = True
@@ -27,7 +26,6 @@ class UserManager(BaseUserManager):
 
         return self.create_user(email, password, **extra_fields)
 
- 
 class UserData(AbstractUser):
     username = None
     name = models.CharField(max_length=100, unique=True)
@@ -49,4 +47,14 @@ class UserData(AbstractUser):
 
     def update_points(self, points):
         self.punts = points
+        self.save()
+
+class RecuperationCode(models.Model):
+    user = models.OneToOneField(UserData, on_delete=models.CASCADE)
+    code = models.CharField(max_length=5)
+
+    REQUIRED_FIELDS = ['user', 'code']
+
+    def update_code(self, new_code):
+        self.code = new_code
         self.save()
