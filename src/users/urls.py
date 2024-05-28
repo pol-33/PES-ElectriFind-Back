@@ -2,7 +2,7 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from src.users.views import RegisterUserAPIView, UserInfoAPIView, DeleteUserAPIView, ChangePasswordAPIView, EditProfileAPIView, UpdatePointsUserAPIView, GenerateRecuperationCode, ChangeForgottenPassword
 from src.charging_points.views import ChargingPointEvaluationAPIView
-from src.users.views import RegisterUserAPIView, UserInfoAPIView, DeleteUserAPIView
+from src.users.views import RegisterUserAPIView, UserInfoAPIView, DeleteUserAPIView, ChangeProfilePhotoAPIView
 
 urlpatterns = [
     path('login/', TokenObtainPairView.as_view()),
@@ -16,4 +16,5 @@ urlpatterns = [
     path('charging_points/<int:charging_point_id>/evaluation/', ChargingPointEvaluationAPIView.as_view(), name='charging_point_evaluation'),
     path('generateCode/', GenerateRecuperationCode.as_view()),
     path('forgotPassword/', ChangeForgottenPassword.as_view()),
+    path('selecciona_foto/', ChangeProfilePhotoAPIView.as_view())
 ]
