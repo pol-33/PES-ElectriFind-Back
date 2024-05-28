@@ -28,7 +28,7 @@ load_dotenv()
 SECRET_KEY = 'django-insecure-8ytjiyiu9hoffcdwvg8#_brx^^*&#=a^!p!ze!734_spvx*5x5'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     'src.charger_reservation',
     'src.payments',
     'src.chat_app',
+    'src.sudoku',
 ]
 
 #REST_FRAMEWORK = {
@@ -127,8 +128,8 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=120),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=30),
     'ALGORITHM': 'HS256',
     'AUTH_HEADER_TYPES': ('Bearer', 'JWT',),
     'AUTH_HEADER_NAME': 'HTTP_AUTHORIZATION',

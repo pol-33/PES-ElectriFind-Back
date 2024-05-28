@@ -162,7 +162,7 @@ class GetLLMResponseView(APIView):
             }
 
             response = requests.post(url, headers=headers, data=json.dumps(data))
-
+            print(response.json())
             if response.status_code == 200:
                 ollama_response = response.json()
                 generated_response = ollama_response.get('response')

@@ -13,8 +13,8 @@ from rest_framework.parsers import MultiPartParser, FormParser
 
 from django.contrib.auth.models import User
 
-from src.charging_points.models import ChargingPointEvaluation, ChargingPointReport, FavoriteChargingPointData
-from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer, ReportSerializer
+from src.charging_points.models import ChargingPointEvaluation, ChargingPointReport, EvaluationReport, FavoriteChargingPointData
+from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer, ReportSerializer, EvaluationReportSerializer
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 
@@ -111,15 +111,28 @@ class ChargingPointEvaluationAPIView(APIView):
         data = request.data.copy()
         data['charging_point_id'] = charging_point_id
         data['user'] = request.user.pk
-        print("Received data:", data)  # Log incoming data
-        serializer = ChargingPointEvaluationSerializer(data=data)
-        if serializer.is_valid():
-            try:
+
+        try:
+            evaluation = ChargingPointEvaluation.objects.get(charging_point_id=charging_point_id, user_id=request.user.pk)
+            
+            if 'picture' not in data:
+                data['picture'] = None
+                
+            # If it exists, update the evaluation
+            serializer = ChargingPointEvaluationSerializer(evaluation, data=data, partial=True)
+            if serializer.is_valid():
                 serializer.save()
-                return Response(serializer.data, status=status.HTTP_201_CREATED)
-            except IntegrityError:
-                return Response({'detail': 'You have already rated this charging point.'}, status=status.HTTP_400_BAD_REQUEST)
-        else:
+                return Response(serializer.data, status=status.HTTP_200_OK)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        except ChargingPointEvaluation.DoesNotExist:
+            # If it does not exist, create a new evaluation
+            serializer = ChargingPointEvaluationSerializer(data=data)
+            if serializer.is_valid():
+                try:
+                    serializer.save()
+                    return Response(serializer.data, status=status.HTTP_201_CREATED)
+                except IntegrityError:
+                    return Response({'detail': 'You have already rated this charging point.'}, status=status.HTTP_400_BAD_REQUEST)
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
     
@@ -182,3 +195,20 @@ class CheckReportStatusAPIView(APIView):
     def get(self, request, charging_point_id):
         is_reported = ChargingPointReport.objects.filter(charging_point_id=charging_point_id).exists()
         return Response({'reported': is_reported})
+
+class ChargingPointReportRatingAPIView(CreateAPIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = EvaluationReportSerializer
+    queryset = EvaluationReport.objects.all()
+    
+    def create(self, request, charging_point_id, evaluation_id, *args, **kwargs):
+        data = request.data.copy()
+        data['charging_point_id'] = charging_point_id
+        data['evaluation'] = evaluation_id
+        data['user'] = request.user.pk
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        print('Report successfully created')
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

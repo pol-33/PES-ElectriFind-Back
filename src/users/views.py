@@ -5,12 +5,11 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
-
 from src.users.models import UserData
 from src.shop.models import Fotos
 from src.users.serializers import UserSerializer
-from src.users.services import changePassword, editProfile, delete_user
-
+from src.users.services import change_password, edit_profile, delete_user, generate_recuperate_code, forgot_password
+from src.config.points_config import POINTS_CONFIG
 
 class RegisterUserAPIView(APIView):
     def post(self, request):
@@ -20,7 +19,6 @@ class RegisterUserAPIView(APIView):
         return Response(
             serializer.data,
             status=status.HTTP_200_OK)
-
 
 class UserInfoAPIView(APIView):
     authentication_classes = [JWTAuthentication]
@@ -52,8 +50,6 @@ class DeleteUserAPIView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-    
-
 class ChangePasswordAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
@@ -61,15 +57,14 @@ class ChangePasswordAPIView(APIView):
     def post(self, request):
         email = request.user
         try:
-            a = changePassword(email, request.data.get('password'), request.data.get('newPassword'))
-            if (a == True):
+            a = change_password(email, request.data.get('password'), request.data.get('newPassword'))
+            if a:
                 return Response(status=status.HTTP_204_NO_CONTENT)
             else:
-                return Response({'Contrassenya incorrecta': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+                return Response({'Contrassenya incorrecta'}, status=status.HTTP_400_BAD_REQUEST)
                             
         except Exception as e:
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
-        
 
 class ChangeProfilePhotoAPIView(APIView):
     authentication_classes = [JWTAuthentication]
@@ -102,7 +97,7 @@ class EditProfileAPIView(APIView):
             print("hola")
             print(nom)
             if nom:  # Verifica si nom no está vacío
-                if editProfile(email, nom):
+                if edit_profile(email, nom):
                     #return True
                     return Response(status=status.HTTP_204_NO_CONTENT)
                 else:
@@ -116,3 +111,50 @@ class EditProfileAPIView(APIView):
             
             return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
+class UpdatePointsUserAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request):
+
+        email = request.data.get('email')
+        action = request.data.get('action')
+
+        if action not in POINTS_CONFIG:
+            return Response({'message': 'Acción no válida'}, status=status.HTTP_400_BAD_REQUEST)
+
+        points_winned = POINTS_CONFIG[action]
+
+        try:
+            user = UserData.objects.get(email=email)
+            user.update_points(user.punts + points_winned)
+            return Response({'message': 'User points updated'}, status=status.HTTP_200_OK)
+
+        except UserData.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
+class GenerateRecuperationCode(APIView):
+    def post(self, request):
+        try:
+            email = request.data.get('email')
+            user = UserData.objects.get(email=email)
+            generate_recuperate_code(user)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+        except UserData.DoesNotExist as e:
+            return Response({'message': str(e)}, status=status.HTTP_404_NOT_FOUND)
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class ChangeForgottenPassword(APIView):
+    def post(self, request):
+        try:
+            a = forgot_password(request.data.get('email'), request.data.get('code'), request.data.get('new'))
+            if a:
+                return Response(status=status.HTTP_204_NO_CONTENT)
+            else:
+                return Response({'Incorrect Code'}, status=status.HTTP_400_BAD_REQUEST)
+                            
+        except Exception as e:
+            return Response({'message': str(e)}, status=status.HTTP_400_BAD_REQUEST)

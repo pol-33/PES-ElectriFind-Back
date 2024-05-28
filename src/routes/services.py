@@ -1,9 +1,48 @@
+from typing import List
+from django.core.exceptions import ObjectDoesNotExist
 import requests
 import polyline
 import math
 import queue
 
+from src.routes.models import Route
 from src.cars.models import Car
+from src.users.models import UserData
+
+
+def get_user_routes(email: str) -> List[Route]:
+    user = UserData.objects.get(email=email)
+    return Route.objects.filter(user=user)
+
+def save_route(
+        user_email: str,
+        origin: str,
+        destination: str,
+        created_at: str,
+        car_id: int,
+        battery: int
+) -> Route:
+    user = UserData.objects.get(email=user_email)
+    route = Route(
+        user=user,
+        origin=origin,
+        destination=destination,
+        created_at=created_at,
+        car_id=car_id,
+        battery=battery)
+    route.save()
+    return route
+
+def delete_saved_route(route_id: int) -> None:
+    route = Route.objects.get(id=route_id)
+    route.delete()
+
+def delete_user_routes(email: str) -> None:
+    try:
+        user = UserData.objects.get(email=email)
+        Route.objects.filter(user=user).delete()
+    except ObjectDoesNotExist:
+        pass
 
 
 def dijkstra(durations, distances, n, ini_range, car_range):
