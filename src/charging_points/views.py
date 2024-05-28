@@ -13,8 +13,8 @@ from rest_framework.parsers import MultiPartParser, FormParser
 
 from django.contrib.auth.models import User
 
-from src.charging_points.models import ChargingPointEvaluation, ChargingPointReport, FavoriteChargingPointData
-from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer, ReportSerializer
+from src.charging_points.models import ChargingPointEvaluation, ChargingPointReport, EvaluationReport, FavoriteChargingPointData
+from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer, ReportSerializer, EvaluationReportSerializer
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
 
@@ -195,3 +195,20 @@ class CheckReportStatusAPIView(APIView):
     def get(self, request, charging_point_id):
         is_reported = ChargingPointReport.objects.filter(charging_point_id=charging_point_id).exists()
         return Response({'reported': is_reported})
+
+class ChargingPointReportRatingAPIView(CreateAPIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+    serializer_class = EvaluationReportSerializer
+    queryset = EvaluationReport.objects.all()
+    
+    def create(self, request, charging_point_id, evaluation_id, *args, **kwargs):
+        data = request.data.copy()
+        data['charging_point_id'] = charging_point_id
+        data['evaluation'] = evaluation_id
+        data['user'] = request.user.pk
+        serializer = self.get_serializer(data=data)
+        serializer.is_valid(raise_exception=True)
+        self.perform_create(serializer)
+        print('Report successfully created')
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from src.charging_points.models import FavoriteChargingPointData, ChargingPointEvaluation, ChargingPointReport
+from src.charging_points.models import EvaluationReport, FavoriteChargingPointData, ChargingPointEvaluation, ChargingPointReport
 from src.users.serializers import UserSerializer
 
 class ChargingPointSerializer(serializers.ModelSerializer):
@@ -21,6 +21,16 @@ class ReportSerializer(serializers.ModelSerializer):
     
     class Meta:
         model = ChargingPointReport
+        fields = '__all__'
+        
+    def get_reported(self, obj):
+        return True
+    
+class EvaluationReportSerializer(serializers.ModelSerializer):
+    reported = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = EvaluationReport
         fields = '__all__'
         
     def get_reported(self, obj):
