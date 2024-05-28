@@ -92,6 +92,10 @@ class BikeStationEvaluationAPIView(APIView):
 
         try:
             evaluation = BikeStationEvaluation.objects.get(bike_station_id=bike_station_id, user_id=request.user.pk)
+            
+            if 'picture' not in data:
+                data['picture'] = None
+                
             # If it exists, update the evaluation
             serializer = BikeStationEvaluationSerializer(evaluation, data=data, partial=True)
             if serializer.is_valid():
