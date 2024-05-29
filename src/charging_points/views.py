@@ -1,7 +1,9 @@
 from audioop import avg
+import json
 
 from django.db import IntegrityError
 from django.http import JsonResponse
+import requests
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -212,3 +214,44 @@ class ChargingPointReportRatingAPIView(CreateAPIView):
         self.perform_create(serializer)
         print('Report successfully created')
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+        
+from django.http import JsonResponse
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework_simplejwt.authentication import JWTAuthentication
+import requests
+import json
+
+class ChargingPointEvaluationAIRecapAPIView(APIView):
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request, charging_point_id):
+        try:
+            evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
+            if not evaluations.exists():
+                return JsonResponse({'error': 'Aquest carregador no disposa d\'evaluations'}, status=400)
+
+            evaluations_text = ' '.join(evaluation.comment for evaluation in evaluations)
+            prompt_text = 'The following content are comments over a charging point. Write a very brief summary of them. Answer in less than 20 words.' + evaluations_text
+
+            url = 'http://ollama:11434/api/generate/'
+            headers = {'Content-Type': 'application/json'}
+            data = {
+                'model': 'electrifind-trini-phi3',
+                'prompt': prompt_text,
+                'stream': False,
+            }
+
+            response = requests.post(url, headers=headers, data=json.dumps(data))
+            if response.status_code == 200:
+                ollama_response = response.json()
+                generated_response = ollama_response.get('response')
+                return JsonResponse({'response': generated_response}, status=200)
+            else:
+                return JsonResponse({'error': 'Error communicating with Ollama Docker container'}, status=response.status_code)
+        
+        except requests.RequestException as e:
+            return JsonResponse({'error': 'RequestException: ' + str(e)}, status=500)
+        except Exception as e:
+            return JsonResponse({'error': 'Exception: ' + str(e)}, status=500)
