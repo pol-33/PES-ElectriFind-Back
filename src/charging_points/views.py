@@ -19,6 +19,12 @@ from src.charging_points.models import ChargingPointEvaluation, ChargingPointRep
 from src.charging_points.serializers import ChargingPointEvaluationSerializer, ChargingPointSerializer, ReportSerializer, EvaluationReportSerializer
 from src.charging_points.services import getAllChargingPointsLocalitzations, getChargingPointInfo, getUserSavedFavoriteChargingPoints, saveFavoriteChargingPoints, deleteSavedFavoriteChargingPoints, getChargingPointsOfLocation, getChargerTypes, getFilteredChargingPointsLocations
 
+from django.http import JsonResponse
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework_simplejwt.authentication import JWTAuthentication
+import requests
+import json
 
 class ChargingPointsLocationsAPIView(APIView):
 
@@ -215,26 +221,22 @@ class ChargingPointReportRatingAPIView(CreateAPIView):
         print('Report successfully created')
         return Response(serializer.data, status=status.HTTP_201_CREATED)
         
-from django.http import JsonResponse
-from rest_framework.views import APIView
-from rest_framework.permissions import IsAuthenticated
-from rest_framework_simplejwt.authentication import JWTAuthentication
-import requests
-import json
-
 class ChargingPointEvaluationAIRecapAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [IsAuthenticated]
 
     def get(self, request, charging_point_id):
         try:
-            evaluations = ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id)
-            if not evaluations.exists():
+            evaluations = list(ChargingPointEvaluation.objects.filter(charging_point_id=charging_point_id).order_by('-created_at')[:30].values())
+            if not evaluations:
                 return JsonResponse({'error': 'Aquest carregador no disposa d\'evaluations'}, status=400)
 
-            evaluations_text = ' '.join(evaluation.comment for evaluation in evaluations)
-            prompt_text = 'The following content are comments over a charging point. Write a very brief summary of them. Answer in less than 20 words.' + evaluations_text
+            evaluations_text = ' '.join(evaluation['comment'] for evaluation in evaluations if evaluation['comment'])
 
+            if evaluations_text == '':
+                return JsonResponse({'error': 'Aquest carregador no disposa d\'evaluations amb comentari'}, status=400)
+
+            prompt_text = 'The following content are comments over a charging point. Write a very brief summary of them. Answer in less than 30 words.' + evaluations_text
             url = 'http://ollama:11434/api/generate/'
             headers = {'Content-Type': 'application/json'}
             data = {
@@ -249,6 +251,7 @@ class ChargingPointEvaluationAIRecapAPIView(APIView):
                 generated_response = ollama_response.get('response')
                 return JsonResponse({'response': generated_response}, status=200)
             else:
+                print(response)
                 return JsonResponse({'error': 'Error communicating with Ollama Docker container'}, status=response.status_code)
         
         except requests.RequestException as e:

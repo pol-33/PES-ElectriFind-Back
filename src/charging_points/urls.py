@@ -24,7 +24,7 @@ urlpatterns = [
     path('report/<int:charging_point_id>', ChargingPointReportAPIView.as_view()),
     path('check_reported/<int:charging_point_id>/', CheckReportStatusAPIView.as_view()),
     path('report_rating/<int:charging_point_id>/<int:evaluation_id>', ChargingPointReportRatingAPIView.as_view()),
-    path('evaluations/<int:charging_point_id>/', ChargingPointEvaluationAIRecapAPIView.as_view()),
+    path('evaluations_get_recap/<int:charging_point_id>/', ChargingPointEvaluationAIRecapAPIView.as_view()),
 
 ]
 if settings.DEBUG:
